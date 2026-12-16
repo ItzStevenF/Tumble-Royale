@@ -187,6 +187,11 @@ function BotBody.groundAt(self: any, point: Vector3, depth: number?): RaycastRes
 	if result and isTagged(result.Instance :: BasePart, Tags.Hazard) then
 		return nil -- slime is not ground
 	end
+	-- A floor that is visibly about to hurt (Jungle Jump's glowing spike
+	-- tiles) carries `Danger`; treat it like a gap, as a player would.
+	if result and result.Instance:GetAttribute("Danger") == true then
+		return nil
+	end
 	return result
 end
 

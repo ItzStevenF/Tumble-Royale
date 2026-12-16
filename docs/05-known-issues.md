@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Jungle Jump
+1. **Not playtested.** Log spin (1.3 rad/s), the 3-stud gaps between logs, the spike cycle (4 s: 1 s glow, 1.4 s spikes up) and the idol swings are guesses.
+2. **Logs are physics parts on hinge motors.** If players stick to a log and get carried round, lower `LOG_SPEED`; if logs wobble, raise `Config.Surfaces.Spinner.DefaultTorque`.
+3. **Spike stabs are checked by position, not by touch**, and only while the spikes are up. Check a stab never hits someone standing on the plain floor between the hall and the checkpoints.
+4. **Bots now treat any floor with the `Danger` attribute as a gap** (BotBody.groundAt). Only Jungle Jump sets it today. Watch that bots jump over or wait at glowing tiles and don't freeze when the tile under them starts glowing.
 Volcano Run
 1. **Not playtested.** The lava's start (12 s), speeds (3 rising to 7 studs/s) and the vent and rock timings are guesses. At these numbers the lava reaches the Crust about 50 s after GO; tune `FLOW` in the map if rounds end too early or too late.
 2. **Fire columns throw you up 75 and out 18.** On the Ash Fields the rails are only 2 tall, so a column can throw you into the lava (you're out). If that's too harsh, lower `Up` or raise the rails.

@@ -406,3 +406,12 @@ Performance and release
 - [ ] Crust tiles shake and drop a moment after you step on them and don't come back.
 - [ ] Reaching the finish qualifies you; the lava stops before the finish plaza.
 - [ ] Bots run the course; weaker ones get caught by vents, rocks or the lava.
+
+## Extra map: Jungle Jump (race)
+- [ ] The six logs over the river roll, each the opposite way to the one before; you can hop log to log, and falling in the river sends you back to the start or your checkpoint.
+- [ ] In the Spike Hall, tiles glow orange about a second before their spikes shoot up; tiles take turns in a checkerboard so there is always a safe tile next to you.
+- [ ] Standing on a tile while its spikes are up sends you back to checkpoint 1; standing next to it doesn't.
+- [ ] The three stone idols swing across the bridge and knock you off if they hit you.
+- [ ] Reaching the temple gate finish qualifies you.
+- [ ] Bots cross the logs, jump over or wait at glowing tiles, and get past the idols some of the time; weaker ones fail more.
+- [ ] Other maps: bots behave as before (the `Danger` check only matters where a floor has that attribute).

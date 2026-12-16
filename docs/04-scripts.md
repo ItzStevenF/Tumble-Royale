@@ -61,6 +61,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
 | `Maps/FactoryFrenzy.luau` | Factory Frenzy: race against belts, sliding crates, presses and robot arms. |
 | `Maps/VolcanoRun.luau` | Volcano Run: outrun a lava flow past fire vents, falling rocks and crumbling crust (falls knock you out). |
+| `Maps/JungleJump.luau` | Jungle Jump: rolling logs over a river, a temple hall of spike traps, and swinging stone idols. |
 | `Maps/CandyCatastrophe.luau` | Candy Catastrophe: race through sticky syrup, spinning lollipops and sliding gummy blocks. |
 | `Maps/SpaceScramble.luau` | Space Scramble: low-gravity race over floating rocks, an orbit deck with sweepers, and falling star tiles. |
 | `Maps/PiratePanic.luau` | Pirate Panic: race across sailing ships, a rolling deck under cannon fire, and rocking planks. |
@@ -83,7 +84,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Match/Contestants.luau` | Players plus bots: `all`, `fromPart`, `fromCharacter`, `byUserId`, `isBot`, `isPresent`. |
 | `Bots/Bot.luau` | One bot: Player-like object, its folder in `ReplicatedStorage.Bots`, builds its R15 character. |
 | `Bots/BotBrain.luau` | A bot's decisions: follow the route, pick doors, wander safe spots, jump gaps and obstacles, react late or miss. |
-| `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions, wind drift, low-gravity lift and sticky floors (same maths as the client). |
+| `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions, wind drift, low-gravity lift and sticky floors (same maths as the client); floors marked `Danger` count as gaps. |
 | `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |

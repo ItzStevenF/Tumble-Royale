@@ -32,7 +32,6 @@ local Tags = require(ReplicatedStorage.Shared.Tags)
 local Build = require(script.Parent.Parent.Util.Build)
 local Obstacles = require(script.Parent.Parent.Util.Obstacles)
 
-local C = Build.Colors
 
 local WOOD = Color3.fromRGB(150, 100, 60)
 local WOOD_DARK = Color3.fromRGB(110, 70, 40)

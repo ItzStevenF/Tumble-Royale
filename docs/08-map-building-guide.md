@@ -10,6 +10,7 @@ How to tag: select a part > Properties > Tags > add the tag name exactly. Attrib
 | `Bouncy` | pad part | `Power` (95) up speed | Triggers when standing/landing on it. |
 | `WindZone` | invisible box part | `Direction` (Vector3, world), `Strength` (14) | Set CanCollide off, CanTouch off, CollisionGroup `Zones`, Transparency ~0.9. |
 | `LowGravity` | invisible box part | `Gravity` (0.55 = 55% of normal) | Same settings as a wind zone. Jumps go about 25 studs and 14 high at 0.55, so space gaps for that. Bots feel it too. |
+| `Danger` (attribute, not a tag) | floor part | `true` while it's about to hurt | Bots treat the floor as a gap while it's set. Set it only while players can see the danger too (Jungle Jump sets it while a spike tile glows). |
 | `Sticky` | floor part | `SpeedFactor` (0.45) | Slows running while you stand on it (and in the air after leaving it). Bots are slowed too. |
 | `Conveyor` | belt part | `Speed` (12) | Moves along the part's LookVector (front face). Anchored. |
 | `Spinner` | part, or model with PrimaryPart | `Speed` (1.2 rad/s), `Axis` (`"Y"`) | Must be **unanchored**; model parts welded to PrimaryPart. Spins around its own centre. |
