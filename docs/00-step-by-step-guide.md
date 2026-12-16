@@ -10,7 +10,13 @@ The code for all ten phases and 63 maps is already written and passes the automa
 
 ### For Steven: what to paste into Claude Code
 
-Open Claude Code in the repo folder and paste one line per step:
+The very first time, the guide is still on its own branch, so paste this instead:
+
+```
+Merge the branch claude/step-by-step-guide into main and push main. Then read docs/00-step-by-step-guide.md (Part A and Part B) and do Step 0.1 only. Stop when it says stop.
+```
+
+After that, open Claude Code in the repo folder and paste one line per step:
 
 ```
 Read docs/00-step-by-step-guide.md (Part A and Part B) and do Step 2.2 only. Stop when it says stop.
@@ -247,11 +253,11 @@ When Claude Code changes code while Rojo is connected, the change copies into St
 ### Stage 0. Setup
 
 #### Step 0.1. Install the tools and run the automated checks
-- **Goal:** the Mac can build and check the game.
+- **Goal:** the guide is in main, and the Mac can build and check the game.
 - **Read first:** `CLAUDE.md` (Toolchain), `rokit.toml`, `README.md`.
-- **Claude Code does:** check whether `rokit` is installed (`rokit --version`). If it isn't, tell Steven the one-line install command from `README.md` and wait for him to run it (installing tools on his Mac is his yes). Then run `rokit install` and the five checks from rule 6. Report each as pass or fail. If one fails, show the error and fix only that.
+- **Claude Code does:** first, if `docs/00-step-by-step-guide.md` isn't in main yet, merge it: `git fetch origin`, `git checkout main`, `git pull`, `git merge origin/claude/step-by-step-guide`, `git push origin main` (Steven said yes to this merge). It only adds this guide file; if git reports a conflict, stop and tell Steven. Then check whether `rokit` is installed (`rokit --version`). If it isn't, tell Steven the one-line install command from `README.md` and wait for him to run it (installing tools on his Mac is his yes). Then run `rokit install` and the five checks from rule 6. Report each as pass or fail. If one fails, show the error and fix only that.
 - **Steven does in Studio:** nothing yet. Say yes to installs if asked.
-- **Done when:** all five checks pass on the Mac.
+- **Done when:** the guide is in main and all five checks pass on the Mac.
 
 #### Step 0.2. Add Studio test switches
 - **Goal:** one place to set up any test, so later steps never have to edit 60 map files or change real settings.
