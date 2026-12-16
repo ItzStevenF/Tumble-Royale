@@ -23,6 +23,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `BotLogic.luau` | Pure bot maths: names, skill, reaction delay, mistakes, route planning, door choice, wander points. Unit-tested. |
 | `MovementCheck.luau` | Pure movement-cheat check: teleport and sustained-speed verdicts, grace for server moves, strikes that fade. Unit-tested. |
 | `RateLimiter.luau` | Token-bucket limiter per player for remotes. Unit-tested. |
+| `IceLogic.luau` | Ice Breaker crack waves: line distance, which slabs a crack hits, crack size cap, wave timing. Unit-tested. |
 | `CrownLogic.luau` | Crown mode maths: in-zone test, crowd rate, next spot, time-up ranking, texts. Unit-tested. |
 | `FootingLayout.luau` | Which False Footing pads hold: always one safe path across. Unit-tested. |
 | `TeamLogic.luau` | Team mode maths: team count, dealing players into teams, ranking, the losing team, counter text. Unit-tested. |
@@ -56,6 +57,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/FoodAvalanche.luau` | Food Avalanche: race up a hill while giant food rolls down (Phase 9). |
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
+| `Maps/IceBreaker.luau` | Ice Breaker: survival on slippery ice; crack lines break slabs in waves. |
 | `Maps/CrownRush.luau` | Crown Rush: Crown mode on a round island with terraces, sweeper and bumpers. |
 | `Maps/FalseFooting.luau` | False Footing: race over stepping pads where some drop away; held pads glow. |
 | `GameModes/Survival.luau` | Survival: falls knock you out; last N standing qualify. |

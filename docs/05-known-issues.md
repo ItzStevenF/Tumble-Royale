@@ -45,6 +45,11 @@ Crown Rush and Crown mode
 2. **Qualified players stay on the island** and can still push others (they no longer count toward crowding). If that feels mean, send them to the lobby on qualifying.
 3. **At time up only people with some crown time qualify**, so a round can end with fewer qualifiers than planned.
 4. **Bots walk straight at the circle**; a 3-stud terrace is a "low" obstacle they jump, but watch for bots stuck against a terrace side.
+Ice Breaker
+1. **Not playtested.** Ice friction (0.12), crack width and wave timing are guesses. If the pond empties too fast, raise `SLOW`/`FAST` or lower `MAX_SHARE`.
+2. **Slabs shake by moving their CFrame** for 1.8 s. Someone standing on one may jitter slightly; that's part of the warning, but check it isn't nauseating.
+3. **The snow island never breaks**, so a crowd can camp there; the sweeper is meant to stop that. If rounds stall, add a second sweeper or shrink the island.
+4. **Bot change for every survival map:** bots now drop a target whose ground is gone or marked `Cracked`. Check Last Tile and Jump Frenzy bots still behave.
 
 ## Phase 10
 1. **Not playtested.** The movement check numbers (`Config.Validation`) are guesses. Fast legal moves we haven't thought of (a strong bounce pad sideways, a conveyor plus wind, a big knockback) could be flagged and pulled back. Set `Enforce = false` to only log while tuning; watch Output for `[MovementValidator]` lines.

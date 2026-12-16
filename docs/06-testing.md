@@ -339,3 +339,12 @@ Performance and release
 - [ ] The hint and attributes are gone in the next round.
 - [ ] Bots wander, then head for the circle a moment after it moves; some get pushed off by the sweeper and bumpers.
 - [ ] How to Play (main menu) lists CROWN.
+
+## Extra map: Ice Breaker (survival)
+- [ ] The pond is round, slippery ice; the snow island in the middle is not slippery and doesn't flicker where it meets the ice.
+- [ ] About 6 s after GO the first crack: a line of slabs turns white and shakes, then sinks. Later cracks come faster.
+- [ ] No hole opens without the white warning first. The island never breaks.
+- [ ] Falling into the water knocks you out; the last players standing qualify (or win, in a final).
+- [ ] The sweeper on the island pushes people off it.
+- [ ] Bots slide around, move off white slabs, and some fall in.
+- [ ] Last Tile and Jump Frenzy bots still play normally after the bot change.

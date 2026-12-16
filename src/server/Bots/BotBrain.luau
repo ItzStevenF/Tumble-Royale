@@ -261,6 +261,14 @@ function BotBrain._survive(self: any, now: number): Vector3?
 			skipGroundCheck = true -- the zone may sit on a terrace above us
 		end
 	end
+	-- Ground under the target cracked or gone (Ice Breaker, Last Tile):
+	-- pick somewhere else. Cracks are a visible warning, like for players.
+	if self.target and not skipGroundCheck then
+		local under = body:groundAt(self.target, 4)
+		if not under or under.Instance:GetAttribute("Cracked") == true then
+			self.target = nil
+		end
+	end
 	local reached = self.target and MathUtil.flat(self.target - pos).Magnitude < 2.5
 	if not self.target or reached or now > self.targetUntil then
 		if reached and not plan.keepMoving and self.rng:NextNumber() < 0.5 then
@@ -270,7 +278,8 @@ function BotBrain._survive(self: any, now: number): Vector3?
 		for _ = 1, 6 do
 			local x, z = BotLogic.wanderPoint(area.x, area.z, area.radius, area.margin, self.bot.profile, self.rand)
 			local candidate = plan.origin + Vector3.new(x, 0, z)
-			if skipGroundCheck or body:groundAt(candidate, 4) then
+			local ground = if skipGroundCheck then nil else body:groundAt(candidate, 4)
+			if skipGroundCheck or (ground and ground.Instance:GetAttribute("Cracked") ~= true) then
 				self.target = candidate
 				break
 			end

@@ -80,4 +80,6 @@ return {
 	{ "ReplicatedStorage.Shared.CrownLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Crown", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.CrownRush", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.IceLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.IceBreaker", "ModuleScript" },
 }
