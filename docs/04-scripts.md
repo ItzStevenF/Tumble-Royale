@@ -26,6 +26,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `IceLogic.luau` | Ice Breaker crack waves: line distance, which slabs a crack hits, crack size cap, wave timing. Unit-tested. |
 | `VolcanoLogic.luau` | Volcano Run timing: how far the lava flow has come, and each vent's idle / warn / erupt state. Unit-tested. |
 | `WindLogic.luau` | Wind map timing: crosswinds that switch sides, headwind gusts, a wind that turns in a circle. Unit-tested. |
+| `shared/GustLogic.luau` | Gust timing for Weathervane Hill: calm, warn, blow and strength by time, and a compass direction per gust that never repeats back to back. Tested in Lune. |
 | `BombLogic.luau` | Hot Bomb rules: how many bombs, pass timing, closest player in range, fuse blink speed, and bot chase / flee choices. Unit-tested. |
 | `ShadeLogic.luau` | Shade Shift rules: colours in play, dealing tile colours, picking the call, timings. Unit-tested. |
 | `StageLogic.luau` | Spotlight Stage rules: tile rings, blackout wedges, curtain calls, timings. Unit-tested. |
@@ -77,6 +78,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/WeathervaneHill.luau` | Weathervane Hill: Survival on a windy hilltop; one WindZone driven by `GustLogic`, a turning weathervane and lamp, stone walls and boulders as shelter. |
 | `Maps/SandcastleSiege.luau` | Sandcastle Siege: Crown on a sandcastle; keep and towers to climb, a Sticky moat, four knockback crabs, 6 circle spots. |
 | `Maps/SushiSpin.luau` | Sushi Spin: Collection round a sushi bar; a ring of 16 conveyor segments, a knife sweeper on the counter, 20 sushi spots. |
 | `Maps/GrandClock.luau` | Grand Clock: Pad Grab on a clock face; 24 pads on two rings, two stacked sweepers as the clock hands. |

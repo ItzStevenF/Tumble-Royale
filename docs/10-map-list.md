@@ -30,7 +30,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Warm-Up Dash | `Maps/WarmUpDash.luau` | yes | 1 | 1 | 120 |
 | Wind Tunnel | `Maps/WindTunnel.luau` | no | 1 | 1 | 140 |
 
-## Survival (9)
+## Survival (10)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
@@ -43,6 +43,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Shade Shift | `Maps/ShadeShift.luau` | yes | 1 | 0.9 | 150 |
 | Spotlight Stage | `Maps/SpotlightStage.luau` | yes | 1 | 0.9 | 120 |
 | Treadmill Tumble | `Maps/TreadmillTumble.luau` | no | 1 | 1 | 90 |
+| Weathervane Hill | `Maps/WeathervaneHill.luau` | yes | 1 | 1 | 90 |
 
 ## Team (6)
 
@@ -106,4 +107,4 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 62 maps.
+Total: 63 maps.

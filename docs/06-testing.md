@@ -757,3 +757,11 @@ Performance and release
 - [ ] The four crabs scuttle along their lanes and knock you back; they never jam.
 - [ ] The dunes keep everyone on the beach; nobody spawns in a crab's lane.
 - [ ] Bots follow the circle onto the castle and fight for it.
+
+## New map: Weathervane Hill (Survival)
+- [ ] 6 s of calm, then the weathervane swings round and its lamp turns amber before each gust.
+- [ ] The gust blows the way the arrow points, for about 4 s, with a red lamp; then calm with a green lamp.
+- [ ] Each gust is a bit stronger, but you can always hold your ground by walking into it.
+- [ ] Standing behind a stone wall or a boulder (so the wind pushes you into it) keeps you on the hill.
+- [ ] Two gusts in a row never come from the same way.
+- [ ] Blown-off players fall into the sea and are knocked out; bots feel the wind too.

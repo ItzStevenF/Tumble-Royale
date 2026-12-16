@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Weathervane Hill
+1. **Not playtested.** Wind strength is a drift speed: gusts start at 6 studs/s and grow by 1.2 to a cap of 15, under the 16 walk speed. Check the late gusts feel hard but fair; tune `GustLogic.DEFAULT` if not.
+2. **Bots don't seek shelter.** They feel the wind and some will blow off. If too many go early, give bots a bigger margin or slow the strength growth.
+3. **The wind box covers the air past the edge too,** so a blown player keeps drifting until they fall. That's intended.
 Sandcastle Siege
 1. **Not playtested.** The crabs are no-collide Knockback movers. One circle spot, (0, -20), sits on the south crab's lane on purpose; if it feels unfair, move it to (0, -24) or slow that crab.
 2. **The moat is Sticky (0.5 speed)** and you cross it to reach the castle. Check bots don't stall in it, and that the circle on the keep isn't too hard to reach in 12 s.
