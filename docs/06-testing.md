@@ -357,3 +357,14 @@ Performance and release
 - [ ] Robot arms in the Sorting Bay turn in opposite directions and knock people around.
 - [ ] Both checkpoints and the finish work; falls return you to the last checkpoint.
 - [ ] Bots get through all three sections; some take the wall-side lane past the presses.
+
+## Extra map: Wind Tunnel (race)
+- [ ] Breezeway: each crosswind stretch blows one way, rests, then blows the other way; the fan on the blowing side shows blue, amber just before.
+- [ ] Standing still in a crosswind slides you sideways; running straight through near the middle usually keeps you on the bridge.
+- [ ] Calm pockets (with short rails) have no wind.
+- [ ] Headwind Steps: the gust slows you a lot but never stops you; the ceiling fan lights amber about a second before each gust.
+- [ ] Jumping a gap during a gust can fall short; jumping in the calm makes it.
+- [ ] Turnabout: the wind turns slowly in a full circle and the floating arrow points the same way.
+- [ ] Both checkpoints and the finish work; falls return you to the last checkpoint.
+- [ ] Bots get pushed by the wind like players (watch one stand in a crosswind), some wait at a step gap during a gust, and most finish.
+- [ ] Test arena wind tunnel still pushes both you and bots.

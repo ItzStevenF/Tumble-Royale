@@ -10,7 +10,7 @@
 	------------------  -----------------------------------  -----------
 	Slippery            Friction, FrictionWeight             server (physics)
 	Bouncy              Power (number, up speed)             client
-	WindZone            Direction (Vector3), Strength        client
+	WindZone            Direction (Vector3), Strength        client + bots
 	Conveyor            Speed (number, along LookVector)     server
 	Spinner             Speed (rad/s), Axis ("X"|"Y"|"Z")    server
 	MovingPlatform      Travel (studs), Period (s), Axis     server

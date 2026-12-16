@@ -83,4 +83,6 @@ return {
 	{ "ReplicatedStorage.Shared.IceLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.IceBreaker", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.FactoryFrenzy", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.WindLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.WindTunnel", "ModuleScript" },
 }

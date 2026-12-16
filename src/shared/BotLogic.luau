@@ -234,6 +234,21 @@ function BotLogic.chooseDoor(xs: { number }, looksOpen: { boolean }, tried: { bo
 end
 
 --------------------------------------------------------------------------
+-- Wind
+--------------------------------------------------------------------------
+
+-- At the edge of a gap with the wind blowing in its face, does the bot
+-- wait for the gust to pass (true) or jump anyway (false)? A player feels
+-- the same push and sees the same fan lights. Rolled again every half
+-- second while it waits, so even patient bots sometimes lose patience.
+function BotLogic.waitsOutWind(headwind: number, p: Profile, rand: Rand): boolean
+	if headwind < 6 then
+		return false -- a breeze, not worth stopping for
+	end
+	return rand() < 0.3 + p.skill * 0.6
+end
+
+--------------------------------------------------------------------------
 -- Stepping pads (False Footing)
 --------------------------------------------------------------------------
 

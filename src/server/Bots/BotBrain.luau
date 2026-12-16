@@ -124,8 +124,16 @@ function BotBrain._reflexes(self: any, direction: Vector3, now: number, avoidGap
 		if body:gapAhead(direction, 3.5) and not body:gapAhead(direction, 1) then
 			if avoidGaps then
 				self.target = nil -- survival: pick somewhere else instead
-			else
-				self:_react(now, 0.4) -- gaps need quick feet
+			elseif now >= self.pauseUntil then
+				-- Wind in its face shortens a jump; patient bots wait for a
+				-- lull, like a player watching the fan lights.
+				local headwind = -body:windDrift():Dot(direction)
+				if BotLogic.waitsOutWind(headwind, self.bot.profile, self.rand) then
+					self.jumpAt = nil
+					self.pauseUntil = now + 0.5
+				else
+					self:_react(now, 0.4) -- gaps need quick feet
+				end
 			end
 		end
 		local obstacle = body:obstacleAhead(direction, 3)

@@ -24,6 +24,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `MovementCheck.luau` | Pure movement-cheat check: teleport and sustained-speed verdicts, grace for server moves, strikes that fade. Unit-tested. |
 | `RateLimiter.luau` | Token-bucket limiter per player for remotes. Unit-tested. |
 | `IceLogic.luau` | Ice Breaker crack waves: line distance, which slabs a crack hits, crack size cap, wave timing. Unit-tested. |
+| `WindLogic.luau` | Wind map timing: crosswinds that switch sides, headwind gusts, a wind that turns in a circle. Unit-tested. |
 | `CrownLogic.luau` | Crown mode maths: in-zone test, crowd rate, next spot, time-up ranking, texts. Unit-tested. |
 | `FootingLayout.luau` | Which False Footing pads hold: always one safe path across. Unit-tested. |
 | `TeamLogic.luau` | Team mode maths: team count, dealing players into teams, ranking, the losing team, counter text. Unit-tested. |
@@ -58,6 +59,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
 | `Maps/FactoryFrenzy.luau` | Factory Frenzy: race against belts, sliding crates, presses and robot arms. |
+| `Maps/WindTunnel.luau` | Wind Tunnel: race through switching crosswinds, headwind gusts and a turning wind. |
 | `Maps/IceBreaker.luau` | Ice Breaker: survival on slippery ice; crack lines break slabs in waves. |
 | `Maps/CrownRush.luau` | Crown Rush: Crown mode on a round island with terraces, sweeper and bumpers. |
 | `Maps/FalseFooting.luau` | False Footing: race over stepping pads where some drop away; held pads glow. |
@@ -76,7 +78,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Match/Contestants.luau` | Players plus bots: `all`, `fromPart`, `fromCharacter`, `byUserId`, `isBot`, `isPresent`. |
 | `Bots/Bot.luau` | One bot: Player-like object, its folder in `ReplicatedStorage.Bots`, builds its R15 character. |
 | `Bots/BotBrain.luau` | A bot's decisions: follow the route, pick doors, wander safe spots, jump gaps and obstacles, react late or miss. |
-| `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions. |
+| `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions, and wind drift (same `WindZone` maths as the client). |
 | `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |

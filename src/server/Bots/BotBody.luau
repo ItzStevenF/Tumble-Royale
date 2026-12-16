@@ -5,7 +5,8 @@
 	  * senses: is it on the ground, what's under it, is there a gap or a
 	    low bar ahead, which moving obstacles are close
 	  * reactions players get from client-side SurfaceEffects, done here
-	    for server-owned bots: Knockback (stumble), Bouncy (launch)
+	    for server-owned bots: Knockback (stumble), Bouncy (launch) and
+	    WindZone drift (so bots get blown around exactly like players)
 	  * animations: the standard Roblox R15 walk/run/jump/fall/idle set
 	    (Config.Bots.Animations), switched by Humanoid state
 
@@ -32,6 +33,9 @@ rayParams.RespectCanCollide = true
 local knockParams = OverlapParams.new()
 knockParams.FilterType = Enum.RaycastFilterType.Include
 
+-- WindZone parts, refreshed with the other shared filters.
+local windZones: { BasePart } = {}
+
 local function refreshFilters()
 	local exclude = {}
 	local bots = workspace:FindFirstChild("BotCharacters")
@@ -45,6 +49,12 @@ local function refreshFilters()
 	end
 	rayParams.FilterDescendantsInstances = exclude
 	knockParams.FilterDescendantsInstances = CollectionService:GetTagged(Tags.Knockback)
+	windZones = {}
+	for _, zone in CollectionService:GetTagged(Tags.WindZone) do
+		if zone:IsA("BasePart") then
+			table.insert(windZones, zone)
+		end
+	end
 end
 
 local lastFilterRefresh = 0
@@ -84,6 +94,8 @@ function BotBody.new(character: Model)
 		lastKnock = setmetatable({}, { __mode = "k" }),
 		tracks = {},
 		current = nil :: AnimationTrack?,
+		-- Bot.luau sets the bot's own run speed before the body exists.
+		baseSpeed = humanoid.WalkSpeed,
 	}, BotBody)
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
@@ -216,15 +228,51 @@ function BotBody.threats(self: any, radius: number): { any }
 	return list
 end
 
+-- Same box test as the client's SurfaceEffects.
+local function insideBox(part: BasePart, point: Vector3): boolean
+	local p = part.CFrame:PointToObjectSpace(point)
+	local h = part.Size * 0.5
+	return math.abs(p.X) <= h.X and math.abs(p.Y) <= h.Y and math.abs(p.Z) <= h.Z
+end
+
+-- The wind pushing on us right now, as a drift speed (studs/s). Reads the
+-- zone's Direction/Strength attributes every call, so gusts that a map
+-- changes at runtime reach bots the same frame they reach players.
+function BotBody.windDrift(self: any): Vector3
+	local total = Vector3.zero
+	local position = self.root.Position
+	for _, zone in windZones do
+		if zone.Parent and insideBox(zone, position) then
+			local direction: Vector3 = attr(zone, "Direction", Vector3.new(1, 0, 0))
+			if direction.Magnitude > 0 then
+				direction = direction.Unit
+			end
+			total += direction * attr(zone, "Strength", cfg.Wind.DefaultStrength)
+		end
+	end
+	return MathUtil.flat(total)
+end
+
 --------------------------------------------------------------------------
 -- Actions
 --------------------------------------------------------------------------
 function BotBody.move(self: any, direction: Vector3)
-	if self:stunned() then
-		self.humanoid:Move(Vector3.zero)
-		return
+	local humanoid = self.humanoid
+	local wanted = if self:stunned() then Vector3.zero else MathUtil.flat(direction)
+	-- Fold wind into the Humanoid's own movement, exactly like the client's
+	-- MovementController does for players, so bots get no free pass.
+	local drift = self:windDrift()
+	if drift.Magnitude > 0.01 then
+		local desired = wanted * self.baseSpeed + drift
+		local magnitude = desired.Magnitude
+		if magnitude > 0.01 then
+			humanoid.WalkSpeed = magnitude
+			humanoid:Move(desired / magnitude)
+			return
+		end
 	end
-	self.humanoid:Move(MathUtil.flat(direction))
+	humanoid.WalkSpeed = self.baseSpeed
+	humanoid:Move(wanted)
 end
 
 function BotBody.jump(self: any)
