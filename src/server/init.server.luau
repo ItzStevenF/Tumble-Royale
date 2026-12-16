@@ -21,9 +21,12 @@ local Services = script:WaitForChild("Services")
 local SERVICE_ORDER = {
 	"WorldService",
 	"CharacterService",
+	"RespawnService", -- takes over CharacterService.onFall
 	"SurfaceService",
 	"MovementValidator",
+	"LobbyBuilder",
 	"TestArenaBuilder",
+	"MatchService", -- start() runs the match loop forever
 }
 
 Remotes.init()

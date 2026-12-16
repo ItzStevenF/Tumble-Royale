@@ -1,0 +1,17 @@
+-- Extra instances check-place.luau expects (added per phase).
+return {
+	-- Phase 2
+	{ "ServerScriptService.Server.Services.RespawnService", "ModuleScript" },
+	{ "ServerScriptService.Server.Services.LobbyBuilder", "ModuleScript" },
+	{ "ServerScriptService.Server.Services.MatchService", "ModuleScript" },
+	{ "ServerScriptService.Server.Match.MapLoader", "ModuleScript" },
+	{ "ServerScriptService.Server.Match.MapRegistry", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes.Race", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.WarmUpDash", "ModuleScript" },
+	{ "ServerScriptService.Server.Util.Build", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.MatchRules", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.MatchState", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.MapRotation", "ModuleScript" },
+	{ "StarterPlayer.StarterPlayerScripts.Client.Controllers.MatchHud", "ModuleScript" },
+}

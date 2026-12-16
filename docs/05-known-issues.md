@@ -11,3 +11,12 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 6. **Moving platforms** follow an AlignPosition target (Responsiveness 60). They may lag their sine path slightly; fine for gameplay, but a timed puzzle needing exact positions should use a different driver.
 7. **Selene std is offline** (`roblox_offline.yml`): it knows Roblox globals but not every API member, so it won't catch misspelled Roblox properties. Studio's Script Analysis will. With internet access you can set `std = "roblox"` in `selene.toml` for full checks.
 8. **No Luau type-checking was run** (luau-lsp/luau-analyze weren't available in the build environment). Open the scripts in Studio and check the Script Analysis window for warnings.
+
+## Phase 2
+1. **Not playtested.** The whole loop (lobby, intermission, intro, countdown, race, results, champion) has never run in Studio.
+2. **Freezing anchors the HumanoidRootPart on the server** during the intro/countdown, and the client also zeroes WalkSpeed/JumpHeight. Check that players are released cleanly at GO and are not stuck anchored after a reset.
+3. **Server teleports of client-owned characters** (`RespawnService.teleport` uses `PivotTo`). This is the normal Roblox approach, but watch for a player snapping back to where they were for a frame.
+4. **Finish detection polls positions** 10 times a second. A player who passes straight through a thin finish volume between checks could be missed; the Warm-Up Dash finish volume is 4 studs deep plus a 1 stud margin, which covers normal speeds.
+5. **Only one map exists** (Warm-Up Dash), so every round plays it. The rotation logic is unit-tested and starts mattering when Phase 3 and 4 add maps.
+6. **No real matchmaking yet.** One server = one lobby. Private servers work with the same code. Cross-server matchmaking and reserved servers are Phase 8.
+7. **Eliminated players wait in the lobby.** Spectating the remaining rounds is Phase 5.

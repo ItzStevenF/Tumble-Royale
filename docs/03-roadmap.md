@@ -2,12 +2,12 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 1**
+Latest phase written: **Phase 2**
 
 | Phase | Scope | Status |
 |------|-------|--------|
 | 1 | Architecture, movement, camera, test arena | Written, not Studio-tested |
-| 2 | Lobby, round management, qualification | Not started |
+| 2 | Lobby, round management, qualification | Written, not Studio-tested |
 | 3 | First playable course (Spin City) | Not started |
 | 4 | Last Tile, Slime Escape, Door Disaster, Jump Frenzy, map rotation | Not started |
 | 5 | Spectator mode, elimination, championship | Not started |
@@ -27,5 +27,17 @@ Latest phase written: **Phase 1**
 - Test arena built in code with a station for every surface.
 - Debug HUD (F3).
 
+## Phase 2 contents
+- Lobby built in code (spawn, champion podium, bounce pads, practice pad to the test arena).
+- Match loop (`MatchService`): waits for players (1 in Studio, 2 live), intermission countdown, then rounds until a champion, then back to the lobby.
+- Round plan from `MatchRules`: 24 > 16 > 10 > 5 > 1, scaled to any player count; adapts when players leave.
+- Map rotation (`MapRotation`) and loader (`MapLoader`); maps are modules in `src/server/Maps`.
+- Game mode interface (`GameModes/init.luau`) and the Race mode.
+- Checkpoints and fall handling (`RespawnService`): falling or touching a hazard returns you to your last checkpoint; rounds can override this.
+- Freeze during intro/countdown; late joiners wait; leavers are dropped.
+- Match HUD: banner, timer, qualified counter, intro card, 3-2-1-GO, QUALIFIED / ELIMINATED / CHAMPION, feed.
+- First race map: Warm-Up Dash.
+- Tests: round rules and map rotation unit tests; place check now verifies `require` paths.
+
 ## Upcoming (in order)
-Phase 2 next. See each phase's section in `06-testing.md` for what must be verified.
+Phase 3 next. See each phase's section in `06-testing.md` for what must be verified.

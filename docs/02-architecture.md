@@ -42,7 +42,29 @@ Declared in one place, `src/shared/Remotes.luau`. Server creates; clients wait. 
 ## Collision groups
 `Contestants` (characters; collide with each other if `Config.World.PlayerCollisions`), `Zones` (trigger volumes, collide with nothing).
 
-## Planned for later phases (interfaces fixed now)
-- `RoundService` (server): lobby -> intro -> countdown -> play -> results -> next round / champion. Picks a map + mode, asks the mode who qualified.
-- Game modes: `src/server/GameModes/<Name>.luau`, each returning `{ name, minPlayers, setup(ctx), onPlayerFinished?, update?(dt), isOver(), getQualifiers(), cleanup() }`.
-- Maps: `src/server/Maps/<Name>.luau` builders (code-built geometry, tags for behaviour) or Studio-built models in `ServerStorage.Maps`, each with a `Spawns` folder, optional `Finish` part and metadata attributes.
+## Match flow (Phase 2)
+```
+Lobby ─(enough players)─▶ Intermission ─▶ for each round:
+   pick map (MapRotation) ─▶ MapLoader.load ─▶ spawns (frozen)
+   Intro ─▶ Countdown ─▶ Playing (mode runs) ─▶ Results
+─▶ Champion ─▶ Lobby
+```
+- `Services/MatchService.luau` owns the loop. Everything is decided on the server.
+- State for clients is published as attributes on `ReplicatedStorage.MatchState` (names in `Shared/MatchState.luau`); per-player `MatchStatus`, `Frozen`, `FinishPlace` attributes; one-off moments through the `MatchEvent` remote. Late joiners read the attributes, so no catch-up logic.
+- Round sizes come from `Shared/MatchRules.luau`; `targetFor` adapts when players leave.
+
+### Game modes
+`src/server/GameModes/<Name>.luau`. The full interface is documented at the top of `GameModes/init.luau`. In short a mode gets a context (`map`, `contestants`, `qualifyTarget`, `isFinal`, `qualify(p)`, `eliminate(p)`) and implements `start`, `update(dt)`, `isOver`, `onPlayerRemoved`, `onFall`, `getResults`, `cleanup`, optional `timeUp`.
+
+### Maps
+`src/server/Maps/<Name>.luau` returns a definition (`id`, `mode`, `rounds`/`final`, player limits, `timeLimit`, `build(model, origin)`), or names a Studio model in `ServerStorage.Maps`. See `08-map-building-guide.md`.
+
+### Falls and checkpoints
+`CharacterService.reportFall(player, reason)` is the single entry point (void or hazard). `RespawnService` handles it: the current round's `onFall` first (e.g. eliminate in survival), otherwise back to the last `Checkpoint`, otherwise a normal respawn.
+
+## World layout
+| Place | Where | Built by |
+|------|-------|---------|
+| Lobby | `Config.Places.LobbyCenter` (0, 0, -240) | `LobbyBuilder` |
+| Test arena | origin, along +Z | `TestArenaBuilder` |
+| Match maps | `Config.Places.ArenaOrigin` (800, 0, 0) in `workspace.Arena` | `MapLoader` |

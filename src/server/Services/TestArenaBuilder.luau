@@ -15,7 +15,11 @@
 	  z  372  Spinning sweeper bar (Spinner + Knockback)
 	  z  428  Bumper posts (Knockback)
 	  z  480  Moving platforms over lava (MovingPlatform + Hazard)
-	  z  544  Finish pad
+	  z  544  Finish pad (green pad returns you to the lobby)
+
+	Reached from the lobby's practice pad. The start pad and invisible
+	strips at z 165 / 369 / 486 are checkpoints: falls send you back to the
+	last one you crossed.
 
 	Disable with Config.World.BuildTestArena = false.
 ]]
@@ -92,7 +96,8 @@ local function sign(text: string, position: Vector3)
 		CanQuery = false,
 	})
 	local gui = Instance.new("SurfaceGui")
-	gui.Face = Enum.NormalId.Back -- faces players walking toward +Z
+	-- Front is the -Z face: the side players see while walking toward +Z.
+	gui.Face = Enum.NormalId.Front
 	gui.PixelsPerStud = 40
 	gui.Parent = post
 	local label = Instance.new("TextLabel")
@@ -114,16 +119,16 @@ local function build()
 
 	-- Spawn -----------------------------------------------------------------
 	floor("SpawnPad", Vector3.new(0, -1, 0), Vector3.new(60, 2, 60), COLORS.floorAlt)
-	local spawn = Instance.new("SpawnLocation")
-	spawn.Name = "TestSpawn"
-	spawn.Anchored = true
-	spawn.Size = Vector3.new(12, 1, 12)
-	spawn.Position = Vector3.new(0, 0.5, 0)
-	spawn.Color = COLORS.edge
-	spawn.Material = Enum.Material.SmoothPlastic
-	spawn.Neutral = true
-	spawn.Duration = 0
-	spawn.Parent = arena
+	-- Start pad. Players arrive from the lobby's practice pad. It is a
+	-- checkpoint, so falling anywhere early on brings you back here.
+	part({
+		Name = "StartPad",
+		Size = Vector3.new(12, 1, 12),
+		Position = Vector3.new(0, 0.5, 0),
+		Color = COLORS.edge,
+		Tags = { Tags.Checkpoint },
+		Attributes = { Order = 0 },
+	})
 	sign("MOVEMENT TEST ->\nCtrl / E / X: DIVE", Vector3.new(0, 6, 25))
 
 	-- Runway that joins every station (each station sits on/over it).
@@ -300,7 +305,31 @@ local function build()
 
 	-- Finish -------------------------------------------------------------------
 	floor("FinishPad", Vector3.new(0, -1, 559), Vector3.new(W + 10, 2, 30), COLORS.finish)
-	sign("FINISH! Walk back or reset to retry", Vector3.new(0, 6, 572))
+	sign("FINISH! Green pad = back to lobby", Vector3.new(0, 6, 572))
+	part({
+		Name = "BackToLobbyPad",
+		Size = Vector3.new(10, 0.5, 10),
+		Position = Vector3.new(0, 0.25, 562),
+		Color = Color3.fromRGB(140, 240, 200),
+		Material = Enum.Material.Neon,
+		Tags = { Tags.Teleporter },
+		Attributes = { Destination = Config.Places.LobbyCenter + Vector3.new(0, 2, 0), SetCheckpoint = false },
+	})
+
+	-- Checkpoints (invisible walk-through strips). Falling or touching lava
+	-- puts you back on the last one you crossed.
+	for order, checkpointZ in { [1] = 165, [2] = 369, [3] = 486 } do
+		part({
+			Name = "Checkpoint" .. order,
+			Size = Vector3.new(W, 6, 3),
+			Position = Vector3.new(0, 3, checkpointZ),
+			Transparency = 1,
+			CanCollide = false,
+			CanQuery = false,
+			Tags = { Tags.Checkpoint },
+			Attributes = { Order = order },
+		})
+	end
 end
 
 function TestArenaBuilder.init()

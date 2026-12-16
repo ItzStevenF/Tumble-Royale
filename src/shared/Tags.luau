@@ -16,6 +16,10 @@
 	MovingPlatform      Travel (studs), Period (s), Axis     server
 	Knockback           Force, Up                            client
 	Hazard              (none) touching it eliminates/kills  server
+	Checkpoint          Order (number, higher = further)     server
+	Finish              (none) race finish volume            server (Race mode)
+	Teleporter          Destination (Vector3),               server
+	                    SetCheckpoint (bool)
 
 	Spinner and MovingPlatform parts must be UNANCHORED. The server drives
 	them with physics constraints so standing characters ride along
@@ -31,6 +35,9 @@ local Tags = {
 	MovingPlatform = "MovingPlatform",
 	Knockback = "Knockback",
 	Hazard = "Hazard",
+	Checkpoint = "Checkpoint",
+	Finish = "Finish",
+	Teleporter = "Teleporter",
 }
 
 return Tags

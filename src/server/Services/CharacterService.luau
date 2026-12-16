@@ -6,7 +6,13 @@
 	  * turns off Humanoid states this game never uses (climbing ladders,
 	    swimming, sitting), so obstacles can't be cheesed with trusses/seats
 	  * marks the character with attributes other systems read
-	  * kills characters that fall below Config.World.FallKillY
+	  * notices characters that fall below Config.World.FallKillY and
+	    reports the fall (see reportFall below)
+
+	Falls (off the map, into lava/slime) all go through reportFall. What
+	happens next is decided by whoever set CharacterService.onFall:
+	RespawnService sets it at startup (checkpoint respawn, or a round's
+	own rule such as "falling eliminates you" in survival rounds).
 
 	The CLIENT moves the character (Roblox gives each player network
 	ownership of their own character). The server never fights that; it
@@ -20,6 +26,21 @@ local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage.Shared.Config)
 
 local CharacterService = {}
+
+-- Called once per fall: (player, reason) where reason is "Void" or
+-- "Hazard". Replaced by RespawnService.init(). Default: plain respawn.
+CharacterService.onFall = function(player: Player, _reason: string)
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.Health = 0
+	end
+end
+
+-- Ignore repeat reports while a fall is being handled (touching lava
+-- fires Touched many times in a row).
+local FALL_DEBOUNCE = 0.75
+local lastFallAt: { [Player]: number } = {}
 
 local CONTESTANTS_GROUP = "Contestants"
 
@@ -60,6 +81,22 @@ local function onPlayerAdded(player: Player)
 	end
 end
 
+-- Report that a player fell / touched a hazard. Safe to call often.
+function CharacterService.reportFall(player: Player, reason: string)
+	local t = os.clock()
+	if lastFallAt[player] and t - lastFallAt[player] < FALL_DEBOUNCE then
+		return
+	end
+	if not CharacterService.getHumanoid(player) then
+		return
+	end
+	lastFallAt[player] = t
+	local ok, err = pcall(CharacterService.onFall, player, reason)
+	if not ok then
+		warn("[CharacterService] fall handler failed:", err)
+	end
+end
+
 -- Lets other server systems find a player's living humanoid.
 function CharacterService.getHumanoid(player: Player): Humanoid?
 	local character = player.Character
@@ -75,6 +112,9 @@ end
 
 function CharacterService.start()
 	Players.PlayerAdded:Connect(onPlayerAdded)
+	Players.PlayerRemoving:Connect(function(player)
+		lastFallAt[player] = nil
+	end)
 	for _, player in Players:GetPlayers() do
 		onPlayerAdded(player)
 	end
@@ -92,10 +132,7 @@ function CharacterService.start()
 			local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 			local humanoid = CharacterService.getHumanoid(player)
 			if root and humanoid and root.Position.Y < Config.World.FallKillY then
-				-- Phase 2+: the round system listens to this attribute and
-				-- decides elimination instead of a plain respawn.
-				character:SetAttribute("FellOff", true)
-				humanoid.Health = 0
+				CharacterService.reportFall(player, "Void")
 			end
 		end
 	end)

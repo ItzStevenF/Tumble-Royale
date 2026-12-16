@@ -6,7 +6,7 @@ Read this first. It tells an AI agent (Claude Code or similar) everything needed
 
 Tumble Royale is an original multiplayer party battle royale for Roblox: chaotic obstacle courses and survival rounds, players eliminated round by round until one champion remains. Inspired by the genre (Fall Guys-like), but every character, map, sound, name and layout must be original. Never copy Fall Guys assets, map geometry, music or branding.
 
-The full design brief from the owner is in `docs/01-game-design.md`. The owner's priority order is: fun gameplay, responsive movement, reliable multiplayer, replayability, visuals, performance, customization, progression, more content, monetization.
+The owner's full brief is in `docs/00-original-brief.md` (verbatim) and summarised in `docs/01-game-design.md`. The owner's priority order is: fun gameplay, responsive movement, reliable multiplayer, replayability, visuals, performance, customization, progression, more content, monetization.
 
 ## Golden rules
 
@@ -29,7 +29,7 @@ rojo serve                                      # live-sync into Studio (Rojo pl
 selene src                                      # lint (uses roblox_offline.yml std)
 stylua src                                      # format (stylua --check src to verify)
 lune run tests/run                              # unit tests for pure modules
-lune run tests/check-place                      # checks the built place: structure + every script compiles
+lune run tests/check-place                      # checks the built place: structure, every script compiles, require paths resolve
 ```
 
 Run all five checks before every commit. `build/` is git-ignored.
@@ -38,7 +38,7 @@ Run all five checks before every commit. `build/` is git-ignored.
 
 1. Install the Rojo Studio plugin (Studio > Toolbox > Plugins, search "Rojo", by rojo-rbx). Or open `build/TumbleRoyale.rbxl` directly.
 2. Run `rojo serve` in this folder, open a new Baseplate in Studio, click Rojo > Connect.
-3. Delete the default Baseplate part (the test arena builds itself at runtime).
+3. Delete the default Baseplate part and SpawnLocation (the lobby, test arena and match maps build themselves at runtime).
 4. Press Play (solo) or Test > Clients and Servers (2+ players) and follow the checklist for the current phase in `docs/06-testing.md`.
 
 Full step by step: `docs/06-testing.md`.

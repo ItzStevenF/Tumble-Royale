@@ -25,6 +25,8 @@ local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Tags = require(ReplicatedStorage.Shared.Tags)
 
+local CharacterService = require(script.Parent.CharacterService)
+
 local SurfaceService = {}
 
 local cfg = Config.Surfaces
@@ -263,11 +265,9 @@ local function setupHazard(instance: Instance)
 			if not player then
 				return
 			end
-			local humanoid = character:FindFirstChildOfClass("Humanoid")
-			if humanoid and humanoid.Health > 0 then
-				character:SetAttribute("HitHazard", true)
-				humanoid.Health = 0
-			end
+			-- CharacterService decides what a fall means right now
+			-- (checkpoint respawn, elimination, ...).
+			CharacterService.reportFall(player, "Hazard")
 		end)
 	end
 end

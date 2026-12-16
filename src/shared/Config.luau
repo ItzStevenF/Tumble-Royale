@@ -20,8 +20,8 @@ Config.World = {
 	-- Seconds before a fallen player respawns (lobby / test arena only;
 	-- in matches, falling is handled by the round system).
 	RespawnTime = 1.5,
-	-- Build the Phase 1 movement test playground at server start.
-	-- Turn this off once real maps exist (Phase 3+).
+	-- Build the Phase 1 movement test playground at server start. The
+	-- lobby's practice pad leads to it. Turn off for release builds.
 	BuildTestArena = true,
 	-- Contestants physically bump into each other (lightly).
 	PlayerCollisions = true,
@@ -150,6 +150,44 @@ Config.Validation = {
 	SuspiciousSpeed = 75,
 	SustainTime = 1.0,
 	CheckInterval = 0.25,
+}
+
+--------------------------------------------------------------------------
+-- Places in the world (server builds these)
+--------------------------------------------------------------------------
+Config.Places = {
+	-- Centre of the lobby floor. Players spawn here between matches.
+	LobbyCenter = Vector3.new(0, 0, -240),
+	-- Match maps are built here, away from the lobby and test arena.
+	ArenaOrigin = Vector3.new(800, 0, 0),
+	-- Where the lobby's practice pad sends you (start of the test arena).
+	PracticeStart = Vector3.new(0, 3, 0),
+}
+
+--------------------------------------------------------------------------
+-- Match flow (server side). Phase 2.
+--------------------------------------------------------------------------
+Config.Match = {
+	MinPlayers = 2, -- players needed to start a match in a live server
+	-- In Studio one player is enough, so the whole loop can be tested alone.
+	StudioMinPlayers = 1,
+	MaxContestants = 24, -- extra players wait for the next match
+	-- Rounds a solo Studio test plays (the last one counts as the final).
+	SoloRounds = 2,
+	-- Share of players that qualify each round, in order. The owner's
+	-- plan for 24 players is 24 -> 16 -> 10 -> 5 -> 1 (final).
+	QualifyRatios = { 16 / 24, 10 / 16, 5 / 10 },
+	-- Seconds for each phase.
+	IntermissionTime = 20, -- lobby countdown once enough players are in
+	FullLobbyIntermission = 6, -- shorter countdown when the lobby is full
+	IntroTime = 5, -- map name + rules
+	CountdownTime = 3, -- 3, 2, 1, GO
+	ResultsTime = 6, -- who qualified
+	ChampionTime = 9, -- winner celebration before returning to the lobby
+	DefaultRoundTime = 150, -- a map can set its own timeLimit
+	-- A map is not picked again until this many other maps have been played
+	-- (when there are enough maps).
+	RecentMapMemory = 3,
 }
 
 return Config

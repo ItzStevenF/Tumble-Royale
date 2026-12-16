@@ -33,7 +33,7 @@ Add a line per session: date, who, phase, platform, pass/fail notes.
 ## Phase 1 checklist (movement, camera, surfaces)
 Status: **written and build-checked, NOT yet tested in Studio.**
 
-Start: you spawn on a lilac pad facing a runway with signs. Output window shows `[TumbleRoyale] Server started` and `[TumbleRoyale] Client started` with no red errors.
+Start (since Phase 2): you spawn in the lobby. Step on the green PRACTICE COURSE pad to reach the test arena; the green pad at its finish brings you back. (In Studio, a match also starts after 20 s; turn that off for long movement sessions by setting `Config.Match.StudioMinPlayers = 99`.) Output window shows `[TumbleRoyale] Server started` and `[TumbleRoyale] Client started` with no red errors.
 
 Movement
 - [ ] Running starts at ~15 and reaches ~23 speed after holding forward ~0.35 s (debug HUD "Speed").
@@ -65,3 +65,32 @@ Platforms
 - [ ] Output shows no `[MovementValidator]` warnings during normal play (bounce pads may cause one; note it).
 
 Record tuning changes in `07-design-decisions.md`.
+
+---
+
+## Phase 2 checklist (lobby, rounds, qualification)
+Status: **written and build-checked, NOT yet tested in Studio.**
+
+Solo (Play button)
+- [ ] You spawn in the lobby (round purple floor, TUMBLE ROYALE sign, podium, pink bounce pads). Top banner reads "Match starting" with a 20 s countdown (one player is enough in Studio).
+- [ ] Practice pad sends you to the test arena; falling there puts you back on the last checkpoint instead of killing you; the green pad at the end returns you to the lobby.
+- [ ] At 0 you are moved to Warm-Up Dash (far from the lobby), frozen: you can't run, jump or dive. Big text shows WARM-UP DASH and the objective.
+- [ ] 3, 2, 1 then GO!; you can move. Timer counts down from 2:00; the chip shows QUALIFIED 0 / 1.
+- [ ] Hurdles, ramp, sweeper (knocks you over), downhill conveyor (pushes you downhill, faster), bumpers all behave.
+- [ ] Falling into the green slime returns you to the last checkpoint (start, top of ramp, or start of bumper garden). No death screen.
+- [ ] Reaching the arch: QUALIFIED! 1st place; round ends; results show; next round (or final) loads. Solo plays 2 rounds, the second is labelled FINAL.
+- [ ] After the final: you are put on the lobby podium, "YOU WIN!" shows, then the lobby countdown starts again.
+- [ ] Resetting your character (Esc > Reset) mid-race puts you back on your checkpoint. Resetting during the countdown keeps you frozen.
+- [ ] Waiting out the 2:00 timer without finishing: ELIMINATED, back to the lobby after the results.
+
+Two or more players (Test > Clients and Servers)
+- [ ] With 2 players: the plan is a single final (2 > 1). The first to finish wins; the other is eliminated.
+- [ ] With 4 players: round 1 qualifies 3, then a final with 3.
+- [ ] The feed (top right) shows "X qualified (1st)" and "Y was eliminated" for everyone.
+- [ ] A player who leaves mid-race doesn't stall the round.
+- [ ] A player who joins mid-match waits in the lobby with the hint "A match is in progress..." and plays the next match.
+- [ ] Eliminated players see "You're out this time" in the lobby.
+- [ ] Output shows no errors from MatchService, MapLoader, RespawnService or MatchHud.
+
+Phones / gamepad
+- [ ] The banner, counter and big text fit on a phone screen in the device emulator and don't cover the DIVE button.

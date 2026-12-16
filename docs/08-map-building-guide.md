@@ -13,10 +13,28 @@ How to tag: select a part > Properties > Tags > add the tag name exactly. Attrib
 | `Spinner` | part, or model with PrimaryPart | `Speed` (1.2 rad/s), `Axis` (`"Y"`) | Must be **unanchored**; model parts welded to PrimaryPart. Spins around its own centre. |
 | `MovingPlatform` | part, or model with PrimaryPart | `Axis` (`"X"`), `Travel` (24), `Period` (5), `Phase` (0..1) | Must be **unanchored**. Moves back and forth around where it was placed. |
 | `Knockback` | obstacle part | `Force` (60), `Up` (22) | Knocks players away on touch; combine with Spinner for sweepers. |
-| `Hazard` | lava/slime/kill floor | - | Touching it kills (Phase 2: eliminates). |
+| `Hazard` | lava/slime/kill floor | - | Touching it counts as a fall: back to your checkpoint (survival modes may eliminate instead). |
+| `Checkpoint` | invisible strip or pad | `Order` (0) | Saves your respawn point. Higher Order = further along; you never go back. |
+| `Finish` | invisible volume | - | Race mode: entering it qualifies you. |
+| `Teleporter` | pad | `Destination` (Vector3), `SetCheckpoint` (bool) | Lobby/practice only; ignored while you are in a round. |
 
 Rules of thumb
 - Keep hazards warm colours (orange, pink, neon), safe floors cool/light.
 - Leave room: 12+ studs wide paths for crowds of 24.
 - Use simple collision (boxes, cylinders); detailed meshes should have `CollisionFidelity = Box` or `Hull`.
 - Never copy Fall Guys layouts. Original obstacles only.
+
+## Adding a map (code-built)
+1. Copy `src/server/Maps/WarmUpDash.luau` to `src/server/Maps/MyMap.luau`.
+2. Change the table at the bottom: `id` (unique), `displayName`, `mode` (a file name in `src/server/GameModes`), `description`, `rounds` / `final`, `minPlayers`, `timeLimit`.
+3. In `build(model, origin)`, build everything relative to `origin`, players running toward +Z. Include:
+   - `Build.spawnGrid(model, startCenter, Vector3.zAxis, 24, 5)` (a folder named `Spawns`),
+   - what the mode needs (Race: at least one `Finish` zone),
+   - a `Hazard` floor below the course so falls reset quickly, and `Checkpoint` strips along the way.
+4. Nothing else to register: `MapRegistry` finds every module in `Maps/`.
+
+## Adding a map built in Studio
+1. Build it as a Model named exactly like its `id`. Put the model's pivot at the centre of the start area, at floor height.
+2. Inside it: a Folder `Spawns` with spawn parts, tagged parts as above.
+3. Put the Model in `ServerStorage.Maps` (create the folder; with Rojo, save it as `.rbxm` under a folder mapped there).
+4. Add `src/server/Maps/MyMap.luau` returning the definition table **without** a `build` function. The loader clones the model to the arena.

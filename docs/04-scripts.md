@@ -12,6 +12,9 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `MathUtil.luau` | Pure math helpers (smoothing, flat vectors, stun time). Unit-tested. |
 | `Spring.luau` | Critically damped spring (camera FOV). Unit-tested. |
 | `Signal.luau` | Tiny in-process event object. |
+| `MatchRules.luau` | Round plan (24>16>10>5>1, scaled to any count) and qualify targets. Unit-tested. |
+| `MapRotation.luau` | Picks the next map (fits players, final vs normal round, avoids repeats, weights). Unit-tested. |
+| `MatchState.luau` | Names of match phases, player statuses and replicated attributes. |
 
 ## Server (`src/server` -> ServerScriptService.Server)
 | File | Purpose |
@@ -21,7 +24,16 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Services/CharacterService.luau` | Character setup on spawn, disables unused Humanoid states, fall-off-map check. |
 | `Services/SurfaceService.luau` | Slippery, Conveyor, Spinner, MovingPlatform, Hazard tags. |
 | `Services/MovementValidator.luau` | Logs sustained impossible speeds (no punishment yet). |
-| `Services/TestArenaBuilder.luau` | Builds the Phase 1 movement test arena at runtime. |
+| `Services/TestArenaBuilder.luau` | Builds the Phase 1 movement test arena at runtime (reached from the lobby practice pad). |
+| `Services/RespawnService.luau` | Checkpoints, fall handling, teleporter pads, `teleport()` used by everything. |
+| `Services/LobbyBuilder.luau` | Builds the lobby (spawn, podium, bounce pads, practice pad). |
+| `Services/MatchService.luau` | The match loop: lobby, rounds, qualification, champion. |
+| `Match/MapLoader.luau` | Loads one map into `workspace.Arena` (code-built or from `ServerStorage.Maps`). |
+| `Match/MapRegistry.luau` | Collects every map definition in `Maps/`. |
+| `GameModes/init.luau` | Mode registry + the mode interface (documented in the header). |
+| `GameModes/Race.luau` | Race: first N to a `Finish` volume qualify. |
+| `Maps/WarmUpDash.luau` | Short starter race map. |
+| `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
 
 ## Client (`src/client` -> StarterPlayerScripts.Client)
 | File | Purpose |
@@ -32,11 +44,13 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Controllers/SurfaceEffects.luau` | Bouncy, Knockback, WindZone effects on the local character. |
 | `Controllers/CameraController.luau` | Zoom range, raised focus, FOV spring, shake. |
 | `Controllers/DebugHud.luau` | Movement debug overlay. |
+| `Controllers/MatchHud.luau` | Match banner, timer, qualified counter, big centre messages, feed. |
 
 ## Tests (`tests/`, run with Lune, not part of the game)
 | File | Purpose |
 |------|---------|
 | `run.luau` | Runs every `*.spec.luau` with Roblox datatypes injected. |
 | `TestKit.luau` | Minimal assertions. |
-| `MovementStateMachine.spec.luau`, `MathUtil.spec.luau` | Unit tests. |
-| `check-place.luau` | Opens the built `.rbxl`, checks expected scripts exist and every script compiles. |
+| `*.spec.luau` | Unit tests (movement states, math, round rules, map rotation). |
+| `check-place.luau` | Opens the built `.rbxl`: expected scripts exist, every script compiles, every `require` path resolves. |
+| `expected-instances.luau` | Extra instances check-place expects, added per phase. |

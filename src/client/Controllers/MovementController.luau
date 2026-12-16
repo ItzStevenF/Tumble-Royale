@@ -69,6 +69,7 @@ type Rig = {
 	lastFallSpeed: number,
 	facing: Vector3,
 	drift: { [string]: Vector3 },
+	frozen: boolean, -- server holds us still (round intro / countdown)
 }
 
 local rig: Rig? = nil
@@ -176,6 +177,22 @@ local function step(dt: number)
 	local state = machine.state
 	local humanoid = r.humanoid
 	local root = r.root
+
+	-- 0. Frozen by the server (round intro / countdown): no running,
+	-- jumping or diving until the attribute clears.
+	local frozen = player:GetAttribute("Frozen") == true
+	if frozen ~= r.frozen then
+		r.frozen = frozen
+		humanoid.JumpHeight = if frozen then 0 else M.JumpHeight
+		if frozen then
+			MovementController.resetState()
+		end
+	end
+	if frozen then
+		humanoid.WalkSpeed = 0
+		r.runTime = 0
+		return
+	end
 
 	-- 1. Ground check ---------------------------------------------------
 	local grounded, groundPart
@@ -384,6 +401,7 @@ local function onCharacterAdded(character: Model)
 		lastFallSpeed = 0,
 		facing = MathUtil.flatUnit(root.CFrame.LookVector, Vector3.zAxis),
 		drift = {},
+		frozen = false,
 	}
 	machine.onChange = function(newState, oldState)
 		onStateChanged(r, newState, oldState)
@@ -404,7 +422,7 @@ end
 --------------------------------------------------------------------------
 function MovementController.requestDive()
 	local r = rig
-	if not r or r.humanoid.Health <= 0 then
+	if not r or r.humanoid.Health <= 0 or r.frozen then
 		return
 	end
 	r.machine:tryDive(now(), r.grounded)
@@ -508,6 +526,17 @@ function MovementController.init()
 	knockRemote.OnClientEvent:Connect(function(velocityChange)
 		if typeof(velocityChange) == "Vector3" then
 			MovementController.applyKnockback(velocityChange)
+		end
+	end)
+
+	-- The server moved us (checkpoint respawn, round start): stand up.
+	local teleportRemote = Remotes.get("Teleported") :: RemoteEvent
+	teleportRemote.OnClientEvent:Connect(function()
+		MovementController.resetState()
+		local r = rig
+		if r then
+			r.lastFallSpeed = 0
+			r.runTime = 0
 		end
 	end)
 

@@ -22,6 +22,14 @@ local DEFINITIONS: { [string]: string } = {
 	-- server -> client: apply a knockback to your own character
 	-- args: (velocityChange: Vector3, stunTime: number?)
 	Knockback = "RemoteEvent",
+	-- server -> client: the server just moved your character (checkpoint
+	-- respawn, round start). Clears dive/stumble state. No args.
+	Teleported = "RemoteEvent",
+	-- server -> all clients: one-off match moments for the HUD feed.
+	-- args: (kind: string, data: { [string]: any })
+	--   "Qualified"  { name, place }    "Eliminated" { name }
+	--   "Champion"   { name }           "RoundOver"  { qualified, eliminated }
+	MatchEvent = "RemoteEvent",
 }
 
 local Remotes = {}

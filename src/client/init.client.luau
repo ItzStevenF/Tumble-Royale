@@ -14,12 +14,14 @@ local MovementController = require(Controllers.MovementController)
 local SurfaceEffects = require(Controllers.SurfaceEffects)
 local CameraController = require(Controllers.CameraController)
 local DebugHud = require(Controllers.DebugHud)
+local MatchHud = require(Controllers.MatchHud)
 
 InputController.init()
 MovementController.init()
 SurfaceEffects.init(MovementController)
 CameraController.init(MovementController)
 DebugHud.init(MovementController, InputController)
+MatchHud.init()
 
 InputController.Dive:Connect(MovementController.requestDive)
 
