@@ -31,6 +31,7 @@ local DOOR_W = 6
 local POST_W = 1.2
 local DOOR_H = 9
 local WALL_W = DOORS * DOOR_W + (DOORS + 1) * POST_W -- 43.2
+local WALL_ZS = { 32, 54, 76, 98, 120 } -- door walls (local z)
 local DOOR_COLORS = { C.peach, C.sky, C.mint }
 
 -- Picks `count` different indexes from 1..n.
@@ -87,7 +88,7 @@ local function build(model: Model, origin: Vector3)
 	Build.sign(model, "DOOR DISASTER", at(0, 14, 15), at(0, 14, -20), Vector2.new(30, 6))
 	Build.box(model, "Course", at(0, -1, 86), Vector3.new(WALL_W, 2, 140), C.floor)
 
-	for i, z in { 32, 54, 76, 98, 120 } do
+	for i, z in WALL_ZS do
 		local realCount = ({ 3, 3, 2, 2, 1 })[i]
 		wall(model, at(0, 0, z), realCount, rng, DOOR_COLORS[(i - 1) % #DOOR_COLORS + 1])
 	end
@@ -116,5 +117,19 @@ return {
 	minPlayers = 1,
 	weight = 1,
 	timeLimit = 120,
+	-- AI contestants (Phase 8): at each wall a bot picks a door
+	-- (BotLogic.chooseDoor), runs at it, and tries another if it holds.
+	botRoute = (function()
+		local xs = {}
+		for i = 1, DOORS do
+			xs[i] = -WALL_W / 2 + POST_W + (i - 1) * (DOOR_W + POST_W) + DOOR_W / 2
+		end
+		local route: { any } = { { x = 0, z = 22, spread = 20 } }
+		for _, z in WALL_ZS do
+			table.insert(route, { doors = { z = z, xs = xs } })
+		end
+		table.insert(route, { x = 0, z = 146, spread = 14 })
+		return route
+	end)(),
 	build = build,
 }

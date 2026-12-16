@@ -19,6 +19,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Contestants = require(script.Parent.Parent.Match.Contestants)
 
 local SpectateService = {}
 
@@ -46,7 +47,7 @@ local function onRequest(watcher: Player, targetUserId: any)
 	if MatchState.isInRound(watcher) then
 		return -- players in a round can't spectate
 	end
-	local target = Players:GetPlayerByUserId(targetUserId)
+	local target = Contestants.byUserId(targetUserId) -- bots have negative ids
 	if not target or target == watcher or not MatchState.isInRound(target) then
 		return
 	end

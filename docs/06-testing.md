@@ -224,3 +224,34 @@ Challenges and leaderboards
 - [ ] Leaderboards panel shows ALL TIME (may be empty in Studio) and THIS SERVER.
 - [ ] No errors in Output from DataService, ProgressionService, InventoryService, AppearanceService, LeaderboardService, ProfileController or the panels.
 
+## Phase 8 checklist (AI contestants and matchmaking)
+Status: **written and build-checked, NOT yet tested in Studio.**
+
+Bots join
+- [ ] Press PLAY alone. After the countdown the message says "Adding AI contestants..." and about 15 bots appear in the lobby, then everyone goes to the first map. No errors in Output.
+- [ ] Bots have different body colours, many wear hats or trails, and have original names over their heads.
+- [ ] Bots stand still during the intro and countdown, then run at GO.
+
+Bots race
+- [ ] Warm-Up Dash: most bots reach the finish; some jump the hurdles, others go through the gaps; the sweeper knocks some over.
+- [ ] Spin City: bots split between the belt lane and the disc lane, and between the hammer bridge and the tightrope; none try the bounce pad.
+- [ ] Door Disaster: bots run at doors, back off from solid ones and try another; doors a bot bursts stay open for others.
+- [ ] Slime Escape: bots zig-zag the pads; some fall into the slime and are knocked out.
+- [ ] A bot that falls in a checkpoint map respawns at its checkpoint and carries on from there.
+- [ ] Bots qualify and get eliminated in the feed like players; some are slow, some fast, a few make silly mistakes.
+
+Bots survive
+- [ ] Last Tile: bots keep moving and avoid holes; they fall through over time.
+- [ ] Jump Frenzy: bots hop the beams (not always) and get knocked off.
+
+Match
+- [ ] A bot can win the final: it gets the crown on the podium and the camera turns to it.
+- [ ] After the match all bots disappear and the lobby is back to real players only.
+- [ ] Eliminated: WATCH MATCH lets you spectate bots too (their names show).
+- [ ] Your rewards still arrive; bots never show up on leaderboards.
+
+Matchmaking
+- [ ] MENU > FRIENDS shows PUBLIC SERVER and "AI contestants fill matches to 16".
+- [ ] In Studio (counts as owner) the OFF / 8 / 12 / 16 / 24 buttons show; picking 8 makes the next match 8 contestants; OFF means no bots (then 1 player still starts in Studio).
+- [ ] INVITE FRIENDS opens the Roblox invite prompt in a live game.
+- [ ] Performance: with 16 bots, Developer Console (F9) > server script time stays low and there's no lag.

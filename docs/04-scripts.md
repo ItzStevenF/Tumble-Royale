@@ -20,6 +20,8 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `SettingsSchema.luau` | Player settings definitions shared by client and server. |
 | `PlayerData.luau` | Saved record shape and `reconcile` for old or broken saves. Unit-tested. |
 | `MatchState.luau` | Names of match phases, player statuses and replicated attributes. |
+| `BotLogic.luau` | Pure bot maths: names, skill, reaction delay, mistakes, route planning, door choice, wander points. Unit-tested. |
+| `BotDirectory.luau` | Reads bots from `ReplicatedStorage.Bots` (client and server): `everyone()`, `isPresent()`. |
 
 ## Server (`src/server` -> ServerScriptService.Server)
 | File | Purpose |
@@ -52,6 +54,12 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Services/InventoryService.luau` | `ProfileRequest` remote: buy, equip, claim, save settings (all validated). |
 | `Services/AppearanceService.luau` | Dresses characters: colours, part-built hats, trails. |
 | `Services/LeaderboardService.luau` | All-time crowns board and this server's board. |
+| `Services/BotService.luau` | Makes AI bots, gives them a plan each round, runs their brains, removes them after a match. |
+| `Services/MatchmakingService.luau` | Public/private server rules, minimum players, how many bots; owner settings remote. |
+| `Match/Contestants.luau` | Players plus bots: `all`, `fromPart`, `fromCharacter`, `byUserId`, `isBot`, `isPresent`. |
+| `Bots/Bot.luau` | One bot: Player-like object, its folder in `ReplicatedStorage.Bots`, builds its R15 character. |
+| `Bots/BotBrain.luau` | A bot's decisions: follow the route, pick doors, wander safe spots, jump gaps and obstacles, react late or miss. |
+| `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions. |
 | `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
@@ -76,6 +84,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Settings.luau` | Player options and their Changed signal. |
 | `src/first/LoadingScreen.client.luau` | Loading screen (ReplicatedFirst). |
 | `Ui/Theme.luau` | Shared UI look (font, colours, panel/label/button builders). |
+| `Ui/Panels/Friends.luau` | FRIENDS panel: server type, INVITE FRIENDS, owner bot settings. |
 
 ## Tests (`tests/`, run with Lune, not part of the game)
 | File | Purpose |

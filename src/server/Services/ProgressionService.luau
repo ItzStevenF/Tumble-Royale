@@ -26,6 +26,7 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local DataService = require(script.Parent.DataService)
 local MatchService = require(script.Parent.MatchService)
+local Contestants = require(script.Parent.Parent.Match.Contestants)
 
 local ProgressionService = {}
 
@@ -124,6 +125,9 @@ end
 
 local function onRoundEnded(info: any)
 	for _, player in info.qualified do
+		if Contestants.isBot(player) then
+			continue -- bots earn nothing and save nothing
+		end
 		local t = tallyFor(player)
 		t.rounds += 1
 		if info.mode == "Race" then
@@ -135,6 +139,9 @@ local function onRoundEnded(info: any)
 	if info.isFinal then
 		for _, list in { info.qualified, info.eliminated } do
 			for _, player in list do
+				if Contestants.isBot(player) then
+					continue
+				end
 				tallyFor(player).reachedFinal = true
 			end
 		end
@@ -143,6 +150,9 @@ end
 
 local function onMatchEnded(info: any)
 	for _, player in info.contestants do
+		if Contestants.isBot(player) then
+			continue
+		end
 		local t = tallyFor(player)
 		local won = player == info.champion
 		local place = if won then 1 else (player:GetAttribute(Attr.MatchPlace) or 0)

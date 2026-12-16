@@ -223,5 +223,32 @@ return {
 	minPlayers = 1,
 	weight = 2,
 	timeLimit = 180,
+	-- AI contestants (Phase 8). Bots never take the Sky Bridge bounce pad
+	-- (a long blind jump); bolder bots pick the spinning discs and the
+	-- tightrope, careful ones the belt lane and the hammer bridge.
+	botRoute = {
+		{ x = 0, z = 24, spread = 30 },
+		{ x = 0, z = 90, spread = 26 },
+		{ x = 0, z = 98, spread = 10 },
+		{
+			branch = {
+				{ risk = 0.25, points = { { x = -16, z = 107, spread = 4 }, { x = -16, z = 163, spread = 4 } } },
+				{ risk = 0.7, points = { { x = 0, z = 107, spread = 3 }, { x = 0, z = 163, spread = 3 } } },
+			},
+		},
+		{ x = 0, z = 170, spread = 10 },
+		{
+			branch = {
+				{ risk = 0.35, points = { { x = 0, z = 178, spread = 6 }, { x = 0, z = 235, spread = 6 } } },
+				{ risk = 0.85, points = { { x = -14, z = 178, spread = 0 }, { x = -14, z = 235, spread = 0 } } },
+			},
+		},
+		{ x = 0, z = 242, spread = 8 },
+		{ x = 0, z = 274, spread = 12 },
+		{ x = 0, z = 302, spread = 8 },
+		{ x = 0, z = 330, spread = 10 },
+		{ x = 0, z = 362, spread = 10 },
+		{ x = 0, z = 378, spread = 12 },
+	},
 	build = build,
 }

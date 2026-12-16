@@ -36,6 +36,7 @@ MenuController.setPanel("CUSTOMIZE", require(Panels.Customize)(ProfileController
 MenuController.setPanel("SHOP", require(Panels.Shop)(ProfileController))
 MenuController.setPanel("CHALLENGES", require(Panels.Challenges)(ProfileController))
 MenuController.setPanel("LEADERBOARDS", require(Panels.Leaderboards)())
+MenuController.setPanel("FRIENDS", require(Panels.Friends)())
 MenuController.init()
 ResultsController.init(MenuController.setReady)
 ProfileHud.init(ProfileController)

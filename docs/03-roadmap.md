@@ -2,7 +2,7 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 7**
+Latest phase written: **Phase 8**
 
 | Phase | Scope | Status |
 |------|-------|--------|
@@ -13,7 +13,7 @@ Latest phase written: **Phase 7**
 | 5 | Spectator mode, elimination, championship | Written, not Studio-tested |
 | 6 | Menus and UI | Written, not Studio-tested |
 | 7 | Customization and persistent progression | Written, not Studio-tested |
-| 8 | AI contestants, advanced matchmaking | Not started |
+| 8 | AI contestants, advanced matchmaking | Written, not Studio-tested |
 | 9 | More maps, modes, cosmetics | Not started |
 | 10 | Optimization, security, release prep | Not started |
 
@@ -83,5 +83,13 @@ Latest phase written: **Phase 7**
 - Settings are now saved with your profile.
 - Profile badge (`Controllers/ProfileHud.luau`): level, XP bar, coins and crowns in the lobby.
 
+## Phase 8 contents
+- AI contestants ("bots"). When the lobby countdown ends, empty spots are filled with bots up to `Config.Bots.FillTo` (16) contestants. With bots on, one player who presses PLAY is enough to start a match on a public server (`Config.Bots.MinHumans`).
+- Each bot has its own skill (bell curve around `Config.Bots.AverageSkill`), which sets reaction time, a slightly lower top speed, how often it misses a jump or reacts late, which lane it likes and how bold it is. Original two-part names ("Wobblebean", "Pudding Pop" style). Every bot gets its own body colour and most wear shop cosmetics. Pure logic in `Shared/BotLogic.luau` (unit-tested).
+- Bots play fair: they steer with `Humanoid:Move` and jump with `Humanoid.Jump` like a player, see the course with raycasts, never teleport except the checkpoint respawn a player gets, and never read which doors are real. Server-side they get knocked over by sweepers and bumpers and launched by bounce pads with the same numbers as players.
+- Every map has bot directions: race maps a `botRoute` (points toward the finish, with branches for Spin City's lanes and hammer row and Slime Escape's Backslide or side stairs, and door walls for Door Disaster); survival maps a `botArea`. Maps without them still work (bots head for the finish, or wander around the spawns).
+- Bots are full contestants: they qualify, get eliminated, show in the feed, can win the crown, and can be spectated. They earn and save nothing and are removed after each match.
+- Matchmaking (`Services/MatchmakingService.luau`): public or private server, minimum players, how many bots. On a private server one player can start, and the owner picks OFF / 8 / 12 / 16 / 24 contestants in the new FRIENDS panel. Everyone can press INVITE FRIENDS (Roblox's own invite prompt).
+
 ## Upcoming (in order)
-Phase 8 next. See each phase's section in `06-testing.md` for what must be verified.
+Phase 9 next. See each phase's section in `06-testing.md` for what must be verified.

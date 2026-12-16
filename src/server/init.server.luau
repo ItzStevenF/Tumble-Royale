@@ -34,6 +34,8 @@ local SERVICE_ORDER = {
 	"AppearanceService", -- colours, hats, trails
 	"InventoryService", -- buy / equip / claim / settings requests
 	"LeaderboardService",
+	"MatchmakingService", -- private servers, bot fill settings
+	"BotService", -- AI contestants (thinks on Heartbeat)
 	"MatchService", -- start() runs the match loop forever
 	"ProgressionService", -- XP, coins, stats (listens to MatchService)
 }

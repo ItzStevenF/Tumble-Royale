@@ -81,6 +81,13 @@ Lobby ─(enough players)─▶ Intermission ─▶ for each round:
 - Placement lives on player attributes `MatchPlace` and `MatchSize`, set by `MatchService` before a status change so the client reads them in the same update. Places count down as players are knocked out; a group knocked out together at round end shares a place.
 - `CelebrationService` owns cosmetics of winning and losing: crown (`Crowned`, `Crowns` attributes), confetti, knockout burst.
 
+## Contestants and AI bots (Phase 8)
+- A contestant is a `Player` or a bot. `Match/Contestants.luau` lists both (`all()`, `fromPart(hit)`, `byUserId(id)`, `isBot(x)`, `isPresent(x)`). Anything that used to loop `Players:GetPlayers()` for gameplay (void check, hazards, crumble tiles, rising slime, crowns, spectating, the match loop) now uses it. Anything about saving or remotes skips bots.
+- `Bots/Bot.luau` looks like a Player to the match code: `Name`, `DisplayName`, negative `UserId`, `Character`, `SetAttribute`/`GetAttribute`/`GetAttributeChangedSignal`, `CharacterAdded`. Its attributes live on a Folder in `ReplicatedStorage.Bots` so clients can read status and spectate it (`Shared/BotDirectory.luau`). Characters are standard R15 rigs under `workspace.BotCharacters`, owned by the server.
+- `Bots/BotBrain.luau` decides (about 10 times a second, spread across frames by `BotService`); `Bots/BotBody.luau` senses (raycasts for floor, gaps, walls, open doors; nearby `Knockback` parts) and acts (`Humanoid:Move`, jump) and mirrors the client-side surface physics for knockback and bounce pads. Decision maths is in `Shared/BotLogic.luau`.
+- `BotService` makes bots (`fill`), gives them a plan each round from the map's `botRoute` / `botArea` (`startRound`), and removes them after the match (`clear`). Dead bots respawn at their checkpoint (or the lobby) after `Config.Bots.RespawnDelay`.
+- `MatchmakingService` publishes `ServerType`, `PrivateOwner`, `BotsEnabled`, `BotFillTo` on the MatchState folder and answers `minPlayers()` and `botsFor(humans)` for `MatchService`. The private-server owner changes settings with the `MatchSettings` remote (validated, rate-limited).
+
 ## Data, progression and cosmetics (Phase 7)
 - One DataStore record per player (`Config.Data.StoreName`), shape in `Shared/PlayerData.luau`: coins, xp, crowns, stats, owned item ids, equipped item per category, settings, challenges. `PlayerData.reconcile` cleans anything old or broken, so adding a field or item never breaks old saves.
 - `DataService` is the only code that touches the DataStore. Others call `DataService.get(player)` / `DataService.update(player, fn)` and listen to `DataService.Changed(player, key)`.

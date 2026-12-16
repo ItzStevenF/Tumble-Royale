@@ -236,4 +236,43 @@ Config.Data = {
 	RequestCooldown = 0.25, -- shop / equip / claim requests per player
 }
 
+--------------------------------------------------------------------------
+-- AI contestants (Phase 8). Bots fill empty spots so a match can start
+-- with just a few real players. See server/Services/BotService.luau.
+--------------------------------------------------------------------------
+Config.Bots = {
+	Enabled = true,
+	-- Bots top the match up to this many contestants (never above
+	-- Config.Match.MaxContestants). 0 = never add bots.
+	FillTo = 16,
+	-- Real players (who pressed PLAY) needed before bots fill the rest.
+	MinHumans = 1,
+	-- 0..1: how good the field is on average (each bot varies around it).
+	AverageSkill = 0.55,
+	-- Chance each cosmetic slot gets a random shop item instead of the default.
+	CosmeticChance = 0.7,
+	ThinkInterval = 0.1, -- seconds between decisions
+	StunTime = 0.9, -- seconds a bot stays down after a big knock
+	RespawnDelay = 1.5,
+	-- Roblox's standard R15 animations (not custom art; swap in your own).
+	Animations = {
+		Idle = "rbxassetid://507766388",
+		Walk = "rbxassetid://507777826",
+		Run = "rbxassetid://507767714",
+		Jump = "rbxassetid://507765000",
+		Fall = "rbxassetid://507767968",
+	},
+}
+
+--------------------------------------------------------------------------
+-- Matchmaking (Phase 8)
+--------------------------------------------------------------------------
+Config.Matchmaking = {
+	-- Private (VIP) servers: the owner can change these from the menu.
+	PrivateMinPlayers = 1,
+	PrivateBotsDefault = true,
+	PrivateFillToChoices = { 0, 8, 12, 16, 24 },
+	SettingsCooldown = 0.5,
+}
+
 return Config

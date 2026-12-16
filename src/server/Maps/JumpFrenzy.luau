@@ -100,6 +100,8 @@ return {
 	minPlayers = 1,
 	weight = 1,
 	timeLimit = 100,
+	-- AI contestants (Phase 8): stay on the disc and hop the beams.
+	botArea = { x = 0, z = 0, radius = 24, margin = 4 },
 	build = build,
 	start = start,
 }

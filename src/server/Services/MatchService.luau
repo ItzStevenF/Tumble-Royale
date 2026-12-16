@@ -19,6 +19,11 @@
 	the next match. Players who leave are simply dropped; the round rules
 	adapt (MatchRules.targetFor). In Studio a single player can play the
 	whole loop (Config.Match.StudioMinPlayers).
+
+	Phase 8: a contestant can be a Player or an AI bot (Match/Contestants).
+	When the lobby countdown ends, BotService fills the empty spots
+	(MatchmakingService says how many). Bots get the same rounds, rules,
+	checkpoints and results as players, and are removed after the match.
 ]]
 
 local Players = game:GetService("Players")
@@ -34,10 +39,13 @@ local Signal = require(ReplicatedStorage.Shared.Signal)
 
 local Server = script.Parent.Parent
 local GameModes = require(Server.GameModes)
+local BotService = require(script.Parent.BotService)
 local CelebrationService = require(script.Parent.CelebrationService)
+local Contestants = require(Server.Match.Contestants)
 local LobbyBuilder = require(script.Parent.LobbyBuilder)
 local MapLoader = require(Server.Match.MapLoader)
 local MapRegistry = require(Server.Match.MapRegistry)
+local MatchmakingService = require(script.Parent.MatchmakingService)
 local ReadyService = require(script.Parent.ReadyService)
 local RespawnService = require(script.Parent.RespawnService)
 
@@ -95,8 +103,9 @@ local function setPlace(player: Player, place: number)
 	player:SetAttribute(Attr.MatchPlace, place)
 end
 
+-- Still in the server? (Works for players and bots.)
 local function isInGame(player: Player): boolean
-	return player.Parent == Players
+	return Contestants.isPresent(player)
 end
 
 local function stillHere(list: { Player }): { Player }
@@ -110,7 +119,7 @@ local function stillHere(list: { Player }): { Player }
 end
 
 local function minPlayers(): number
-	return if RunService:IsStudio() then M.StudioMinPlayers else M.MinPlayers
+	return MatchmakingService.minPlayers()
 end
 
 local function rootOf(player: Player): BasePart?
@@ -210,6 +219,14 @@ local function runLobby(): { Player }
 					end
 				end
 				if #contestants >= needed then
+					-- Fill the empty spots with AI contestants.
+					local botCount = math.min(MatchmakingService.botsFor(#contestants), M.MaxContestants - #contestants)
+					if botCount > 0 then
+						setPhase(Phase.Intermission, 0, "Adding AI contestants...")
+						for _, bot in BotService.fill(botCount) do
+							table.insert(contestants, bot)
+						end
+					end
 					return contestants
 				end
 			end
@@ -276,6 +293,7 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 	end
 
 	placeOnSpawns(alive, loaded.spawns)
+	BotService.startRound(loaded, def)
 	setPhase(Phase.Intro, M.IntroTime, def.description or "")
 	waitFor(M.IntroTime)
 	setPhase(Phase.Countdown, M.CountdownTime)
@@ -373,6 +391,7 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 	if runtime and runtime.cleanup then
 		pcall(runtime.cleanup)
 	end
+	BotService.endRound()
 	local qualified, eliminated = mode:getResults()
 	mode:cleanup()
 	currentMode = nil
@@ -465,7 +484,7 @@ local function runMatch(contestants: { Player })
 	end
 
 	-- Champion celebration ----------------------------------------------------
-	for _, player in Players:GetPlayers() do
+	for _, player in Contestants.all() do
 		if player ~= champion then
 			sendToLobby(player)
 		end
@@ -494,6 +513,7 @@ local function runMatch(contestants: { Player })
 		arena:ClearAllChildren()
 	end
 	waitFor(M.ChampionTime)
+	BotService.clear()
 	matchRunning = false
 end
 
@@ -547,6 +567,7 @@ function MatchService.start()
 			warn("[MatchService] match failed:", err)
 			matchRunning = false
 			RespawnService.setFallPolicy(nil)
+			BotService.clear()
 			for _, player in Players:GetPlayers() do
 				sendToLobby(player)
 			end

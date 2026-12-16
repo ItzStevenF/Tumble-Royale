@@ -30,6 +30,15 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
 7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.
 
+## Phase 8
+1. **Bot routes are first guesses.** The points in each map's `botRoute` were worked out from the build code, not watched in Studio. Expect bots to bump walls, hesitate at the Spin City discs, miss Slime Escape's moving ferries, and fall more than they should. Tune points, `spread` and `Config.Bots` after watching a few rounds.
+2. **Bot animations use standard Roblox R15 animation ids** (`Config.Bots.Animations`). Check they load; if a bot slides without moving its legs, swap in your own animation ids.
+3. **Bots can't dive** and don't feel wind zones (no map uses wind yet). They do get conveyors (physics), knockback and bounce pads (mirrored on the server).
+4. **Server cost.** Each bot raycasts a few times per think. 20 bots should be fine; watch the server's script time in the Developer Console. Lower `Config.Bots.FillTo` or raise `ThinkInterval` if needed.
+5. **No cross-server matchmaking.** Roblox fills public servers by itself and bots cover quiet times. A real queue across servers (MemoryStoreService + TeleportService) is not built.
+6. **Invite prompt** only works in a live game, not always in Studio. The FRIENDS panel then says invites aren't available.
+7. **Bots in the results.** Your placement counts bots, so "14th of 16" may include bots; rewards use the same placement.
+
 ## Phase 7
 1. **Saving needs API access.** In Studio turn on "Enable Studio Access to API Services" on a published place. Without it you play with unsaved data (by design).
 2. **UniformLook removes avatars.** Everyone looks like a jelly-bean in their chosen colours. Set `Config.Appearance.UniformLook = false` to keep Roblox avatars (cosmetic colours then only tint the body parts).

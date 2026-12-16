@@ -85,5 +85,9 @@ return {
 	minPlayers = 1,
 	weight = 1,
 	timeLimit = 150,
+	-- AI contestants (Phase 8): wander to tiles that still exist, never
+	-- standing still for long (tiles crumble underfoot).
+	botArea = { x = 0, z = 0, radius = 30, margin = 3 },
+	botKeepMoving = true,
 	build = build,
 }

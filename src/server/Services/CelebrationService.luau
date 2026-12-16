@@ -23,6 +23,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Cosmetics = require(ReplicatedStorage.Shared.Cosmetics)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
+local Contestants = require(script.Parent.Parent.Match.Contestants)
 
 local CelebrationService = {}
 
@@ -122,7 +123,7 @@ function CelebrationService.crown(player: Player)
 end
 
 function CelebrationService.clearCrowns()
-	for _, player in Players:GetPlayers() do
+	for _, player in Contestants.all() do
 		if player:GetAttribute(Attr.Crowned) then
 			player:SetAttribute(Attr.Crowned, false)
 			local crown = player.Character and player.Character:FindFirstChild("TumbleCrown")

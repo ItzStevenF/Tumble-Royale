@@ -266,6 +266,16 @@ function AppearanceService.apply(player: Player)
 	lastApplied[player] = equippedKey(data)
 end
 
+-- Dress any contestant from a { equipped = {...} } table. Bots use this
+-- (they have no saved data); `who` only needs Get/SetAttribute.
+function AppearanceService.dressWith(who: any, character: Model, data: { [string]: any })
+	stripAvatar(character)
+	applyColors(character, data)
+	applyHat(who, character, data)
+	applyTrail(character, data)
+	who:SetAttribute(Attr.VictoryStyle, data.equipped.Victory)
+end
+
 local function watchCharacter(player: Player, character: Model)
 	-- Roblox adds avatar items over a moment; strip late arrivals too.
 	character.ChildAdded:Connect(function(child)

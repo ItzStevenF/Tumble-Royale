@@ -25,6 +25,8 @@ local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 
+local Contestants = require(script.Parent.Parent.Match.Contestants)
+
 local CharacterService = {}
 
 -- Called once per fall: (player, reason) where reason is "Void" or
@@ -51,6 +53,12 @@ local function setGroup(part: Instance)
 end
 
 local function onCharacterAdded(character: Model)
+	CharacterService.setupCharacter(character)
+end
+
+-- Collision group, humanoid settings and the Contestant tag. Players get
+-- this on spawn; BotService calls it for bot characters.
+function CharacterService.setupCharacter(character: Model)
 	for _, d in character:GetDescendants() do
 		setGroup(d)
 	end
@@ -127,7 +135,8 @@ function CharacterService.start()
 			return
 		end
 		accumulator = 0
-		for _, player in Players:GetPlayers() do
+		-- Players and bots (Match/Contestants).
+		for _, player in Contestants.all() do
 			local character = player.Character
 			local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 			local humanoid = CharacterService.getHumanoid(player)

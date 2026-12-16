@@ -37,7 +37,7 @@ local player = Players.LocalPlayer
 local C = Theme.Colors
 local Phase = MatchState.Phase
 
-local PANEL_ORDER = { "CUSTOMIZE", "SHOP", "CHALLENGES", "LEADERBOARDS", "SETTINGS", "HOW TO PLAY" }
+local PANEL_ORDER = { "CUSTOMIZE", "SHOP", "CHALLENGES", "LEADERBOARDS", "FRIENDS", "SETTINGS", "HOW TO PLAY" }
 
 local COMING_SOON: { [string]: string } = {
 	CUSTOMIZE = "Pick your tumbler's colours, patterns, face, hat and victory dance. Coming soon!",
@@ -430,7 +430,7 @@ local function buildMain()
 		Theme.button(list, {
 			Name = name,
 			LayoutOrder = index,
-			Size = UDim2.new(1, 0, 0, 44),
+			Size = UDim2.new(1, 0, 0, 40), -- 7 buttons + PLAY fit the 560 tall panel
 			Text = name,
 			ZIndex = 3,
 		}, function()

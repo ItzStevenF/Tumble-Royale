@@ -138,5 +138,20 @@ return {
 	minPlayers = 1,
 	weight = 1,
 	timeLimit = 120,
+	-- AI contestants (Phase 8): local x/z points toward the finish. Lanes
+	-- go through the hurdle gaps; `spread` is how far a bot may wander.
+	botRoute = {
+		{ x = 0, z = 22, spread = 20 },
+		{ x = -10, z = 30, spread = 3 },
+		{ x = -10, z = 35, spread = 2 },
+		{ x = 10, z = 46, spread = 3 },
+		{ x = 10, z = 51, spread = 2 },
+		{ x = 0, z = 62, spread = 16 },
+		{ x = 0, z = 102, spread = 16 },
+		{ x = 0, z = 140, spread = 14 },
+		{ x = 0, z = 182, spread = 14 },
+		{ x = 0, z = 210, spread = 18 },
+		{ x = 0, z = 240, spread = 12 },
+	},
 	build = build,
 }

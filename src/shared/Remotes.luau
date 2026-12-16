@@ -49,6 +49,10 @@ local DEFINITIONS: { [string]: string } = {
 	ProfileRequest = "RemoteFunction",
 	-- client -> server: leaderboard data. -> { allTime = {...}, server = {...} }
 	GetLeaderboards = "RemoteFunction",
+	-- client -> server: private-server owner changes a match setting.
+	-- args: (key: "BotsEnabled" | "BotFillTo", value). Validated on the
+	-- server; the result shows up as MatchState attributes.
+	MatchSettings = "RemoteEvent",
 }
 
 local Remotes = {}

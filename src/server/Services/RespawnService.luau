@@ -28,6 +28,7 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Tags = require(ReplicatedStorage.Shared.Tags)
 
 local CharacterService = require(script.Parent.CharacterService)
+local Contestants = require(script.Parent.Parent.Match.Contestants)
 
 local RespawnService = {}
 
@@ -39,9 +40,9 @@ local teleporterCooldown: { [Player]: number } = {}
 
 local LIFT = Vector3.new(0, 3, 0) -- spawn a little above the surface
 
-local function playerFromHit(hit: BasePart): Player?
-	local model = hit:FindFirstAncestorOfClass("Model")
-	return model and Players:GetPlayerFromCharacter(model)
+-- Player or bot (Match/Contestants) whose character touched a part.
+local function playerFromHit(hit: BasePart): any
+	return Contestants.fromPart(hit)
 end
 
 -- Stand-on point on top of a part, facing the part's flat LookVector.
@@ -68,7 +69,10 @@ function RespawnService.teleport(player: Player, cframe: CFrame)
 	character:PivotTo(cframe + LIFT)
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.AssemblyAngularVelocity = Vector3.zero
-	;(Remotes.get("Teleported") :: RemoteEvent):FireClient(player)
+	-- Bots have no client to tell.
+	if typeof(player) == "Instance" then
+		(Remotes.get("Teleported") :: RemoteEvent):FireClient(player)
+	end
 end
 
 -- Save a respawn point. Ignored if the player already has a later one,

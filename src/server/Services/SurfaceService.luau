@@ -19,7 +19,6 @@
 ]]
 
 local CollectionService = game:GetService("CollectionService")
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -27,6 +26,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local Tags = require(ReplicatedStorage.Shared.Tags)
 
 local CharacterService = require(script.Parent.CharacterService)
+local Contestants = require(script.Parent.Parent.Match.Contestants)
 
 local SurfaceService = {}
 
@@ -324,8 +324,8 @@ local function setupHazard(instance: Instance)
 	end
 	for _, part in parts do
 		part.Touched:Connect(function(hit)
-			local character = hit:FindFirstAncestorOfClass("Model")
-			local player = character and Players:GetPlayerFromCharacter(character)
+			-- Players and bots alike (Match/Contestants).
+			local player = Contestants.fromPart(hit)
 			if not player then
 				return
 			end

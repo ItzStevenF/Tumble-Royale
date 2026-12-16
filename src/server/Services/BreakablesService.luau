@@ -25,7 +25,6 @@
 ]]
 
 local CollectionService = game:GetService("CollectionService")
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -33,6 +32,7 @@ local TweenService = game:GetService("TweenService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Tags = require(ReplicatedStorage.Shared.Tags)
+local Contestants = require(script.Parent.Parent.Match.Contestants)
 
 local BreakablesService = {}
 
@@ -175,7 +175,7 @@ local function scan()
 		return
 	end
 	local live = arenaLive()
-	for _, player in Players:GetPlayers() do
+	for _, player in Contestants.all() do -- players and bots
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")

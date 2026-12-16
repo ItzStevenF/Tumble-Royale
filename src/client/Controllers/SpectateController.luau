@@ -20,6 +20,7 @@ local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local BotDirectory = require(ReplicatedStorage.Shared.BotDirectory)
 local Config = require(ReplicatedStorage.Shared.Config)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -62,7 +63,8 @@ end
 -- Players worth watching: still in the round, with a character.
 local function candidates(): { Player }
 	local list = {}
-	for _, p in Players:GetPlayers() do
+	-- Players and AI bots (bots are read from ReplicatedStorage.Bots).
+	for _, p in BotDirectory.everyone() do
 		if p ~= player and MatchState.isInRound(p) and humanoidOf(p) then
 			table.insert(list, p)
 		end
@@ -252,7 +254,7 @@ end
 -- Victory cam: everyone looks at the champion for a moment.
 local function onChampionPhase()
 	stop()
-	for _, p in Players:GetPlayers() do
+	for _, p in BotDirectory.everyone() do
 		if MatchState.getStatus(p) == Status.Champion and p ~= player then
 			local humanoid = humanoidOf(p)
 			if humanoid then
@@ -311,7 +313,7 @@ function SpectateController.init()
 		while true do
 			task.wait(0.25)
 			if target then
-				if target.Parent ~= Players or not MatchState.isInRound(target) or not humanoidOf(target) then
+				if not BotDirectory.isPresent(target) or not MatchState.isInRound(target) or not humanoidOf(target) then
 					cycle(1)
 				else
 					-- A respawned target has a new Humanoid.

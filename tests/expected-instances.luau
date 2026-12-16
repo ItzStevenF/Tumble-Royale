@@ -53,4 +53,14 @@ return {
 	{ "StarterPlayer.StarterPlayerScripts.Client.Ui.Panels.Shop", "ModuleScript" },
 	{ "StarterPlayer.StarterPlayerScripts.Client.Ui.Panels.Challenges", "ModuleScript" },
 	{ "StarterPlayer.StarterPlayerScripts.Client.Ui.Panels.Leaderboards", "ModuleScript" },
+	-- Phase 8
+	{ "ReplicatedStorage.Shared.BotLogic", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.BotDirectory", "ModuleScript" },
+	{ "ServerScriptService.Server.Match.Contestants", "ModuleScript" },
+	{ "ServerScriptService.Server.Bots.Bot", "ModuleScript" },
+	{ "ServerScriptService.Server.Bots.BotBody", "ModuleScript" },
+	{ "ServerScriptService.Server.Bots.BotBrain", "ModuleScript" },
+	{ "ServerScriptService.Server.Services.BotService", "ModuleScript" },
+	{ "ServerScriptService.Server.Services.MatchmakingService", "ModuleScript" },
+	{ "StarterPlayer.StarterPlayerScripts.Client.Ui.Panels.Friends", "ModuleScript" },
 }

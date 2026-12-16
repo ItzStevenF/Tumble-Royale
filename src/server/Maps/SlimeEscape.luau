@@ -24,7 +24,6 @@
 	missed.
 ]]
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
@@ -33,6 +32,7 @@ local Tags = require(ReplicatedStorage.Shared.Tags)
 local Build = require(script.Parent.Parent.Util.Build)
 local Obstacles = require(script.Parent.Parent.Util.Obstacles)
 local CharacterService = require(script.Parent.Parent.Services.CharacterService)
+local Contestants = require(script.Parent.Parent.Match.Contestants)
 
 local C = Build.Colors
 local W = 30
@@ -144,7 +144,7 @@ local function start(loaded, _ctx)
 			end
 			local pos = slime.Position
 			slime.Position = Vector3.new(pos.X, baseY + top - SLIME_THICKNESS / 2, pos.Z)
-			for _, player in Players:GetPlayers() do
+			for _, player in Contestants.all() do
 				-- Only players still climbing; finishers are safe on the summit.
 				if MatchState.getStatus(player) == MatchState.Status.Contestant then
 					local character = player.Character
@@ -169,6 +169,34 @@ return {
 	minPlayers = 1,
 	weight = 1,
 	timeLimit = 110,
+	-- AI contestants (Phase 8): zig-zag the pads, then either fight up
+	-- the Backslide (bold) or take the side stairs (careful).
+	botRoute = {
+		{ x = 0, z = 20, spread = 16 },
+		{ x = 0, z = 56, spread = 14 },
+		{ x = 0, z = 74, spread = 10 },
+		{ x = -6, z = 80, spread = 2 },
+		{ x = 6, z = 88, spread = 2 },
+		{ x = -6, z = 96, spread = 2 },
+		{ x = 6, z = 104, spread = 2 },
+		{ x = -6, z = 110, spread = 2 },
+		{ x = 0, z = 118, spread = 10 },
+		{
+			branch = {
+				{ risk = 0.6, points = { { x = 0, z = 126, spread = 12 }, { x = 0, z = 164, spread = 12 } } },
+				{
+					risk = 0.2,
+					points = { { x = W / 2 + 3.5, z = 126, spread = 0 }, { x = W / 2 + 3.5, z = 166, spread = 0 } },
+				},
+			},
+		},
+		{ x = 0, z = 172, spread = 10 },
+		{ x = 0, z = 184, spread = 3 },
+		{ x = 0, z = 196, spread = 3 },
+		{ x = 0, z = 206, spread = 10 },
+		{ x = 0, z = 232, spread = 10 },
+		{ x = 0, z = 246, spread = 10 },
+	},
 	build = build,
 	start = start,
 }

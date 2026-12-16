@@ -1,0 +1,282 @@
+--[[
+	BotBrain (server)
+	=================
+	Decides what one bot does, about ten times a second. It only steers
+	(Humanoid:Move) and jumps (Humanoid.Jump), the same controls a player
+	has, so bots can be knocked over, miss jumps and fall like anyone.
+
+	Plans (set by BotService when a round starts):
+	  { kind = "idle" }
+	  { kind = "race", origin = Vector3, steps = { BotLogic.Step } }
+	      follow the map's botRoute toward +Z; doors are tried one by one
+	  { kind = "survive", origin = Vector3, area = { x, z, radius, margin },
+	    keepMoving = boolean }
+	      wander to safe spots inside the area; hop moving low beams
+
+	Believable, not perfect: every reaction waits for the bot's reaction
+	time and can come late or not at all (BotLogic.reactionDelay); now and
+	then a bot hesitates; stuck bots jump and try another line.
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local BotLogic = require(ReplicatedStorage.Shared.BotLogic)
+local MatchState = require(ReplicatedStorage.Shared.MatchState)
+local MathUtil = require(ReplicatedStorage.Shared.MathUtil)
+
+local BotBody = require(script.Parent.BotBody)
+
+local BotBrain = {}
+BotBrain.__index = BotBrain
+
+local Status = MatchState.Status
+local DOOR_HEIGHT = 4 -- where bots look to see if a door is open
+
+function BotBrain.new(bot: any)
+	local rng = Random.new()
+	local self = setmetatable({
+		bot = bot,
+		rng = rng,
+		rand = function()
+			return rng:NextNumber()
+		end,
+		body = nil :: any,
+		plan = { kind = "idle" },
+		index = 1,
+		jumpAt = nil :: number?,
+		noticedUntil = 0,
+		dodge = Vector3.zero,
+		dodgeUntil = 0,
+		pauseUntil = 0,
+		nextHesitationCheck = 0,
+		progress = BotLogic.newProgress(0, os.clock()),
+		target = nil :: Vector3?,
+		targetUntil = 0,
+		door = nil :: number?,
+		doorTried = {} :: { boolean },
+		doorSince = 0,
+		lastZ = 0,
+	}, BotBrain)
+	return self
+end
+
+function BotBrain.attach(self: any, character: Model)
+	self.body = BotBody.new(character)
+	self.jumpAt = nil
+	-- After a respawn, carry on from the nearest step ahead.
+	if self.plan.kind == "race" then
+		task.defer(function()
+			if self.body and self.body:alive() then
+				local localZ = (self.body.root.Position - self.plan.origin).Z
+				self.index = BotLogic.resumeIndex(self.plan.steps, localZ)
+				self.door = nil
+			end
+		end)
+	end
+end
+
+function BotBrain.setPlan(self: any, plan: any)
+	self.plan = plan
+	self.index = 1
+	self.door = nil
+	self.doorTried = {}
+	self.target = nil
+	self.jumpAt = nil
+	self.progress = BotLogic.newProgress(-math.huge, os.clock())
+end
+
+--------------------------------------------------------------------------
+-- Helpers
+--------------------------------------------------------------------------
+
+-- Decide to jump after the bot's reaction time (if it notices at all).
+function BotBrain._react(self: any, now: number, scale: number?)
+	if self.jumpAt or now < self.noticedUntil then
+		return
+	end
+	-- One decision per hazard: don't re-roll a miss every tick.
+	self.noticedUntil = now + 0.6
+	local delay = BotLogic.reactionDelay(self.bot.profile, self.rand)
+	if delay then
+		self.jumpAt = now + delay * (scale or 1)
+	end
+end
+
+function BotBrain._sidestep(self: any, direction: Vector3, now: number, seconds: number)
+	local side = Vector3.new(-direction.Z, 0, direction.X)
+	if self.rng:NextNumber() < 0.5 then
+		side = -side
+	end
+	self.dodge = side * 0.9
+	self.dodgeUntil = now + seconds
+end
+
+-- Shared reflexes for any plan moving in `direction`.
+function BotBrain._reflexes(self: any, direction: Vector3, now: number, avoidGaps: boolean)
+	local body = self.body
+	if body:grounded() then
+		if body:gapAhead(direction, 3.5) and not body:gapAhead(direction, 1) then
+			if avoidGaps then
+				self.target = nil -- survival: pick somewhere else instead
+			else
+				self:_react(now, 0.4) -- gaps need quick feet
+			end
+		end
+		local obstacle = body:obstacleAhead(direction, 3)
+		if obstacle == "low" then
+			self:_react(now, 0.5)
+		elseif obstacle == "wall" and now > self.dodgeUntil then
+			self:_sidestep(direction, now, 0.8)
+		end
+	end
+	for _, threat in body:threats(9) do
+		if threat.approaching then
+			if threat.low then
+				self:_react(now)
+			elseif threat.high and now > self.dodgeUntil and self.rng:NextNumber() < self.bot.profile.skill then
+				-- Can't dive under like a player; good bots step out of the way.
+				self:_sidestep(direction, now, 0.6)
+			end
+		end
+	end
+	if self.jumpAt and now >= self.jumpAt then
+		self.jumpAt = nil
+		body:jump()
+	end
+end
+
+--------------------------------------------------------------------------
+-- Plans
+--------------------------------------------------------------------------
+function BotBrain._race(self: any, now: number): Vector3?
+	local plan = self.plan
+	local body = self.body
+	local pos = body.root.Position
+	local localPos = pos - plan.origin
+
+	-- Sent back to a checkpoint: jump back in the step list.
+	if localPos.Z < self.lastZ - 8 then
+		self.index = BotLogic.resumeIndex(plan.steps, localPos.Z)
+		self.door = nil
+		self.progress = BotLogic.newProgress(localPos.Z, now)
+	end
+	self.lastZ = localPos.Z
+
+	local step = plan.steps[self.index]
+	while step and localPos.Z > step.z + (if step.kind == "doors" then 2 else -1) do
+		self.index += 1
+		self.door = nil
+		self.doorTried = {}
+		step = plan.steps[self.index]
+	end
+	if not step then
+		-- Past the last step: keep running forward to the finish.
+		return Vector3.zAxis
+	end
+
+	local target: Vector3
+	if step.kind == "doors" then
+		local xs = step.xs :: { number }
+		if not self.door then
+			local looksOpen = {}
+			for i, x in xs do
+				local eye = plan.origin + Vector3.new(x, body:feetY() - plan.origin.Y + DOOR_HEIGHT, step.z - 6)
+				looksOpen[i] = body:clearAt(eye, Vector3.zAxis, 8)
+			end
+			self.door = BotLogic.chooseDoor(xs, looksOpen, self.doorTried, localPos.X, self.bot.profile, self.rand)
+			self.doorSince = now
+		end
+		target = plan.origin + Vector3.new(xs[self.door], 0, step.z + 4)
+		-- Bumped a solid door: try another one.
+		if localPos.Z > step.z - 3 and now - self.doorSince > self.bot.profile.patience then
+			self.doorTried[self.door] = true
+			self.door = nil
+		end
+	else
+		target = plan.origin + Vector3.new(step.x, 0, step.z)
+	end
+
+	-- Stuck on something: hop and try a slightly different line.
+	if BotLogic.stuckFor(self.progress, localPos.Z, now, 1.5) > 2.5 then
+		self.progress = BotLogic.newProgress(localPos.Z, now)
+		body:jump()
+		self:_sidestep(Vector3.zAxis, now, 1)
+	end
+
+	local direction = MathUtil.flatUnit(target - pos, Vector3.zAxis)
+	self:_reflexes(direction, now, false)
+	return direction
+end
+
+function BotBrain._survive(self: any, now: number): Vector3?
+	local plan = self.plan
+	local body = self.body
+	local pos = body.root.Position
+	local area = plan.area
+	local reached = self.target and MathUtil.flat(self.target - pos).Magnitude < 2.5
+	if not self.target or reached or now > self.targetUntil then
+		if reached and not plan.keepMoving and self.rng:NextNumber() < 0.5 then
+			-- Stand still for a moment, like a person catching their breath.
+			self.pauseUntil = now + 0.5 + self.rng:NextNumber() * 1.5
+		end
+		for _ = 1, 6 do
+			local x, z = BotLogic.wanderPoint(area.x, area.z, area.radius, area.margin, self.bot.profile, self.rand)
+			local candidate = plan.origin + Vector3.new(x, 0, z)
+			if body:groundAt(candidate, 4) then
+				self.target = candidate
+				break
+			end
+		end
+		self.targetUntil = now + (if plan.keepMoving then 1.2 else 3) + self.rng:NextNumber() * 2
+	end
+	if not self.target then
+		return nil
+	end
+	local direction = MathUtil.flatUnit(self.target - pos, Vector3.zAxis)
+	self:_reflexes(direction, now, true)
+	return direction
+end
+
+--------------------------------------------------------------------------
+
+function BotBrain.update(self: any, now: number)
+	local body = self.body
+	if not body or not body:alive() then
+		return
+	end
+	body:react(now)
+	local bot = self.bot
+	if bot:GetAttribute(MatchState.Attr.Frozen) or self.plan.kind == "idle" then
+		body:move(Vector3.zero)
+		return
+	end
+	local status = bot:GetAttribute(MatchState.Attr.Status)
+	if status ~= Status.Contestant then
+		body:move(Vector3.zero)
+		return
+	end
+	-- The odd moment of hesitation.
+	if now >= self.nextHesitationCheck then
+		self.nextHesitationCheck = now + 2
+		local pause = BotLogic.hesitation(bot.profile, self.rand)
+		if pause > 0 then
+			self.pauseUntil = now + pause
+		end
+	end
+	local direction: Vector3?
+	if self.plan.kind == "race" then
+		direction = self:_race(now)
+	elseif self.plan.kind == "survive" then
+		direction = self:_survive(now)
+	end
+	if not direction or now < self.pauseUntil then
+		body:move(Vector3.zero)
+		return
+	end
+	if now < self.dodgeUntil then
+		direction = MathUtil.flatUnit(direction + self.dodge, direction)
+	end
+	body:move(direction)
+end
+
+return BotBrain
