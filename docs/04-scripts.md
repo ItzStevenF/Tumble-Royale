@@ -40,6 +40,8 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/JumpFrenzy.luau` | Jump Frenzy: survival on a round stage with two speeding beams. |
 | `GameModes/Survival.luau` | Survival: falls knock you out; last N standing qualify. |
 | `Services/BreakablesService.luau` | `Crumble` tiles and `BreakableDoor` doors (server-side detection). |
+| `Services/CelebrationService.luau` | Champion crown, confetti, knockout "poof". |
+| `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
 
@@ -53,6 +55,8 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Controllers/CameraController.luau` | Zoom range, raised focus, FOV spring, shake. |
 | `Controllers/DebugHud.luau` | Movement debug overlay. |
 | `Controllers/MatchHud.luau` | Match banner, timer, qualified counter, big centre messages, feed. |
+| `Controllers/SpectateController.luau` | Spectate panel, switching targets, WATCH button, victory cam. |
+| `Ui/Theme.luau` | Shared UI look (font, colours, panel/label/button builders). |
 
 ## Tests (`tests/`, run with Lune, not part of the game)
 | File | Purpose |

@@ -27,6 +27,12 @@
 	  Frozen           true while the server holds the player in place
 	                   (intro / countdown); the client stops moving them
 	  FinishPlace      place in the current round (Race), 0 if none
+	  MatchPlace       final place in the current/last match (1 = champion),
+	                   0 while still in it; set just BEFORE MatchStatus
+	                   changes to Eliminated or Champion
+	  MatchSize        how many started that match
+	  Crowned          true while this player is the reigning champion
+	  Crowns           matches won this server session (saved in Phase 7)
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -59,6 +65,10 @@ MatchState.Attr = {
 	Status = "MatchStatus",
 	Frozen = "Frozen",
 	FinishPlace = "FinishPlace",
+	MatchPlace = "MatchPlace",
+	MatchSize = "MatchSize",
+	Crowned = "Crowned",
+	Crowns = "Crowns",
 }
 
 -- Server: create the folder (idempotent). Client: wait for it.

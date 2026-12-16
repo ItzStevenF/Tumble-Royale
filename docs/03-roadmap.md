@@ -2,7 +2,7 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 4**
+Latest phase written: **Phase 5**
 
 | Phase | Scope | Status |
 |------|-------|--------|
@@ -10,7 +10,7 @@ Latest phase written: **Phase 4**
 | 2 | Lobby, round management, qualification | Written, not Studio-tested |
 | 3 | First playable course (Spin City) | Written, not Studio-tested |
 | 4 | Last Tile, Slime Escape, Door Disaster, Jump Frenzy, map rotation | Written, not Studio-tested |
-| 5 | Spectator mode, elimination, championship | Not started |
+| 5 | Spectator mode, elimination, championship | Written, not Studio-tested |
 | 6 | Menus and UI | Not started |
 | 7 | Customization and persistent progression | Not started |
 | 8 | AI contestants, advanced matchmaking | Not started |
@@ -55,5 +55,12 @@ Latest phase written: **Phase 4**
 - A final must end with one winner: if several survive a final, they replay it (up to `Config.Match.MaxExtraFinals` times).
 - HUD counter can show custom text ("ALIVE 7 / 3"); feed announces replayed finals.
 
+## Phase 5 contents
+- Spectating (`Controllers/SpectateController.luau`, `Services/SpectateService.luau`): knocked-out players watch someone still in the round after 3 s; lobby players get a WATCH MATCH button. Switch with the arrow buttons, Q/E or L1/R1; STOP or B returns to your own camera. The server streams the arena around whoever you watch (`ReplicationFocus`).
+- Placement: every contestant gets `MatchPlace` / `MatchSize`. Knocked out mid-round = place in the order you dropped; knocked out at round end = shared place behind everyone who qualified; champion = 1st. ELIMINATED screen says "You placed 7th of 12"; the feed adds the place.
+- "Poof" burst when someone is knocked out (`CelebrationService.poof`).
+- Championship: the winner gets a gold crown on their head (stays through respawns until the next match starts), `Crowns` count goes up (saved for real in Phase 7), confetti over the podium, and everyone's camera turns to the champion for the victory moment.
+- `Ui/Theme.luau`: shared fonts, colours, panels and squishy buttons for all new UI.
+
 ## Upcoming (in order)
-Phase 5 next. See each phase's section in `06-testing.md` for what must be verified.
+Phase 6 next. See each phase's section in `06-testing.md` for what must be verified.

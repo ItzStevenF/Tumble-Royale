@@ -24,4 +24,9 @@ return {
 	{ "ServerScriptService.Server.Maps.SlimeEscape", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.DoorDisaster", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.JumpFrenzy", "ModuleScript" },
+	-- Phase 5
+	{ "ServerScriptService.Server.Services.CelebrationService", "ModuleScript" },
+	{ "ServerScriptService.Server.Services.SpectateService", "ModuleScript" },
+	{ "StarterPlayer.StarterPlayerScripts.Client.Controllers.SpectateController", "ModuleScript" },
+	{ "StarterPlayer.StarterPlayerScripts.Client.Ui.Theme", "ModuleScript" },
 }

@@ -27,6 +27,8 @@ local SERVICE_ORDER = {
 	"MovementValidator",
 	"LobbyBuilder",
 	"TestArenaBuilder",
+	"CelebrationService", -- crowns, confetti, knock-out puffs
+	"SpectateService",
 	"MatchService", -- start() runs the match loop forever
 }
 

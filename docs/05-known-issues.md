@@ -30,6 +30,15 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
 7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.
 
+## Phase 5
+1. **Not playtested.** Spectating, placement text, the crown and confetti have not run in Studio.
+2. **No sounds anywhere yet.** Sounds need uploaded audio asset ids; the code has no placeholders that point at other games' audio. Add them in Phase 6/7 once Steven has uploaded original sounds.
+3. **Spectating moves only the camera.** Your own character still stands in the lobby and still takes movement input. That's harmless, but if it feels odd, disable controls while spectating.
+4. **Streaming:** `ReplicationFocus` is set on the server for whoever you watch. If StreamingEnabled is off this does nothing (fine). If it is on and far parts of the arena still pop in, raise `StreamingMinRadius`.
+5. **Crown** is welded to the Head. Accessories or big hats may overlap it; the crown is non-colliding and massless so it can't affect movement.
+6. **Confetti** uses Roblox's default particle texture tinted in five colours. Swap in an uploaded confetti texture later for a nicer look.
+7. **Knockout places are approximate** when several players drop in the same instant (they get consecutive places in the order the server handled them).
+
 ## Phase 4
 1. **Not playtested.** None of the four maps or the Survival mode has run in Studio. Survival logic is unit tested with fake players.
 2. **Knocked-out players go straight to the lobby** (survival rounds and Slime Escape). Watching the rest of the round is Phase 5.

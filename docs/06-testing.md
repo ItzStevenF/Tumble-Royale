@@ -147,3 +147,29 @@ Mode, rotation and finals
 - [ ] A survival final that times out with 2+ players left: the feed says they play it again, and the final replays (at most twice more).
 - [ ] Consecutive rounds tend to switch between Race and Survival maps.
 - [ ] No errors in Output from BreakablesService, MatchService ("map start failed" / "map update failed"), Survival or the maps.
+
+## Phase 5 checklist (spectating, placement, championship)
+Status: **written and build-checked, NOT yet tested in Studio.**
+
+Tip: use Test > Clients and Servers with 3 players so one can get knocked out while others play.
+
+Spectating
+- [ ] Get knocked out (fall off a survival map). About 3 s later your camera follows a player still in the round; the bottom panel says SPECTATING and their name.
+- [ ] The arrow buttons, Q / E and L1 / R1 switch between players still in the round. You can still orbit and zoom.
+- [ ] STOP (or B on a gamepad) puts the camera back on your own character.
+- [ ] If the player you watch qualifies or is knocked out, the camera moves to someone else after a moment; if nobody is left, it returns to you.
+- [ ] A player waiting in the lobby during a match sees a WATCH MATCH button; it starts spectating. The button is gone between matches.
+- [ ] When the next round starts and you're in it, spectating stops by itself.
+
+Placement and knockouts
+- [ ] Knocked out mid-round: a coloured burst where you were, then "ELIMINATED / You placed Nth of M" (N counts down as players drop).
+- [ ] Knocked out at the end of a round (didn't qualify): everyone in that group shows the same place.
+- [ ] The feed reads "Name was eliminated (9th)".
+
+Championship
+- [ ] The winner gets a gold crown on their head, which stays through a respawn and is removed when the next match starts.
+- [ ] Confetti pours over the podium for several seconds.
+- [ ] Everyone else's camera looks at the champion during the celebration, then returns to their own character. Their banner says who won and their own place.
+- [ ] The winner's `Crowns` attribute goes up by 1 (check in the Properties window under the Player).
+- [ ] No errors in Output from CelebrationService, SpectateService or SpectateController.
+

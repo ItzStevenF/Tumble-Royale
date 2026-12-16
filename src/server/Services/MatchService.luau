@@ -33,6 +33,7 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local Server = script.Parent.Parent
 local GameModes = require(Server.GameModes)
+local CelebrationService = require(script.Parent.CelebrationService)
 local LobbyBuilder = require(script.Parent.LobbyBuilder)
 local MapLoader = require(Server.Match.MapLoader)
 local MapRegistry = require(Server.Match.MapRegistry)
@@ -50,6 +51,9 @@ local matchEvent: RemoteEvent
 local currentMode: any = nil
 local recentMaps: { string } = {}
 local lastMode: string? = nil -- mode of the previous round (for variety)
+-- Players still in the current match (for final placings: the first one
+-- knocked out of 24 places 24th).
+local aliveInMatch = 0
 local matchRunning = false
 
 --------------------------------------------------------------------------
@@ -75,6 +79,12 @@ end
 
 local function setStatus(player: Player, status: string)
 	player:SetAttribute(Attr.Status, status)
+end
+
+-- Final placing in this match. Set BEFORE the status changes so the HUD
+-- can show "14th of 24" the moment it sees ELIMINATED.
+local function setPlace(player: Player, place: number)
+	player:SetAttribute(Attr.MatchPlace, place)
 end
 
 local function isInGame(player: Player): boolean
@@ -266,8 +276,12 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 			return qualifiedCount
 		end,
 		eliminate = function(player: Player)
+			local place = aliveInMatch
+			aliveInMatch = math.max(aliveInMatch - 1, 0)
+			setPlace(player, place)
+			CelebrationService.poof(player)
 			setStatus(player, Status.Eliminated)
-			fire("Eliminated", { name = player.DisplayName, userId = player.UserId })
+			fire("Eliminated", { name = player.DisplayName, userId = player.UserId, place = place })
 		end,
 		-- Move a player out of the arena right away (e.g. knocked out of a
 		-- survival round). Phase 5 replaces this with spectating.
@@ -343,12 +357,17 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 
 	qualified = stillHere(qualified)
 	eliminated = stillHere(eliminated)
+	-- Everyone knocked out at the end of a round shares the next place
+	-- (e.g. 16 of 24 qualified: the other 8 all place 17th).
+	local sharedPlace = #qualified + 1
 	for _, player in eliminated do
 		if MatchState.getStatus(player) ~= Status.Eliminated then
+			setPlace(player, sharedPlace)
 			setStatus(player, Status.Eliminated)
-			fire("Eliminated", { name = player.DisplayName, userId = player.UserId })
+			fire("Eliminated", { name = player.DisplayName, userId = player.UserId, place = sharedPlace })
 		end
 	end
+	aliveInMatch = #qualified
 	fire("RoundOver", { qualified = #qualified, eliminated = #eliminated })
 	local message = if round.isFinal
 		then (if #qualified > 0 then qualified[1].DisplayName .. " wins!" else "Nobody made it!")
@@ -368,6 +387,16 @@ end
 --------------------------------------------------------------------------
 local function runMatch(contestants: { Player })
 	matchRunning = true
+	CelebrationService.clearCrowns()
+	aliveInMatch = #contestants
+	-- Clear last match's placement for everyone (watchers included).
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute(Attr.MatchPlace, 0)
+		player:SetAttribute(Attr.MatchSize, 0)
+	end
+	for _, player in contestants do
+		player:SetAttribute(Attr.MatchSize, #contestants)
+	end
 	local plan = MatchRules.plan(#contestants, M.QualifyRatios, M.SoloRounds)
 	local alive = contestants
 	local champion: Player? = nil
@@ -413,8 +442,11 @@ local function runMatch(contestants: { Player })
 		end
 	end
 	if champion and isInGame(champion) then
+		setPlace(champion, 1)
 		setStatus(champion, Status.Champion)
 		sendToLobby(champion, LobbyBuilder.podiumSpot())
+		CelebrationService.crown(champion)
+		CelebrationService.confetti(LobbyBuilder.podiumSpot(), M.ChampionTime)
 		setState({ ChampionName = champion.DisplayName })
 		fire("Champion", { name = champion.DisplayName, userId = champion.UserId })
 		setPhase(Phase.Champion, M.ChampionTime, champion.DisplayName .. " is the champion!")

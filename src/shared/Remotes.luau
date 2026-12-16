@@ -27,9 +27,14 @@ local DEFINITIONS: { [string]: string } = {
 	Teleported = "RemoteEvent",
 	-- server -> all clients: one-off match moments for the HUD feed.
 	-- args: (kind: string, data: { [string]: any })
-	--   "Qualified"  { name, place }    "Eliminated" { name }
+	--   "Qualified"  { name, place }    "Eliminated" { name, place }
 	--   "Champion"   { name }           "RoundOver"  { qualified, eliminated }
+	--   "ExtraFinal" { count }
 	MatchEvent = "RemoteEvent",
+	-- client -> server: "I'm watching this player" (userId, 0 = stop).
+	-- The server checks the request and moves the player's streaming focus
+	-- to the target so the arena loads around them.
+	Spectate = "RemoteEvent",
 }
 
 local Remotes = {}

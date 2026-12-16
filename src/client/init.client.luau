@@ -15,6 +15,7 @@ local SurfaceEffects = require(Controllers.SurfaceEffects)
 local CameraController = require(Controllers.CameraController)
 local DebugHud = require(Controllers.DebugHud)
 local MatchHud = require(Controllers.MatchHud)
+local SpectateController = require(Controllers.SpectateController)
 
 InputController.init()
 MovementController.init()
@@ -22,6 +23,7 @@ SurfaceEffects.init(MovementController)
 CameraController.init(MovementController)
 DebugHud.init(MovementController, InputController)
 MatchHud.init()
+SpectateController.init()
 
 InputController.Dive:Connect(MovementController.requestDive)
 

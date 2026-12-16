@@ -71,6 +71,13 @@ Lobby ─(enough players)─▶ Intermission ─▶ for each round:
 
 ## Modes and finals (Phase 4)
 - Race: first N to a `Finish` volume qualify. Falls respawn at the last checkpoint unless the map sets `fallEliminates`.
-- Survival: falls knock you out (sent to the lobby for now; spectating is Phase 5). The round ends at N alive, or on the timer (all standing qualify).
+- Survival: falls knock you out (sent to the lobby, where they can spectate). The round ends at N alive, or on the timer (all standing qualify).
 - A final needs one winner. If a final ends with several qualified, `MatchService.runMatch` replays it with them (max `Config.Match.MaxExtraFinals`, then the first listed wins).
 - Rotation (`MapRotation.pick`) avoids recent maps, then prefers a different mode than last round.
+
+## Spectating and placement (Phase 5)
+- Client-side: `SpectateController` sets `workspace.CurrentCamera.CameraSubject` to the watched player's Humanoid, so the default camera follows them. It tells the server through the `Spectate` remote (userId, 0 = stop).
+- Server-side: `SpectateService` checks the request (watcher not in the round, target in the round, rate-limited) and sets `watcher.ReplicationFocus` to the target's root so the arena streams around them.
+- Placement lives on player attributes `MatchPlace` and `MatchSize`, set by `MatchService` before a status change so the client reads them in the same update. Places count down as players are knocked out; a group knocked out together at round end shares a place.
+- `CelebrationService` owns cosmetics of winning and losing: crown (`Crowned`, `Crowns` attributes), confetti, knockout burst.
+

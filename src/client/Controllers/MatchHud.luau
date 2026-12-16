@@ -347,7 +347,11 @@ local function onPhaseChanged()
 		if MatchState.getStatus(player) == Status.Champion then
 			showBig("YOU WIN!", "Champion of Tumble Royale", COLORS.accent, 7)
 		elseif name ~= "" then
-			showBig(string.upper(name) .. " WINS!", "Back to the lobby...", COLORS.accent, 7)
+			local place = player:GetAttribute(MatchState.Attr.MatchPlace) or 0
+			local sub = if place > 1 and MatchState.getStatus(player) ~= Status.Lobby
+				then string.format("You placed %s. Back to the lobby...", MatchRules.ordinal(place))
+				else "Back to the lobby..."
+			showBig(string.upper(name) .. " WINS!", sub, COLORS.accent, 7)
 		else
 			showBig("NO WINNER", "Back to the lobby...", COLORS.text, 6)
 		end
@@ -365,7 +369,14 @@ local function onStatusChanged()
 		local sub = if place > 0 then MatchRules.ordinal(place) .. " place" else nil
 		showBig("QUALIFIED!", sub, COLORS.good, 3)
 	elseif status == Status.Eliminated then
-		showBig("ELIMINATED", "Better luck next time!", COLORS.bad, 3.5)
+		-- MatchPlace is set by the server just before the status changes.
+		local place = player:GetAttribute(MatchState.Attr.MatchPlace) or 0
+		local size = player:GetAttribute(MatchState.Attr.MatchSize) or 0
+		local sub = "Better luck next time!"
+		if place > 0 and size > 0 then
+			sub = string.format("You placed %s of %d", MatchRules.ordinal(place), size)
+		end
+		showBig("ELIMINATED", sub, COLORS.bad, 3.5)
 	end
 	renderHint()
 end
@@ -413,7 +424,9 @@ function MatchHud.init()
 			local place = tonumber(data.place) or 0
 			addFeed(string.format("%s qualified (%s)", tostring(data.name), MatchRules.ordinal(place)), COLORS.good)
 		elseif kind == "Eliminated" then
-			addFeed(tostring(data.name) .. " was eliminated", COLORS.bad)
+			local place = tonumber(data.place) or 0
+			local suffix = if place > 0 then string.format(" (%s)", MatchRules.ordinal(place)) else ""
+			addFeed(tostring(data.name) .. " was eliminated" .. suffix, COLORS.bad)
 		elseif kind == "Champion" then
 			addFeed(tostring(data.name) .. " is the champion!", COLORS.accent)
 		elseif kind == "ExtraFinal" then
