@@ -53,6 +53,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
 | `Maps/FoodAvalanche.luau` | Food Avalanche: race up a hill while giant food rolls down (Phase 9). |
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
+| `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
 | `Maps/FalseFooting.luau` | False Footing: race over stepping pads where some drop away; held pads glow. |
 | `GameModes/Survival.luau` | Survival: falls knock you out; last N standing qualify. |
 | `Services/BreakablesService.luau` | `Crumble` tiles and `BreakableDoor` doors (server-side detection). |

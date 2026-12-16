@@ -318,3 +318,12 @@ Performance and release
 - [ ] The finish line qualifies you.
 - [ ] Bots cross: some fall on bad pads, and later bots tend to follow footprints.
 - [ ] In the Explorer on the client (Play, then the Client view), nothing on a pad shows whether it will hold.
+
+## Extra map: Wall Panic (race)
+- [ ] The 8 rows of wall blocks move smoothly up and down at GO, in a wave so there's usually a gap somewhere in each row.
+- [ ] A raised wall is too high to jump over; a sunk wall can be run over without tripping.
+- [ ] Standing on a block as it rises carries you up and back down without jitter or being flung.
+- [ ] Nobody can fall into the slots under the walls.
+- [ ] After the checkpoint (z 92) the walls move faster. The checkpoint and finish work.
+- [ ] Bots get through (slowly is fine) and don't stay stuck behind one wall for the whole round.
+- [ ] F3: server FPS stays reasonable with all the walls moving.

@@ -35,6 +35,11 @@ False Footing
 1. **Not playtested.** Pad spacing (3-stud gaps, 9 studs between columns) is a guess; a sideways hop to the next column may be too long. Move `XS` closer together if so.
 2. **A pad decides on first touch.** A diving player's arm brushing the edge of a pad counts as stepping on it. That's intended (it's how you test a pad), but check it doesn't feel unfair.
 3. **Bots only see what players see**, so early bots often fall; later ones follow footprints. If bots almost never finish, raise their footprint-following in `BotLogic.choosePad`.
+Wall Panic
+1. **Not playtested.** Wall speeds (3.4 s and 2.6 s) and the wave timing are guesses.
+2. **Riding a rising wall** lifts you 10 studs; jumping off the top may land you on the next row or off the side. Check it's fun, not frustrating.
+3. **Bots have no plan for gaps**; they sidestep raised walls and hop when stuck. Watch for bots pinned against a wall for a long time.
+4. **45 physics-moved blocks** on one map. Check server FPS with F3 during a full round.
 
 ## Phase 10
 1. **Not playtested.** The movement check numbers (`Config.Validation`) are guesses. Fast legal moves we haven't thought of (a strong bounce pad sideways, a conveyor plus wind, a big knockback) could be flagged and pulled back. Set `Enforce = false` to only log while tuning; watch Output for `[MovementValidator]` lines.

@@ -76,4 +76,5 @@ return {
 	-- Extra maps
 	{ "ReplicatedStorage.Shared.FootingLayout", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.FalseFooting", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.WallPanic", "ModuleScript" },
 }
