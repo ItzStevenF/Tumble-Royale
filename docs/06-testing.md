@@ -558,3 +558,10 @@ Performance and release
 - [ ] Nobody spawns inside a hand.
 - [ ] The gold circle hops between the rim spots and the inner spots; standing in it fills your crown time.
 - [ ] Bots follow the circle and hop or duck the hands.
+
+## New map: Seesaw Showdown (hot bomb)
+- [ ] The board rocks smoothly front to back (about 4 studs up and down at the edges), with no jitter or drifting.
+- [ ] The rails and barrels move with the board; barrels knock you back.
+- [ ] Players and bots ride the board without sliding through it; you can fall through a rail gap and respawn above the board.
+- [ ] Nobody spawns inside the board, whatever its tilt.
+- [ ] Bombs pass on touch, and bots chase and flee as on the other bomb maps.
