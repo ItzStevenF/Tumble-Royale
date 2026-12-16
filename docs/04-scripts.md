@@ -27,6 +27,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `VolcanoLogic.luau` | Volcano Run timing: how far the lava flow has come, and each vent's idle / warn / erupt state. Unit-tested. |
 | `WindLogic.luau` | Wind map timing: crosswinds that switch sides, headwind gusts, a wind that turns in a circle. Unit-tested. |
 | `BombLogic.luau` | Hot Bomb rules: how many bombs, pass timing, closest player in range, fuse blink speed, and bot chase / flee choices. Unit-tested. |
+| `StageLogic.luau` | Spotlight Stage rules: tile rings, blackout wedges, curtain calls, timings. Unit-tested. |
 | `CollectLogic.luau` | Collection rules: free spots, reach test, time-up ranking, which star a bot goes for, HUD texts. Unit-tested. |
 | `CrownLogic.luau` | Crown mode maths: in-zone test, crowd rate, next spot, time-up ranking, texts. Unit-tested. |
 | `FootingLayout.luau` | Which False Footing pads hold: always one safe path across. Unit-tested. |
@@ -62,6 +63,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/StarCatcher.luau` | Star Catcher: Collection on floating islands joined by bridges, with high ledges and a sweeper. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
+| `Maps/SpotlightStage.luau` | Spotlight Stage: survival on a round stage whose wedges and outer rings drop away. |
 | `Maps/CometHill.luau` | Comet Hill: Collection on a stepped round hill with sweepers on the upper rings. |
 | `Maps/FrostyFuse.luau` | Frosty Fuse: Hot Bomb on a slippery ice rink with a loop of conveyor belts. |
 | `Maps/CrownCarousel.luau` | Crown Carousel: Crown mode on a cloud fairground with a carousel, four stands and four short sweepers. |

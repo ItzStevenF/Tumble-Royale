@@ -104,4 +104,6 @@ return {
 	{ "ServerScriptService.Server.Maps.CrownCarousel", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.FrostyFuse", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.CometHill", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.StageLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.SpotlightStage", "ModuleScript" },
 }

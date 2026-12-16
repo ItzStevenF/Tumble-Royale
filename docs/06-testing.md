@@ -483,3 +483,10 @@ Performance and release
 - [ ] Grabbing 7 stars qualifies you; time up ranks the rest by stars.
 - [ ] The comet and its tail hang far overhead and never get in the way.
 - [ ] Bots climb the steps to reach stars and don't stall at a step edge.
+
+## New map: Spotlight Stage (survival, can be the final)
+- [ ] The stage is round: a centre disc with a sweeper, and four rings of wooden tiles that meet without gaps.
+- [ ] About 5 s in, a wedge of tiles glows red and wobbles, the nearest lamp goes dark, then those tiles drop. Blackouts come faster over time.
+- [ ] At about 40 s and 75 s the outermost ring left glows red and drops (the stage shrinks).
+- [ ] The centre disc never drops. Falling into the pit knocks you out.
+- [ ] Bots standing on a red tile step off after a moment (slower bots sometimes too late); bots in Ice Breaker still behave.

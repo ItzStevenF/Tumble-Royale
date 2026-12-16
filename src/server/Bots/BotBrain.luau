@@ -57,6 +57,8 @@ function BotBrain.new(bot: any)
 		progress = BotLogic.newProgress(0, os.clock()),
 		target = nil :: Vector3?,
 		targetUntil = 0,
+		dangerNoticeAt = nil :: number?, -- when the bot notices its own floor is going
+		dangerHandled = false,
 		door = nil :: number?,
 		doorTried = {} :: { boolean },
 		pad = nil :: number?,
@@ -91,6 +93,8 @@ function BotBrain.setPlan(self: any, plan: any)
 	self.goalSeen = nil
 	self.goalNoticeAt = nil
 	self.target = nil
+	self.dangerNoticeAt = nil
+	self.dangerHandled = false
 	self.jumpAt = nil
 	self.progress = BotLogic.newProgress(-math.huge, os.clock())
 end
@@ -393,6 +397,26 @@ function BotBrain._survive(self: any, now: number): Vector3?
 		if direction then
 			self.target = nil -- wander from scratch once the chase ends
 			return direction
+		end
+	end
+	-- Standing on floor that is visibly about to go (cracked ice, a tile
+	-- glowing red): once the bot notices (its reaction time, sometimes
+	-- slow), it stops dawdling and picks somewhere safe, as a player would
+	-- step off. groundAt already treats a `Danger` floor as no floor.
+	if body:grounded() then
+		local underfoot = body:groundAt(pos, 4)
+		if not underfoot or underfoot.Instance:GetAttribute("Cracked") == true then
+			if not self.dangerNoticeAt then
+				local delay = BotLogic.reactionDelay(self.bot.profile, self.rand) or 1.2
+				self.dangerNoticeAt = now + delay
+			elseif now >= self.dangerNoticeAt and not self.dangerHandled then
+				self.dangerHandled = true
+				self.pauseUntil = 0
+				self.target = nil
+			end
+		else
+			self.dangerNoticeAt = nil
+			self.dangerHandled = false
 		end
 	end
 	local area = plan.area
