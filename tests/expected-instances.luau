@@ -137,6 +137,7 @@ return {
 	{ "ServerScriptService.Server.Maps.OrchardRush", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SkyGarden", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.PendulumPier", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.CrystalQuarry", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.MeteorLogic", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.StatueLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Freeze", "ModuleScript" },

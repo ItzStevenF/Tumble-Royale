@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Crystal Quarry
+1. **Not playtested.** The ledges are 4 up with a 2-high step in front, so two hops. If bots don't use the steps, add a fourth step per side or lower the ledges.
+2. **Carts knock you back by overlap** (Force 40, Up 16) and never collide, so they can't jam.
+3. **Half the crystals are on the ledges**, so a team that camps a ledge does well. That's intended; if it's too strong, move two ledge spots to the floor.
 Pendulum Pier
 1. **Not playtested.** The hammers (Force 70, Up 26, the default) may throw people off too easily on a 16-wide pier. If late rounds end in seconds, lower the hammers' Force or slow their period.
 2. **Gantry posts over the planks that drop (x +-12 and +-14) are no-collide**, so nobody can wait out the round on top of one. That means you can walk through them before the drop; they're scenery.

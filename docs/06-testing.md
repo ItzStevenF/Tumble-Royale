@@ -711,3 +711,11 @@ Performance and release
 - [ ] Nobody can stand on a piling or a gantry post after the planks drop.
 - [ ] Nobody spawns in a hammer's path.
 - [ ] Bots step off glowing planks, stay on the strip that's left, and get knocked by hammers like players.
+
+## New map: Crystal Quarry (team, collect)
+- [ ] Crystals appear on the floor, on both ledges and on the two middle steps; grabbing one scores for your team.
+- [ ] Floor to step to ledge is two easy hops.
+- [ ] Both mine carts run along their rails smoothly, knock you over, and never jam.
+- [ ] The crystal clusters bump you; the rock walls keep everyone in.
+- [ ] Nobody spawns in a cart's path or inside a cluster.
+- [ ] Bots grab crystals, use the steps to reach the ledges, and get bumped by carts like players.

@@ -43,11 +43,12 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Spotlight Stage | `Maps/SpotlightStage.luau` | yes | 1 | 0.9 | 120 |
 | Treadmill Tumble | `Maps/TreadmillTumble.luau` | no | 1 | 1 | 90 |
 
-## Team (5)
+## Team (6)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
 | Color Clash | `Maps/ColorClash.luau` | no | 4 | 0.8 | 90 |
+| Crystal Quarry | `Maps/CrystalQuarry.luau` | no | 4 | 0.8 | 75 |
 | Firefly Field | `Maps/FireflyField.luau` | no | 4 | 0.8 | 75 |
 | Skate Splat | `Maps/SkateSplat.luau` | no | 4 | 0.8 | 90 |
 | Splash Square | `Maps/SplashSquare.luau` | no | 4 | 0.8 | 90 |
@@ -100,4 +101,4 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 56 maps.
+Total: 57 maps.
