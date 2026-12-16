@@ -499,3 +499,10 @@ Performance and release
 - [ ] When time runs out, the team with the fewest fireflies is out.
 - [ ] Bots go for fireflies they can see.
 - [ ] Star Catcher and Comet Hill still work the same (Collection mode now uses the shared StarField).
+
+## New map: Raft Riot (survival, can be the final)
+- [ ] Seven wooden rafts rock on the lake, each in its own rhythm; the gaps between them can be jumped.
+- [ ] Everyone starts on the six outer rafts (four each).
+- [ ] The wind blows east or west, rests, then north or south, and so on. Before each gust the lantern on the side it comes from glows amber, then blue while it blows.
+- [ ] Falling into the lake knocks you out.
+- [ ] Bots move between rafts and are pushed by the wind like players.

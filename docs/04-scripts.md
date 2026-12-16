@@ -63,6 +63,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/StarCatcher.luau` | Star Catcher: Collection on floating islands joined by bridges, with high ledges and a sweeper. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
+| `Maps/RaftRiot.luau` | Raft Riot: survival on seven rocking rafts with a shifting wind and shore lanterns that warn of gusts. |
 | `Maps/FireflyField.luau` | Firefly Field: Team mode with the collect objective on a dusk meadow (fireflies, windmill sweepers, haystacks). |
 | `Maps/SpotlightStage.luau` | Spotlight Stage: survival on a round stage whose wedges and outer rings drop away. |
 | `Maps/CometHill.luau` | Comet Hill: Collection on a stepped round hill with sweepers on the upper rings. |

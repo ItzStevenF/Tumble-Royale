@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Raft Riot
+1. **Not playtested.** Raft tilts (6 and 9 degrees), wind strength 9 and the 9 s wind cycle are guesses. If nobody ever falls, raise `WIND_STRENGTH`; if everyone falls at once, lower it or widen the rafts.
+2. **Spawns sit on rocking rafts.** Check players land on the raft cleanly at the start (rafts may already be tipped).
+3. **Bots jump the gaps** with their usual gap reflex; watch for bots walking off a raft edge that is tipped down.
 Firefly Field and the Team collect objective
 1. **Not playtested.** 9 fireflies out at once, 1.5 s to come back and 75 s are guesses. With big teams the counter may climb fast; that's fine, only the order matters.
 2. **Collection mode now uses `Util/StarField.luau`** for its stars (same behaviour, moved code). Retest Star Catcher and Comet Hill after pulling this.

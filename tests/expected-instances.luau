@@ -108,4 +108,5 @@ return {
 	{ "ServerScriptService.Server.Maps.SpotlightStage", "ModuleScript" },
 	{ "ServerScriptService.Server.Util.StarField", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.FireflyField", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.RaftRiot", "ModuleScript" },
 }
