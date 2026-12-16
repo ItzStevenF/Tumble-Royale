@@ -70,6 +70,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
 | `Maps/ClockworkCrown.luau` | Clockwork Crown: Crown mode on a clock face whose hour and minute hands sweep round. |
 | `Maps/SeesawShowdown.luau` | Seesaw Showdown: Hot Bomb on one big board tagged Tilter, with rails and barrels welded on. |
+| `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/RooftopRush.luau` | Rooftop Rush: race over city roofs (wrecking balls, cradles, air vents, glass skybridge). |
 | `Maps/BubbleBathBash.luau` | Bubble Bath Bash: race across a bathtub (soap slide, sponges, low-gravity bubbles, spinning plug). |
 | `Maps/ShadeShift.luau` | Shade Shift: survival where a board calls a colour and every other colour of tile drops. |

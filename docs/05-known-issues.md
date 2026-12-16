@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Pearl Reef
+1. **Not playtested.** Water gravity 0.55, jellyfish power 50 and the current's strength 9 are guesses. The towers are 9 high; if players can't reach them from the jellyfish, raise `PAD_POWER`.
+2. **Bots skip the tower pearls** (the collect plan only picks pearls up to 4 studs above a bot). That's on purpose: the towers reward players who learn the jellyfish.
+3. **Low gravity makes knockback carry further.** If the eel throws people over the rim too often, lower its speed or the rim's gap.
 Seesaw Showdown
 1. **Not playtested.** The first map where a whole arena is one Tilter (a Model with welded rails and barrels). If the physics jitters with players on it, try a smaller `TILT`, a longer `PERIOD`, or drop the welded barrels.
 2. **Spawns float 4 studs above the board** so a tilted board never traps anyone inside it. Players drop a little at GO and on respawn.

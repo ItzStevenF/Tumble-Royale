@@ -565,3 +565,11 @@ Performance and release
 - [ ] Players and bots ride the board without sliding through it; you can fall through a rail gap and respawn above the board.
 - [ ] Nobody spawns inside the board, whatever its tilt.
 - [ ] Bombs pass on touch, and bots chase and flee as on the other bomb maps.
+
+## New map: Pearl Reef (collection)
+- [ ] Jumps float everywhere on the reef (low gravity), and stop floating if you're knocked out of it.
+- [ ] You can hop onto the low shelves, and bounce off a jellyfish to land on its tower.
+- [ ] The current pushes you toward +X in the middle strip only.
+- [ ] The eel sweeps round the middle without hitting the shelves.
+- [ ] Pearls are white, count toward the goal, and come back after you grab them.
+- [ ] Bots collect floor and shelf pearls and don't get stuck under the towers.
