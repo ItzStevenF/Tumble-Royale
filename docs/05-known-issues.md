@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Rooftop Rush
+1. **Not playtested.** The air vents (Power 70) must lift you over a 9-stud wall from a run-up; if people bonk the wall, raise `VENT_POWER` or move the vents (`VENT_Z`) back a little.
+2. **Wrecking balls** are hammers with a round head; their crane towers stand in the street outside the roof. Check the swing reaches across the 24-wide roof but not past it.
+3. **Cradles** slide 10 studs each way and are 10 wide, so they always cover the middle line. Bots go straight down the middle and will sometimes jump onto a cradle's edge and slip.
+4. **Bots all use the middle vent.**
 Pinball Palace
 1. **Not playtested.** Bumper force 55, flipper speed 1.2 and the shorter roam (4 to 7 s) are guesses. If the flippers make pads impossible to hold, slow them down.
 2. **Spawns sit at radius 34,** close to the walls, to stay clear of the corner bumpers. Check nobody spawns stuck.

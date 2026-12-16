@@ -116,4 +116,5 @@ return {
 	{ "ServerScriptService.Server.GameModes.Pads", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.PartyPlaza", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.PinballPalace", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.RooftopRush", "ModuleScript" },
 }

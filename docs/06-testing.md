@@ -541,3 +541,13 @@ Performance and release
 - [ ] The four flipper bars spin (alternate directions); standing on a pad near one means hopping it.
 - [ ] Nobody spawns inside a bumper or a wall.
 - [ ] Bots reach lit pads round the bumpers and flippers.
+
+## New map: Rooftop Rush (race)
+- [ ] The three roof hops can be jumped; roof B is a little higher.
+- [ ] Checkpoint 1 at the start of Crane Alley; the three wrecking balls swing across the roof and knock you down or off.
+- [ ] The three cradles slide side to side; you can jump from cradle to cradle to the Vent Roof.
+- [ ] Checkpoint 2 on the Vent Roof works after a fall.
+- [ ] Running over an air vent launches you up onto the High Roof (9 studs up).
+- [ ] Glass panels crack and drop about 0.6 s after you step on them and come back after 3 s.
+- [ ] The finish on the helipad works; falling into the street sends you back to your checkpoint.
+- [ ] Bots make it up the vent and across the glass (some fall).

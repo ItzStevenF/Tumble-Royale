@@ -68,6 +68,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/StarCatcher.luau` | Star Catcher: Collection on floating islands joined by bridges, with high ledges and a sweeper. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
+| `Maps/RooftopRush.luau` | Rooftop Rush: race over city roofs (wrecking balls, cradles, air vents, glass skybridge). |
 | `Maps/BubbleBathBash.luau` | Bubble Bath Bash: race across a bathtub (soap slide, sponges, low-gravity bubbles, spinning plug). |
 | `Maps/ShadeShift.luau` | Shade Shift: survival where a board calls a colour and every other colour of tile drops. |
 | `Maps/RaftRiot.luau` | Raft Riot: survival on seven rocking rafts with a shifting wind and shore lanterns that warn of gusts. |
