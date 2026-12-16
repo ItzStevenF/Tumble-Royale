@@ -18,6 +18,7 @@
 
 local Build = require(script.Parent.Parent.Util.Build)
 local Obstacles = require(script.Parent.Parent.Util.Obstacles)
+local CrownZone = require(script.Parent.Parent.Util.CrownZone)
 
 local C = Build.Colors
 
@@ -46,60 +47,6 @@ local SPOTS = (function()
 	return spots
 end)()
 
--- The zone: a flat glowing ring, a faint column of light and a crown
--- floating above. Nothing in it collides, touches or blocks raycasts.
-local function crownZone(model: Model, origin: Vector3)
-	local zone = Instance.new("Model")
-	zone.Name = "CrownZone"
-	local upright = CFrame.Angles(0, 0, math.rad(90)) -- cylinder axis -> Y
-	local function ghost(props)
-		props.CanCollide = false
-		props.CanTouch = false
-		props.CanQuery = false
-		props.CastShadow = false
-		props.Material = Enum.Material.Neon
-		props.Color = props.Color or GOLD
-		props.Attributes = { BaseTransparency = props.Transparency }
-		return Build.part(zone, props)
-	end
-	local ring = ghost({
-		Name = "Ring",
-		Shape = Enum.PartType.Cylinder,
-		Size = Vector3.new(0.3, RADIUS * 2, RADIUS * 2),
-		CFrame = CFrame.new(origin) * upright,
-		Transparency = 0.35,
-	})
-	ghost({
-		Name = "Beam",
-		Shape = Enum.PartType.Cylinder,
-		Size = Vector3.new(36, RADIUS * 2, RADIUS * 2),
-		CFrame = CFrame.new(origin + Vector3.new(0, 18, 0)) * upright,
-		Transparency = 0.9,
-	})
-	-- Floating crown: a band and five gold balls.
-	local crownAt = origin + Vector3.new(0, 13, 0)
-	ghost({
-		Name = "CrownBand",
-		Shape = Enum.PartType.Cylinder,
-		Size = Vector3.new(1.4, 4, 4),
-		CFrame = CFrame.new(crownAt) * upright,
-		Transparency = 0,
-	})
-	for i = 1, 5 do
-		local x, z = polar(i * 72, 1.7)
-		ghost({
-			Name = "CrownPoint",
-			Shape = Enum.PartType.Ball,
-			Size = Vector3.new(0.9, 0.9, 0.9),
-			Position = crownAt + Vector3.new(x, 1.2, z),
-			Color = Color3.fromRGB(255, 120, 160),
-			Transparency = 0,
-		})
-	end
-	zone.PrimaryPart = ring
-	zone.Parent = model
-end
-
 local function build(model: Model, origin: Vector3)
 	Build.disc(model, "Island", origin + Vector3.new(0, -1, 0), 90, 2, C.floor)
 	-- Edge trim (a slightly wider, lower ring) so the island reads as round.
@@ -123,7 +70,7 @@ local function build(model: Model, origin: Vector3)
 	end
 
 	Build.spawnRing(model, origin, 38, 24)
-	crownZone(model, origin + Vector3.new(0, 0, 0))
+	CrownZone.build(model, origin, RADIUS, GOLD)
 	Build.sign(model, "CROWN RUSH", origin + Vector3.new(0, 22, 50), origin, Vector2.new(28, 6))
 
 	Obstacles.hazardFloor(model, origin + Vector3.new(0, -30, 0), Vector2.new(170, 170))

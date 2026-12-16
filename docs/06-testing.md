@@ -462,3 +462,10 @@ Performance and release
 - [ ] The fountain in the middle bounces you off.
 - [ ] Falling off respawns you at your spawn; when time runs out the team with the fewest stones is out.
 - [ ] Bots wander, paint and mostly get out of the rollers' way.
+
+## New map: Crown Carousel (Crown mode, 2+ contestants)
+- [ ] The gold circle starts on the carousel in the middle and hops between the carousel, the four stands and the four sweeper bars, flashing first.
+- [ ] Standing in it fills your crown time (slower when crowded); reaching the goal qualifies you.
+- [ ] The four short sweepers knock you over but can be jumped; they never reach the spawn ring.
+- [ ] Crown Rush still builds its crown circle as before (it now uses `Util/CrownZone.luau`).
+- [ ] Bots follow the circle onto the stands and the carousel.

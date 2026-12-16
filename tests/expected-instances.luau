@@ -100,4 +100,6 @@ return {
 	{ "ServerScriptService.Server.GameModes.Collect", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.StarCatcher", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SplashSquare", "ModuleScript" },
+	{ "ServerScriptService.Server.Util.CrownZone", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.CrownCarousel", "ModuleScript" },
 }

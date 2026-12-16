@@ -66,6 +66,9 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Crown Carousel
+1. **Not playtested.** The crown spots on the sweeper centres are meant to be hard to hold (you jump the bar every turn); if it feels unfair, slow the sweepers or move those spots a little off-centre.
+2. **The carousel spot is on a spinning disc**, which carries you round. Bots steer back into the circle, but watch that they don't slide off it.
 Splash Square
 1. **Not playtested.** Roller speeds and lanes are guesses. If the rollers make painting feel hopeless, lengthen their `period` in `LANES`.
 2. **Rollers are unanchored moving parts** (MovingPlatform) driven along x. They never cross each other's lanes, but watch that a player squashed against the fountain or another player doesn't stop one.

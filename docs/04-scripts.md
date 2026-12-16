@@ -62,6 +62,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/StarCatcher.luau` | Star Catcher: Collection on floating islands joined by bridges, with high ledges and a sweeper. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
+| `Maps/CrownCarousel.luau` | Crown Carousel: Crown mode on a cloud fairground with a carousel, four stands and four short sweepers. |
 | `Maps/SplashSquare.luau` | Splash Square: Team mode on a round square of paving stones, with street rollers and a fountain bumper. |
 | `Maps/FoodAvalanche.luau` | Food Avalanche: race up a hill while giant food rolls down (Phase 9). |
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
@@ -96,6 +97,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions, wind drift, low-gravity lift and sticky floors (same maths as the client); floors marked `Danger` count as gaps. |
 | `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
+| `Util/CrownZone.luau` | Builds the glowing crown circle (ring, light column, floating crown) that Crown mode moves around. Used by every Crown map. |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
 
 ## Client (`src/client` -> StarterPlayerScripts.Client)
