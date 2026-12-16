@@ -117,6 +117,14 @@ local function build(model: Model, origin: Vector3)
 		})
 		hammer.Name = "Hammer" .. i
 	end
+	-- Gantry posts over the planks that drop (|x| > 8) don't collide, so
+	-- nobody can land on one and wait out the round over the sea.
+	for _, child in model:GetChildren() do
+		if child.Name == "GantryPost" and child:IsA("BasePart") and math.abs(child.Position.X - origin.X) > 8 then
+			child.CanCollide = false
+			child.CanQuery = false
+		end
+	end
 
 	-- Spawns, out of the hammers' reach, facing the middle.
 	local spawns = Instance.new("Folder")

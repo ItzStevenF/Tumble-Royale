@@ -68,7 +68,7 @@ Space Scramble and the LowGravity tag
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
 Pendulum Pier
 1. **Not playtested.** The hammers (Force 70, Up 26, the default) may throw people off too easily on a 16-wide pier. If late rounds end in seconds, lower the hammers' Force or slow their period.
-2. **The middle hammer's gantry posts stand at x +-14** and the outer rows' at x 0 and +-12. Once the outer planks drop, the x +-14 posts float over the sea; they're solid, so someone could in theory land on a post top. If that happens, make the gantry posts no-collide for this map.
+2. **Gantry posts over the planks that drop (x +-12 and +-14) are no-collide**, so nobody can wait out the round on top of one. That means you can walk through them before the drop; they're scenery.
 3. **Every hammer is unanchored and swings along z**; heads stay at least half a stud apart in x so they can't hit each other. Check none jams on a post.
 Sky Garden
 1. **Not playtested.** It's the only Hot Bomb map with no wall. Gaps are 5 studs (centre) and about 3 studs (stepping stones); if too many people fall, shrink `OUTER_RADIUS` or `STONE_RADIUS`.
