@@ -59,6 +59,8 @@ function BotBrain.new(bot: any)
 		targetUntil = 0,
 		dangerNoticeAt = nil :: number?, -- when the bot notices its own floor is going
 		dangerHandled = false,
+		seat = nil :: BasePart?, -- Pad Grab: the lit pad the bot is heading for
+		seatNoticeAt = nil :: number?,
 		door = nil :: number?,
 		doorTried = {} :: { boolean },
 		pad = nil :: number?,
@@ -95,6 +97,8 @@ function BotBrain.setPlan(self: any, plan: any)
 	self.target = nil
 	self.dangerNoticeAt = nil
 	self.dangerHandled = false
+	self.seat = nil
+	self.seatNoticeAt = nil
 	self.jumpAt = nil
 	self.progress = BotLogic.newProgress(-math.huge, os.clock())
 end
@@ -381,10 +385,78 @@ function BotBrain._collect(self: any, now: number): Vector3?
 	return direction
 end
 
+-- Pad Grab: once the bot notices the pads lit up (its reaction time),
+-- head for a free lit pad (usually the nearest; weaker bots sometimes a
+-- worse one), pick another if someone claims it first, and stand still
+-- once on it. Only the pads' Lit / Claimed state is used, which players
+-- see as colours. Returns nil while the pads are dark (wander as usual).
+function BotBrain._pads(self: any, now: number): Vector3?
+	local plan = self.plan
+	local pos = self.body.root.Position
+	local lit = {}
+	for _, pad in plan.pads() do
+		if pad:GetAttribute("Lit") == true then
+			table.insert(lit, pad)
+		end
+	end
+	if #lit == 0 then
+		self.seat = nil
+		self.seatNoticeAt = nil
+		return nil
+	end
+	if not self.seatNoticeAt then
+		local delay = BotLogic.reactionDelay(self.bot.profile, self.rand) or 1
+		self.seatNoticeAt = now + delay + BotLogic.hesitation(self.bot.profile, self.rand)
+	end
+	if now < self.seatNoticeAt then
+		return nil
+	end
+	local seat = self.seat
+	if seat then
+		local onIt = MathUtil.flat(seat.Position - pos).Magnitude <= plan.padRadius
+		if not seat.Parent or seat:GetAttribute("Lit") ~= true or (seat:GetAttribute("Claimed") == true and not onIt) then
+			-- Someone got there first: a short moment to look for another.
+			seat = nil
+			self.seat = nil
+			self.seatNoticeAt = now + (BotLogic.reactionDelay(self.bot.profile, self.rand) or 1) * 0.5
+			return nil
+		end
+	end
+	if not seat then
+		local free, positions = {}, {}
+		for _, pad in lit do
+			if pad:GetAttribute("Claimed") ~= true then
+				table.insert(free, pad)
+				table.insert(positions, pad.Position)
+			end
+		end
+		local index = CollectLogic.pickItem(pos, positions, 6, self.bot.profile, self.rand)
+		seat = index and free[index]
+		self.seat = seat
+		if not seat then
+			return nil -- every pad is taken: wander (and hope)
+		end
+	end
+	if MathUtil.flat(seat.Position - pos).Magnitude < plan.padRadius * 0.45 then
+		self.pauseUntil = now + 0.2 -- on it: stand still
+		return Vector3.zero
+	end
+	local direction = MathUtil.flatUnit(seat.Position - pos, Vector3.zAxis)
+	self:_reflexes(direction, now, true)
+	return direction
+end
+
 function BotBrain._survive(self: any, now: number): Vector3?
 	local plan = self.plan
 	local body = self.body
 	local pos = body.root.Position
+	if plan.pads then
+		local direction = self:_pads(now)
+		if direction then
+			self.target = nil
+			return direction
+		end
+	end
 	if plan.collect then
 		local direction = self:_collect(now)
 		if direction then

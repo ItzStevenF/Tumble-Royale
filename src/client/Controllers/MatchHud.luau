@@ -20,6 +20,7 @@ local TweenService = game:GetService("TweenService")
 
 local CrownLogic = require(ReplicatedStorage.Shared.CrownLogic)
 local CollectLogic = require(ReplicatedStorage.Shared.CollectLogic)
+local PadLogic = require(ReplicatedStorage.Shared.PadLogic)
 local MatchRules = require(ReplicatedStorage.Shared.MatchRules)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -328,6 +329,9 @@ local function renderHint()
 	elseif phase == Phase.Playing and type(player:GetAttribute("Collected")) == "number" then
 		-- Collection mode sets "Collected" and "CollectGoal" on each contestant.
 		ui.hint.Text = CollectLogic.hintText(player:GetAttribute("Collected"), player:GetAttribute("CollectGoal") or 8)
+	elseif phase == Phase.Playing and type(player:GetAttribute("PadState")) == "string" then
+		-- Pad Grab mode sets "PadState" and "HasPad" on each contestant.
+		ui.hint.Text = PadLogic.hintText(player:GetAttribute("PadState"), player:GetAttribute("HasPad") == true)
 	elseif phase == Phase.Playing and type(player:GetAttribute("HasBomb")) == "boolean" then
 		-- Hot Bomb mode sets "HasBomb" on each contestant.
 		ui.hint.Text = if player:GetAttribute("HasBomb")
@@ -448,6 +452,8 @@ function MatchHud.init()
 	player:GetAttributeChangedSignal("CrownTime"):Connect(renderHint)
 	player:GetAttributeChangedSignal("HasBomb"):Connect(renderHint)
 	player:GetAttributeChangedSignal("Collected"):Connect(renderHint)
+	player:GetAttributeChangedSignal("PadState"):Connect(renderHint)
+	player:GetAttributeChangedSignal("HasPad"):Connect(renderHint)
 	Settings.Changed:Connect(function(name)
 		if name == "KeyHints" then
 			renderHint()

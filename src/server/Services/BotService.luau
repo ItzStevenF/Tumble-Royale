@@ -266,6 +266,18 @@ local function collectPlan(loaded: any, def: any): any
 	return plan
 end
 
+-- Pad Grab plan: wander, and when pads light up head for a free one (the
+-- "GrabPads" folder the mode fills; BotBrain._pads).
+local function padsPlan(loaded: any, def: any): any
+	local plan = survivePlan(loaded, def)
+	plan.pads = function(): { BasePart }
+		local folder = loaded.model:FindFirstChild("GrabPads")
+		return if folder then folder:GetChildren() :: any else {}
+	end
+	plan.padRadius = (def.padSize or 7) / 2
+	return plan
+end
+
 function BotService.startRound(loaded: any, def: any)
 	for _, entry in entries do
 		local bot = entry.bot
@@ -276,6 +288,8 @@ function BotService.startRound(loaded: any, def: any)
 				entry.brain:setPlan(crownPlan(loaded, def))
 			elseif def.mode == "Bomb" then
 				entry.brain:setPlan(bombPlan(loaded, def))
+			elseif def.mode == "Pads" then
+				entry.brain:setPlan(padsPlan(loaded, def))
 			elseif def.mode == "Collect" or (def.mode == "Team" and def.teamObjective == "collect") then
 				entry.brain:setPlan(collectPlan(loaded, def))
 			elseif def.mode == "Survival" or def.mode == "Team" or (def.botArea and not def.botRoute) then

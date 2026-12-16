@@ -112,4 +112,7 @@ return {
 	{ "ReplicatedStorage.Shared.ShadeLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.ShadeShift", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.BubbleBathBash", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.PadLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes.Pads", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.PartyPlaza", "ModuleScript" },
 }

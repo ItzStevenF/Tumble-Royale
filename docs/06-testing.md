@@ -522,3 +522,15 @@ Performance and release
 - [ ] The plug turns slowly and the soap bar sweeps the other way; you can cross it to the tub rim and the finish.
 - [ ] Falling in the bath water sends you back to your last checkpoint.
 - [ ] Bots finish the course at different speeds, sometimes falling off a sponge or a bubble pad.
+
+## New mode: Pad Grab, on Party Plaza
+- [ ] At GO the 24 pads drift through soft colours and the hint says to move around.
+- [ ] After 5 to 8 s some pads light up bright (counter "PADS n · PLAYERS m", fewer pads than players) and the hint says GRAB A PAD.
+- [ ] Standing on a lit pad turns it gold and the hint says you've got one; a second player can't take it while you stay on.
+- [ ] Getting knocked off (the sweeping bar or a dive) frees the pad for someone else.
+- [ ] When the 5 s grab ends, everyone without a pad is out and sent to the lobby; never below the qualify target.
+- [ ] The pads go dark and it repeats until only the target is left; they qualify.
+- [ ] Solo test: you get 1 pad each call; miss it and you're out; the timer running out qualifies you.
+- [ ] As a final (target 1): the last one holding a pad wins.
+- [ ] Falling off the plaza respawns you (you're not out for falling).
+- [ ] Bots wander, then run for a free lit pad (slower bots later), switch if someone beats them to it, and stand on it.
