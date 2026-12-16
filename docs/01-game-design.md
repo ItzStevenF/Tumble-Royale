@@ -34,10 +34,10 @@ Run, jump, dive, get knocked over, get up fast. Movement must work equally on PC
 - Very hard landings cause a short stagger (slower for 0.25 s), never a full knock-over.
 
 ## Round types (game modes)
-Race, Survival, Team, Crown (stand in the moving gold circle), Hot Bomb (pass the ticking bomb before time runs out), Collection, Final. Each mode is a module with the same interface so new modes plug in without touching the round system (`02-architecture.md`).
+Race, Survival, Team, Crown (stand in the moving gold circle), Hot Bomb (pass the ticking bomb before time runs out), Collection (grab glowing stars around an arena), Final. Each mode is a module with the same interface so new modes plug in without touching the round system (`02-architecture.md`).
 
 ## Maps
-First five: Spin City (race), Last Tile (survival), Slime Escape (race/survival), Door Disaster (race), Jump Frenzy (survival/final). Then more from the brief: Phase 9 added Food Avalanche (race), Tilt Trouble (race) and Color Clash (team). After Phase 10: False Footing (race), Wall Panic (race), Crown Rush (crown), Ice Breaker (survival), Factory Frenzy (race), Wind Tunnel (race), Pirate Panic (race), Space Scramble (race), Candy Catastrophe (race), Volcano Run (race, falls knock you out), Jungle Jump (race), Toybox Trouble (race), Championship Mountain (race, finals only), Bomb Bowl (Hot Bomb). All layouts original.
+First five: Spin City (race), Last Tile (survival), Slime Escape (race/survival), Door Disaster (race), Jump Frenzy (survival/final). Then more from the brief: Phase 9 added Food Avalanche (race), Tilt Trouble (race) and Color Clash (team). After Phase 10: False Footing (race), Wall Panic (race), Crown Rush (crown), Ice Breaker (survival), Factory Frenzy (race), Wind Tunnel (race), Pirate Panic (race), Space Scramble (race), Candy Catastrophe (race), Volcano Run (race, falls knock you out), Jungle Jump (race), Toybox Trouble (race), Championship Mountain (race, finals only), Bomb Bowl (Hot Bomb), Star Catcher (Collection). All layouts original.
 
 ## Art direction
 Rounded shapes, saturated party colours, soft lighting, clear obstacle readability (hazards warm: orange/pink; safe floors cool: lilac/white). Custom characters (Blender) come in Phase 7; until then default avatars stand in.

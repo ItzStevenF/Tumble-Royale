@@ -445,3 +445,12 @@ Performance and release
 - [ ] A holder leaving the game passes their bomb to someone else (count stays the same).
 - [ ] Bots holding a bomb chase others; bots without one run from nearby holders; weaker bots are slower to react.
 - [ ] Hot Bomb never comes up as the final, and not with fewer than 4 contestants.
+
+## New mode: Collection on Star Catcher (2+ contestants; add bots)
+- [ ] Ten glowing stars bob around the islands at GO; the HUD hint shows how many you have out of 8.
+- [ ] Running into a star takes it (your count goes up) and another appears somewhere else about 2 s later.
+- [ ] The bounce pads on the east and west islands launch you onto the high ledges, where stars also appear.
+- [ ] Reaching 8 stars qualifies you; the HUD counter shows DONE n / target.
+- [ ] When time runs out, the rest of the places go to whoever has the most stars; anyone with none is out.
+- [ ] Falling off respawns you on the centre island and you keep your stars.
+- [ ] Bots go for stars, cross the bridges rather than walking off the edge, and weaker bots are slower to notice stars.

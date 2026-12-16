@@ -19,6 +19,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local CrownLogic = require(ReplicatedStorage.Shared.CrownLogic)
+local CollectLogic = require(ReplicatedStorage.Shared.CollectLogic)
 local MatchRules = require(ReplicatedStorage.Shared.MatchRules)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -322,6 +323,9 @@ local function renderHint()
 		ui.hint.Text = "You're on team " .. player:GetAttribute("Team") .. "! Run over tiles to paint them your colour."
 	elseif status == Status.Qualified and phase == Phase.Playing then
 		ui.hint.Text = "Qualified! Wait for the others to finish."
+	elseif phase == Phase.Playing and type(player:GetAttribute("Collected")) == "number" then
+		-- Collection mode sets "Collected" and "CollectGoal" on each contestant.
+		ui.hint.Text = CollectLogic.hintText(player:GetAttribute("Collected"), player:GetAttribute("CollectGoal") or 8)
 	elseif phase == Phase.Playing and type(player:GetAttribute("HasBomb")) == "boolean" then
 		-- Hot Bomb mode sets "HasBomb" on each contestant.
 		ui.hint.Text = if player:GetAttribute("HasBomb")
@@ -441,6 +445,7 @@ function MatchHud.init()
 	player:GetAttributeChangedSignal("Team"):Connect(renderHint)
 	player:GetAttributeChangedSignal("CrownTime"):Connect(renderHint)
 	player:GetAttributeChangedSignal("HasBomb"):Connect(renderHint)
+	player:GetAttributeChangedSignal("Collected"):Connect(renderHint)
 	Settings.Changed:Connect(function(name)
 		if name == "KeyHints" then
 			renderHint()

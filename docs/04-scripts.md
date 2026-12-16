@@ -27,6 +27,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `VolcanoLogic.luau` | Volcano Run timing: how far the lava flow has come, and each vent's idle / warn / erupt state. Unit-tested. |
 | `WindLogic.luau` | Wind map timing: crosswinds that switch sides, headwind gusts, a wind that turns in a circle. Unit-tested. |
 | `BombLogic.luau` | Hot Bomb rules: how many bombs, pass timing, closest player in range, fuse blink speed, and bot chase / flee choices. Unit-tested. |
+| `CollectLogic.luau` | Collection rules: free spots, reach test, time-up ranking, which star a bot goes for, HUD texts. Unit-tested. |
 | `CrownLogic.luau` | Crown mode maths: in-zone test, crowd rate, next spot, time-up ranking, texts. Unit-tested. |
 | `FootingLayout.luau` | Which False Footing pads hold: always one safe path across. Unit-tested. |
 | `TeamLogic.luau` | Team mode maths: team count, dealing players into teams, ranking, the losing team, counter text. Unit-tested. |
@@ -57,6 +58,8 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `GameModes/Crown.luau` | Crown: stand in the moving gold circle to fill crown time; first to the goal qualify, the rest by most time. |
 | `GameModes/Bomb.luau` | Hot Bomb: pass the ticking bomb by touching someone; holders when time runs out are knocked out. |
 | `Maps/BombBowl.luau` | Bomb Bowl: walled round arena for Hot Bomb with crates, bumpers, a turning dais and escape pads. |
+| `GameModes/Collect.luau` | Collection: grab glowing stars around the arena; first to the goal qualify, the rest by most stars. |
+| `Maps/StarCatcher.luau` | Star Catcher: Collection on floating islands joined by bridges, with high ledges and a sweeper. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
 | `Maps/FoodAvalanche.luau` | Food Avalanche: race up a hill while giant food rolls down (Phase 9). |
@@ -84,11 +87,11 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Services/AppearanceService.luau` | Dresses characters: colours, part-built hats, trails. |
 | `Services/LeaderboardService.luau` | All-time crowns board and this server's board (requests rate-limited). |
 | `Services/PerfService.luau` | Server FPS and awake-part count on the MatchState folder; warns when slow. |
-| `Services/BotService.luau` | Makes AI bots, gives them a plan each round (race, survive, crown or bomb), runs their brains, removes them after a match. |
+| `Services/BotService.luau` | Makes AI bots, gives them a plan each round (race, survive, crown, bomb or collect), runs their brains, removes them after a match. |
 | `Services/MatchmakingService.luau` | Public/private server rules, minimum players, how many bots; owner settings remote. |
 | `Match/Contestants.luau` | Players plus bots: `all`, `fromPart`, `fromCharacter`, `byUserId`, `isBot`, `isPresent`. |
 | `Bots/Bot.luau` | One bot: Player-like object, its folder in `ReplicatedStorage.Bots`, builds its R15 character. |
-| `Bots/BotBrain.luau` | A bot's decisions: follow the route, pick doors, wander safe spots, chase or flee in Hot Bomb, jump gaps and obstacles, react late or miss. |
+| `Bots/BotBrain.luau` | A bot's decisions: follow the route, pick doors, wander safe spots, chase or flee in Hot Bomb, go for stars in Collection, jump gaps and obstacles, react late or miss. |
 | `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions, wind drift, low-gravity lift and sticky floors (same maths as the client); floors marked `Danger` count as gaps. |
 | `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |

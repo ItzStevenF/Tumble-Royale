@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Collection and Star Catcher
+1. **Not playtested, and a brand new mode.** Goal 8 stars, 10 on the map at once, 2 s to come back and a 90 s limit are guesses. With 24 players, stars may run short; raise `collectAtOnce` or lower `collectGoal`.
+2. **Stars bob on the server** (their Position is set every frame; at most 10 parts). If it looks choppy, move the bob to the client.
+3. **Bots only go for stars they could walk to** (no more than 4 studs up or down), so ledge stars are for players. Watch that bots use the bridges (`botVia`) and don't walk off the islands.
+4. **Grabbing is by distance (3.5 studs)**, checked every 0.1 s. A very fast player could run past a star between checks; if that happens, lower `TICK` in `GameModes/Collect.luau`.
 Hot Bomb and Bomb Bowl
 1. **Not playtested, and a brand new mode.** Pass range (4.5 studs), the 0.6 s hold before passing, the 1.5 s no-pass-back, and the 60 s fuse are guesses.
 2. **The bomb is welded over the head** (Head, or 4 studs over the root if there's no Head). Check it shows on players and bots, follows them, comes back after a respawn and disappears when passed.

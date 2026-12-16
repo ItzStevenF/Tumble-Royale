@@ -96,4 +96,7 @@ return {
 	{ "ReplicatedStorage.Shared.BombLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Bomb", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.BombBowl", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.CollectLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes.Collect", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.StarCatcher", "ModuleScript" },
 }

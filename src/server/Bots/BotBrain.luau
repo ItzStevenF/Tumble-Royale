@@ -14,7 +14,7 @@
 	    keepMoving = boolean }
 	      wander to safe spots inside the area; hop moving low beams
 	      (Crown adds `goal`; Hot Bomb adds `bomb = true` and `others`,
-	      see _bomb)
+	      see _bomb; Collection adds `collect` and `via`, see _collect)
 
 	Believable, not perfect: every reaction waits for the bot's reaction
 	time and can come late or not at all (BotLogic.reactionDelay); now and
@@ -25,6 +25,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local BombLogic = require(ReplicatedStorage.Shared.BombLogic)
 local BotLogic = require(ReplicatedStorage.Shared.BotLogic)
+local CollectLogic = require(ReplicatedStorage.Shared.CollectLogic)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local MathUtil = require(ReplicatedStorage.Shared.MathUtil)
 
@@ -332,10 +333,61 @@ function BotBrain._bomb(self: any, now: number): Vector3?
 	return direction
 end
 
+-- Collection: notice the stars (after a reaction delay), pick one it can
+-- walk to, and go for it, through the map's waypoint if it gives one.
+-- Returns nil to fall back to wandering.
+function BotBrain._collect(self: any, now: number): Vector3?
+	local plan = self.plan
+	local pos = self.body.root.Position
+	local star = self.collectStar
+	if star and not star.Parent then
+		star = nil -- someone grabbed it (or it was us)
+		self.collectStar = nil
+	end
+	if not star then
+		if not self.collectNoticeAt then
+			local delay = BotLogic.reactionDelay(self.bot.profile, self.rand) or 1
+			self.collectNoticeAt = now + delay + BotLogic.hesitation(self.bot.profile, self.rand)
+		end
+		if now < self.collectNoticeAt then
+			return nil
+		end
+		self.collectNoticeAt = nil
+		local stars = plan.collect()
+		local positions = {}
+		for _, s in stars do
+			table.insert(positions, s.Position)
+		end
+		local index = CollectLogic.pickItem(pos, positions, 4, self.bot.profile, self.rand)
+		star = index and stars[index]
+		self.collectStar = star
+		if not star then
+			return nil
+		end
+	end
+	local goal = star.Position
+	if plan.via then
+		local waypoint = plan.via(pos - plan.origin, goal - plan.origin)
+		if waypoint then
+			goal = plan.origin + waypoint
+		end
+	end
+	local direction = MathUtil.flatUnit(goal - pos, Vector3.zAxis)
+	self:_reflexes(direction, now, true)
+	return direction
+end
+
 function BotBrain._survive(self: any, now: number): Vector3?
 	local plan = self.plan
 	local body = self.body
 	local pos = body.root.Position
+	if plan.collect then
+		local direction = self:_collect(now)
+		if direction then
+			self.target = nil
+			return direction
+		end
+	end
 	if plan.bomb then
 		local direction = self:_bomb(now)
 		if direction then

@@ -62,7 +62,7 @@ Saved data: only `Services/DataService.luau` touches DataStores; everyone else u
 
 Players and bots: gameplay code must find contestants through `Match/Contestants.luau` (never `Players:GetPlayers()` / `GetPlayerFromCharacter` alone), or bots will be ignored. Code that saves data or fires a remote to someone must skip bots (`Contestants.isBot`). Bots must stay fair: only `Humanoid:Move` and jump, no reading hidden map data (like which doors are real). New maps should add a `botRoute` (race) or `botArea` (survival or team).
 
-Crown maps: mode `"Crown"`, a `CrownZone` model and `crownSpots` (see `docs/08-map-building-guide.md`). Hot Bomb maps: mode `"Bomb"`, walled arena, `final = false`, `minPlayers >= 4`, `botArea`. Team maps: mode `"Team"`, `final = false`, `minPlayers >= 4`, floor tiles tagged `PaintTile`. Cosmetic sets: give new items a `collection` listed in `Cosmetics.Collections`.
+Crown maps: mode `"Crown"`, a `CrownZone` model and `crownSpots` (see `docs/08-map-building-guide.md`). Collection maps: mode `"Collect"`, `collectSpots`, optional `botVia`. Hot Bomb maps: mode `"Bomb"`, walled arena, `final = false`, `minPlayers >= 4`, `botArea`. Team maps: mode `"Team"`, `final = false`, `minPlayers >= 4`, floor tiles tagged `PaintTile`. Cosmetic sets: give new items a `collection` listed in `Cosmetics.Collections`.
 
 Server moves: anything that moves a character on the server goes through `RespawnService.teleport`, or calls `MovementValidator.expectMove(player, targetPosition)` first, or the movement check pulls the player back. Bump `Config.Release.Version` with each release; publishing and Roblox questionnaires are the owner's to do (`docs/09-release-checklist.md`).
 

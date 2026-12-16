@@ -47,6 +47,7 @@ Rules of thumb
    - `fallEliminates = true` (Race): a fall knocks you out instead of respawning.
    - `start = function(loaded, ctx) ... return { update = function(dt) end, cleanup = function() end } end`: runs at GO for behaviour that changes during the round (see `SlimeEscape.luau`, `JumpFrenzy.luau`). `loaded.model` is the built map, `loaded.origin` its origin.
    - Crown maps (`mode = "Crown"`): a Model named `CrownZone` with a PrimaryPart whose parts don't collide, touch or block raycasts, plus `crownSpots` (list of `{ x, y, z }`, y = ground top), and optionally `crownRadius`, `crownMoveEvery`, `crownGoal`. Give zone parts a `BaseTransparency` attribute so they can flash before a hop. See `CrownRush.luau`.
+   - Collection maps (`mode = "Collect"`): `collectSpots` (list of `{ x, y, z }`, y = ground top), and optionally `collectGoal` (8), `collectAtOnce` (10), `collectRespawn` (2 s). If parts of the arena are joined only by bridges, give `botVia(fromLocal, toLocal)` returning a waypoint so bots don't walk off edges. See `StarCatcher.luau`.
    - Hot Bomb maps (`mode = "Bomb"`): a walled arena (falls respawn you, bomb and all), `rounds = true`, `final = false`, `minPlayers >= 4`, a `timeLimit` (the fuse, about 60 s) and a `botArea` circle. See `BombBowl.luau`.
    - Survival maps (`mode = "Survival"`) need no `Finish`; give them a `Hazard` floor or let players fall into the void. `Build.spawnRing` places spawns round an arena.
 

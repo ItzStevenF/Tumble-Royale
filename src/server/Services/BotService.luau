@@ -254,6 +254,18 @@ local function bombPlan(loaded: any, def: any): any
 	return plan
 end
 
+-- Collection plan: wander, but head for stars the bot can see (the
+-- "Collectibles" folder the mode fills), using the map's botVia waypoints.
+local function collectPlan(loaded: any, def: any): any
+	local plan = survivePlan(loaded, def)
+	plan.collect = function(): { BasePart }
+		local folder = loaded.model:FindFirstChild("Collectibles")
+		return if folder then folder:GetChildren() :: any else {}
+	end
+	plan.via = def.botVia
+	return plan
+end
+
 function BotService.startRound(loaded: any, def: any)
 	for _, entry in entries do
 		local bot = entry.bot
@@ -264,6 +276,8 @@ function BotService.startRound(loaded: any, def: any)
 				entry.brain:setPlan(crownPlan(loaded, def))
 			elseif def.mode == "Bomb" then
 				entry.brain:setPlan(bombPlan(loaded, def))
+			elseif def.mode == "Collect" then
+				entry.brain:setPlan(collectPlan(loaded, def))
 			elseif def.mode == "Survival" or def.mode == "Team" or (def.botArea and not def.botRoute) then
 				entry.brain:setPlan(survivePlan(loaded, def))
 			else
