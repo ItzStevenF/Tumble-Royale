@@ -735,3 +735,10 @@ Performance and release
 - [ ] You can hop onto the hump; the towers block you.
 - [ ] Nobody spawns on a pad or in a tower.
 - [ ] Bots chase, flee and thaw as on the other Freeze maps.
+
+## New map: Grand Clock (Pad Grab)
+- [ ] 24 grab pads: 12 on the hour marks and 12 on the inner ring, all flat on the face.
+- [ ] The minute hand is low enough to jump; the hour hand is higher and knocks you if you're in its way.
+- [ ] The two hands never touch each other and never jam.
+- [ ] The rim keeps everyone on the face; nobody spawns on a pad or in a hand's reach.
+- [ ] Bots wander, jump the minute hand, and run for lit pads when they light.
