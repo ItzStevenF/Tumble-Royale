@@ -728,3 +728,10 @@ Performance and release
 - [ ] Checkpoint 1 (z 62) and checkpoint 2 (z 110) both work; falling respawns you at the last one.
 - [ ] The cooling slide speeds you downhill; the donuts bump you; the finish counts.
 - [ ] Bots run the belt, climb the tiers, use a doorway and finish.
+
+## New map: Bouncy Castle (Freeze Tag)
+- [ ] Running over a spring pad pops you up a little; it doesn't throw you out of the castle.
+- [ ] Running into a wall bounces you back into the castle.
+- [ ] You can hop onto the hump; the towers block you.
+- [ ] Nobody spawns on a pad or in a tower.
+- [ ] Bots chase, flee and thaw as on the other Freeze maps.
