@@ -656,3 +656,10 @@ Performance and release
 - [ ] Speakers knock you back; the wall keeps everyone in.
 - [ ] Bombs pass on touch as in Bomb Bowl, including on the turntable.
 - [ ] Bots chase and flee across the turntable and use the floor round it.
+
+## New map: Skate Splat (team)
+- [ ] Every ramp rises toward its funbox (low edge on the floor, high edge at the funbox top).
+- [ ] Running over floor tiles, ramp wedges and funbox tops paints them your team's colour.
+- [ ] The skateboard rolls along the middle lane between the rails and knocks you over; it never touches the floor or the rails.
+- [ ] The grind rails are an easy hop; the low walls keep everyone in.
+- [ ] Bots paint the funboxes as well as the flat.

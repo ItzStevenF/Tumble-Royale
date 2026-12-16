@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Skate Splat
+1. **Not playtested.** 144 tiles; the funbox tops and ramps are 16 of them, so they're a bonus, not the whole game.
+2. **Ramp direction depends on how a WedgePart faces.** The code assumes the sloped face is the wedge's front (low edge outward). If the ramps rise the wrong way in Studio, change `outward` to `-outward` in the ramp loop.
+3. **Team paint finds your tile by a ray straight down**, which should hit the wedge's slope. Check you paint the ramps while running up them.
 Boombox Ballroom
 1. **Not playtested.** The turntable turns at 0.55 rad/s; at its edge (11 studs out) that's about 6 studs/s sideways. If it throws people around too much, slow it.
 2. **The turntable floats just above the floor** (underside 0.1 up) so the spinning part never rubs; its top is a 1.6 hop. Check you can step or hop on easily.
