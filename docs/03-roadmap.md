@@ -2,13 +2,13 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 2**
+Latest phase written: **Phase 3**
 
 | Phase | Scope | Status |
 |------|-------|--------|
 | 1 | Architecture, movement, camera, test arena | Written, not Studio-tested |
 | 2 | Lobby, round management, qualification | Written, not Studio-tested |
-| 3 | First playable course (Spin City) | Not started |
+| 3 | First playable course (Spin City) | Written, not Studio-tested |
 | 4 | Last Tile, Slime Escape, Door Disaster, Jump Frenzy, map rotation | Not started |
 | 5 | Spectator mode, elimination, championship | Not started |
 | 6 | Menus and UI | Not started |
@@ -39,5 +39,11 @@ Latest phase written: **Phase 2**
 - First race map: Warm-Up Dash.
 - Tests: round rules and map rotation unit tests; place check now verifies `require` paths.
 
+## Phase 3 contents
+- Spin City race map (`Maps/SpinCity.luau`): Turnstile Alley sweepers, a three-way route split (Belt Lane with sliding walls, Saucer Hop spinning discs, Sky Bridge shortcut off a bounce pad), Hammer Row with three pendulum hammers and a Tightrope side path, the Turntable with riding bumpers, a final conveyor, and a ramp to the finish. Three checkpoints.
+- New surface tag `Swinger` (pendulum hammers and logs) driven by a servo hinge in `SurfaceService`.
+- `Util/Obstacles.luau`: reusable obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint strip, finish arch, hazard floor) for every later map.
+- Spin City is in the rotation for regular rounds and finals (weight 2), next to Warm-Up Dash.
+
 ## Upcoming (in order)
-Phase 3 next. See each phase's section in `06-testing.md` for what must be verified.
+Phase 4 next. See each phase's section in `06-testing.md` for what must be verified.

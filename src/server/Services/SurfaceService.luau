@@ -9,7 +9,8 @@
 	  Conveyor        anchored part that carries characters along LookVector
 	  Spinner         unanchored part/model spun by a hinge motor
 	  MovingPlatform  unanchored part/model moved back and forth by physics
-	  Hazard          touching it kills (Phase 2 turns this into elimination)
+	  Hazard          touching it reports a fall (CharacterService.reportFall)
+	  Swinger         unanchored arm swung like a pendulum around its top end
 
 	Why physics constraints instead of tweening CFrame?
 	A Humanoid only rides a platform whose movement the physics engine
@@ -245,6 +246,69 @@ local function updateMovingPlatforms()
 end
 
 --------------------------------------------------------------------------
+-- Swinger (pendulum: hammers, swinging logs). The pivot is the TOP centre
+-- of the arm part; the arm hangs straight down when built.
+--------------------------------------------------------------------------
+type SwingerData = { part: BasePart, hinge: HingeConstraint, amplitude: number, period: number, phase: number }
+local swingers: { SwingerData } = {}
+
+local function setupSwinger(instance: Instance)
+	local part = rootPartOf(instance)
+	if not part then
+		warn("[SurfaceService] Swinger needs a BasePart or a Model with PrimaryPart:", instance:GetFullName())
+		return
+	end
+	if part.Anchored then
+		warn("[SurfaceService] Swinger must be unanchored:", part:GetFullName())
+		return
+	end
+	local amplitude = instance:GetAttribute("Amplitude") or cfg.Swinger.DefaultAmplitude -- degrees
+	local period = instance:GetAttribute("Period") or cfg.Swinger.DefaultPeriod
+	local phase = instance:GetAttribute("Phase") or 0
+
+	local top = part.CFrame * CFrame.new(0, part.Size.Y / 2, 0)
+	local x = part.CFrame:VectorToWorldSpace(axisVector(instance:GetAttribute("Axis") or "X")).Unit
+	local ref = if math.abs(x.Y) < 0.9 then Vector3.yAxis else Vector3.xAxis
+	local y = (ref - x * ref:Dot(x)).Unit
+	local pivot = CFrame.fromMatrix(top.Position, x, y, x:Cross(y))
+
+	local anchor = makeAnchor("SwingerPivot", pivot, instance.Parent or workspace)
+	local a0 = Instance.new("Attachment")
+	a0.Name = "SwingerA0"
+	a0.Parent = anchor
+	local a1 = Instance.new("Attachment")
+	a1.Name = "SwingerA1"
+	a1.Parent = part
+	a1.WorldCFrame = pivot
+
+	local hinge = Instance.new("HingeConstraint")
+	hinge.Name = "SwingerServo"
+	hinge.ActuatorType = Enum.ActuatorType.Servo
+	-- Peak speed of a sine swing is amplitude * 2pi / period; allow double.
+	hinge.AngularSpeed = math.rad(amplitude) * 2 * math.pi / period * 2
+	hinge.ServoMaxTorque = cfg.Swinger.Torque
+	hinge.TargetAngle = 0
+	hinge.Attachment0 = a0
+	hinge.Attachment1 = a1
+	hinge.Parent = part
+
+	keepServerOwned(part)
+	table.insert(swingers, { part = part, hinge = hinge, amplitude = amplitude, period = period, phase = phase })
+end
+
+local function updateSwingers()
+	local now = workspace:GetServerTimeNow()
+	for i = #swingers, 1, -1 do
+		local s = swingers[i]
+		if not s.part.Parent then
+			table.remove(swingers, i)
+			continue
+		end
+		s.hinge.TargetAngle = s.amplitude * math.sin((now / s.period + s.phase) * math.pi * 2)
+	end
+end
+
+--------------------------------------------------------------------------
 -- Hazard (lava, slime, out-of-bounds floors)
 --------------------------------------------------------------------------
 local function setupHazard(instance: Instance)
@@ -280,6 +344,7 @@ local HANDLERS: { [string]: (Instance) -> () } = {
 	[Tags.Spinner] = setupSpinner,
 	[Tags.MovingPlatform] = setupMovingPlatform,
 	[Tags.Hazard] = setupHazard,
+	[Tags.Swinger] = setupSwinger,
 }
 
 local done: { [string]: { [Instance]: boolean } } = {}
@@ -309,7 +374,10 @@ function SurfaceService.start()
 			handle(tag, instance)
 		end
 	end
-	RunService.Heartbeat:Connect(updateMovingPlatforms)
+	RunService.Heartbeat:Connect(function()
+		updateMovingPlatforms()
+		updateSwingers()
+	end)
 end
 
 return SurfaceService

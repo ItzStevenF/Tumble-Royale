@@ -114,6 +114,11 @@ Config.Surfaces = {
 		DefaultTravel = 24, -- studs
 		DefaultPeriod = 5, -- seconds for a full back-and-forth
 	},
+	Swinger = {
+		DefaultAmplitude = 60, -- degrees either side of hanging straight down
+		DefaultPeriod = 3, -- seconds for a full swing there and back
+		Torque = 1e9,
+	},
 	Knockback = {
 		DefaultForce = 60, -- velocity change applied on touch
 		DefaultUp = 22,

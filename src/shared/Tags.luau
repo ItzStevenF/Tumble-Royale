@@ -16,12 +16,14 @@
 	MovingPlatform      Travel (studs), Period (s), Axis     server
 	Knockback           Force, Up                            client
 	Hazard              (none) touching it eliminates/kills  server
+	Swinger             Amplitude (deg), Period (s), Phase,  server
+	                    Axis ("X"|"Z", hinge axis)
 	Checkpoint          Order (number, higher = further)     server
 	Finish              (none) race finish volume            server (Race mode)
 	Teleporter          Destination (Vector3),               server
 	                    SetCheckpoint (bool)
 
-	Spinner and MovingPlatform parts must be UNANCHORED. The server drives
+	Spinner, MovingPlatform and Swinger parts must be UNANCHORED. The server drives
 	them with physics constraints so standing characters ride along
 	correctly. Everything else can be anchored.
 ]]
@@ -35,6 +37,7 @@ local Tags = {
 	MovingPlatform = "MovingPlatform",
 	Knockback = "Knockback",
 	Hazard = "Hazard",
+	Swinger = "Swinger",
 	Checkpoint = "Checkpoint",
 	Finish = "Finish",
 	Teleporter = "Teleporter",

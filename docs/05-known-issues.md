@@ -20,3 +20,12 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 5. **Only one map exists** (Warm-Up Dash), so every round plays it. The rotation logic is unit-tested and starts mattering when Phase 3 and 4 add maps.
 6. **No real matchmaking yet.** One server = one lobby. Private servers work with the same code. Cross-server matchmaking and reserved servers are Phase 8.
 7. **Eliminated players wait in the lobby.** Spectating the remaining rounds is Phase 5.
+
+## Phase 3
+1. **Not playtested.** Spin City has never been run in Studio. Every distance below is a first guess from the movement numbers in `Config.luau` (walk 16-ish, jump height 7.6, gravity 170, bounce speed 95).
+2. **Swinger hammers use a servo HingeConstraint** that chases a sine angle every frame. Watch for hammers that lag, jitter, or swing too weakly when a player is in the way (raise `Config.Surfaces.Swinger.Torque` or lower the amplitude).
+3. **Sky Bridge bounce.** The pad at z 107 has to throw players up and forward onto the bridge that starts at z 116 (top y 12). If players hit the underside or fall short, move the pad or the bridge start. Players without forward speed will drop back onto the pad; that is intended.
+4. **Moving parts near each other.** Sweepers, discs, the Turntable and hammers are placed so their sweep areas never touch each other or anchored parts. If one is moved, keep that rule or they will jam.
+5. **The Turntable is a welded model** (disc plus six bumper posts). If the motor torque is too low with many players on it, it slows down; raise `Config.Surfaces.Spinner.DefaultTorque`.
+6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
+7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.

@@ -94,3 +94,24 @@ Two or more players (Test > Clients and Servers)
 
 Phones / gamepad
 - [ ] The banner, counter and big text fit on a phone screen in the device emulator and don't cover the DIVE button.
+
+## Phase 3 checklist (Spin City)
+Status: **written and build-checked, NOT yet tested in Studio.**
+
+Tip: to force Spin City, set `enabled = false` in `Maps/WarmUpDash.luau` (or give Spin City a high `weight`) while testing, and change it back afterwards.
+
+- [ ] The round loads Spin City: big SPIN CITY sign behind the start, 24 spawn spots, intro text "Jump the turnstiles, pick a lane...", timer 3:00.
+- [ ] Turnstile Alley: the two long yellow bars and two short green ones spin at floor level; jumping clears them; getting hit knocks you over. The bars never touch each other or the side rails.
+- [ ] Checkpoint 1 at the PICK A LANE sign: fall after it and you come back there.
+- [ ] Belt Lane (left, dark belt): pushes you forward faster than walking; the peach walls slide side to side and can shove you off into the slime.
+- [ ] Saucer Hop (centre): three purple discs spin (middle one the other way), carry you round, and a running jump clears each gap.
+- [ ] Sky Bridge (right): the pink pad throws you up onto the light-blue bridge. One orange hammer swings across it. At the end you drop onto the next plaza. Note if the jump onto the bridge is too hard or too easy.
+- [ ] Checkpoint 2 at the second plaza.
+- [ ] Hammer Row: three hammers swing left-right across the bridge, out of step with each other, and knock you away on contact. They never hit the gantry posts and keep swinging after hitting a player.
+- [ ] Tightrope (thin purple beam on the left of Hammer Row): hammers never reach it; it is easy to fall off.
+- [ ] Checkpoint 3 at the third plaza.
+- [ ] Turntable: the big green disc turns slowly, the six pink posts ride round with it and knock you; you can cross it to the far side.
+- [ ] Final belt pushes you forward; the small pink bumpers knock you; the ramp leads up to the gold finish plaza.
+- [ ] Crossing the FINISH arch qualifies you. Falling anywhere puts you on the last checkpoint.
+- [ ] Output shows no warnings from SurfaceService ("must be unanchored", "needs a BasePart...").
+- [ ] With 4+ players (Clients and Servers), hammers, discs and the Turntable move the same for everyone.

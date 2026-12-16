@@ -12,17 +12,21 @@ How to tag: select a part > Properties > Tags > add the tag name exactly. Attrib
 | `Conveyor` | belt part | `Speed` (12) | Moves along the part's LookVector (front face). Anchored. |
 | `Spinner` | part, or model with PrimaryPart | `Speed` (1.2 rad/s), `Axis` (`"Y"`) | Must be **unanchored**; model parts welded to PrimaryPart. Spins around its own centre. |
 | `MovingPlatform` | part, or model with PrimaryPart | `Axis` (`"X"`), `Travel` (24), `Period` (5), `Phase` (0..1) | Must be **unanchored**. Moves back and forth around where it was placed. |
+| `Swinger` | arm part, or model with PrimaryPart (the arm) | `Amplitude` (60 degrees), `Period` (3 s), `Phase` (0..1), `Axis` (`"X"`) | Must be **unanchored**. Swings like a pendulum around the TOP centre of the arm, around the arm's local `Axis`. Weld the head to the arm and tag the head `Knockback`. |
 | `Knockback` | obstacle part | `Force` (60), `Up` (22) | Knocks players away on touch; combine with Spinner for sweepers. |
 | `Hazard` | lava/slime/kill floor | - | Touching it counts as a fall: back to your checkpoint (survival modes may eliminate instead). |
 | `Checkpoint` | invisible strip or pad | `Order` (0) | Saves your respawn point. Higher Order = further along; you never go back. |
 | `Finish` | invisible volume | - | Race mode: entering it qualifies you. |
 | `Teleporter` | pad | `Destination` (Vector3), `SetCheckpoint` (bool) | Lobby/practice only; ignored while you are in a round. |
 
+Ready-made pieces: `src/server/Util/Obstacles.luau` builds sweepers, hammers (with gantry), spinning discs, moving walls, bounce pads, bumpers, checkpoint strips, finish arches and hazard floors. `Maps/SpinCity.luau` shows them all in use.
+
 Rules of thumb
 - Keep hazards warm colours (orange, pink, neon), safe floors cool/light.
 - Leave room: 12+ studs wide paths for crowds of 24.
 - Use simple collision (boxes, cylinders); detailed meshes should have `CollisionFidelity = Box` or `Hull`.
 - Never copy Fall Guys layouts. Original obstacles only.
+- Moving parts (spinners, swingers, moving platforms) must never sweep into each other or into anchored parts, or they jam. Leave a gap of at least 1 stud around each sweep circle.
 
 ## Adding a map (code-built)
 1. Copy `src/server/Maps/WarmUpDash.luau` to `src/server/Maps/MyMap.luau`.

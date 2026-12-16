@@ -22,7 +22,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `init.server.luau` | Boots services in order. |
 | `Services/WorldService.luau` | Gravity, respawn time, collision groups. |
 | `Services/CharacterService.luau` | Character setup on spawn, disables unused Humanoid states, fall-off-map check. |
-| `Services/SurfaceService.luau` | Slippery, Conveyor, Spinner, MovingPlatform, Hazard tags. |
+| `Services/SurfaceService.luau` | Slippery, Conveyor, Spinner, MovingPlatform, Swinger, Hazard tags. |
 | `Services/MovementValidator.luau` | Logs sustained impossible speeds (no punishment yet). |
 | `Services/TestArenaBuilder.luau` | Builds the Phase 1 movement test arena at runtime (reached from the lobby practice pad). |
 | `Services/RespawnService.luau` | Checkpoints, fall handling, teleporter pads, `teleport()` used by everything. |
@@ -33,6 +33,8 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `GameModes/init.luau` | Mode registry + the mode interface (documented in the header). |
 | `GameModes/Race.luau` | Race: first N to a `Finish` volume qualify. |
 | `Maps/WarmUpDash.luau` | Short starter race map. |
+| `Maps/SpinCity.luau` | Spin City: the first full race course (Phase 3). |
+| `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
 
 ## Client (`src/client` -> StarterPlayerScripts.Client)

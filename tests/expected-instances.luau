@@ -14,4 +14,7 @@ return {
 	{ "ReplicatedStorage.Shared.MatchState", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.MapRotation", "ModuleScript" },
 	{ "StarterPlayer.StarterPlayerScripts.Client.Controllers.MatchHud", "ModuleScript" },
+	-- Phase 3
+	{ "ServerScriptService.Server.Util.Obstacles", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.SpinCity", "ModuleScript" },
 }
