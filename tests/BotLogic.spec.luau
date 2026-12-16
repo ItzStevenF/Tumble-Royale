@@ -141,19 +141,19 @@ return function(t)
 		t.eq(BotLogic.choosePad(xs, { true, true, true, true, true }, { false, false, false, false, false }, 0, weak, rand), nil)
 	end)
 
-	t.test("waitsOutWind: good bots wait out strong headwinds more often", function()
+	t.test("waitsAtGap: good bots wait for wind and landings more often", function()
 		local rand = lcg(21)
 		local sharp = BotLogic.profile(0.95, lcg(4))
 		local weak = BotLogic.profile(0.05, lcg(5))
 		local sharpWaits, weakWaits = 0, 0
 		for _ = 1, 200 do
-			if BotLogic.waitsOutWind(15, sharp, rand) then
+			if BotLogic.waitsAtGap(15, true, sharp, rand) then
 				sharpWaits += 1
 			end
-			if BotLogic.waitsOutWind(15, weak, rand) then
+			if BotLogic.waitsAtGap(0, false, weak, rand) then
 				weakWaits += 1
 			end
-			t.expect(not BotLogic.waitsOutWind(3, sharp, rand), "stopped for a breeze")
+			t.expect(not BotLogic.waitsAtGap(3, true, sharp, rand), "stopped with nothing to wait for")
 		end
 		t.expect(sharpWaits > weakWaits + 60, "skill made no difference")
 		t.expect(weakWaits > 20, "weak bots never wait")

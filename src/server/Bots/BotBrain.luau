@@ -125,10 +125,19 @@ function BotBrain._reflexes(self: any, direction: Vector3, now: number, avoidGap
 			if avoidGaps then
 				self.target = nil -- survival: pick somewhere else instead
 			elseif now >= self.pauseUntil then
-				-- Wind in its face shortens a jump; patient bots wait for a
-				-- lull, like a player watching the fan lights.
+				-- Wind in its face shortens a jump, and a ship or platform
+				-- may not have come round yet; patient bots wait, like a
+				-- player watching the fan lights or the next deck.
 				local headwind = -body:windDrift():Dot(direction)
-				if BotLogic.waitsOutWind(headwind, self.bot.profile, self.rand) then
+				local pos = body.root.Position
+				local landingSeen = false
+				for _, distance in { 5, 7, 9 } do
+					if body:groundAt(pos + direction * distance, 10) then
+						landingSeen = true
+						break
+					end
+				end
+				if BotLogic.waitsAtGap(headwind, landingSeen, self.bot.profile, self.rand) then
 					self.jumpAt = nil
 					self.pauseUntil = now + 0.5
 				else

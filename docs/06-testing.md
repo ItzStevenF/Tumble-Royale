@@ -368,3 +368,14 @@ Performance and release
 - [ ] Both checkpoints and the finish work; falls return you to the last checkpoint.
 - [ ] Bots get pushed by the wind like players (watch one stand in a crosswind), some wait at a step gap during a gust, and most finish.
 - [ ] Test arena wind tunnel still pushes both you and bots.
+
+## Extra map: Pirate Panic (race)
+- [ ] Ships sail side to side; standing on a deck carries you along without sliding off.
+- [ ] You can jump dock to ship, ship to ship and ship to pier when they line up; mistimed jumps land in the sea and send you back.
+- [ ] The mast blocks you (run around it); the sail doesn't.
+- [ ] The big deck rolls slowly side to side.
+- [ ] Each cannon's mouth glows orange just before it fires; cannonballs roll across the deck and knock you back.
+- [ ] Cannonballs disappear after leaving the deck (no pile-up).
+- [ ] The three planks rock; the anchor swings over the middle one and knocks you off.
+- [ ] Both checkpoints and the finish work.
+- [ ] Bots wait at the dock edge for a ship (some jump too early and fall), jump cannonballs, and pick different planks.

@@ -61,6 +61,11 @@ Wind Tunnel
 3. **Wind is drift added to your own walking**, so standing still in a crosswind slides you off the bridge. That's intended; check it feels fair with the 0.8 s amber warning.
 4. **Fan blades spin on the server** by changing their CFrame every frame (7 fans, 14 blades). If it looks choppy for players, move the spin to a client script.
 5. **The Turnabout arrow** points where the wind blows. Check it matches what you feel.
+Pirate Panic
+1. **Not playtested.** Ship speeds, the 4-stud gaps between rows, cannon timing (3.2 s down to 1.8 s) and the deck's roll (5 degrees) are guesses.
+2. **Ships are physics-moved models** (hull plus welded bow, stern, mast and sail). Check riders move with the ship and don't slide off at the turn-around, and that the welded parts don't wobble.
+3. **Cannonballs bounce on a rolling deck.** Check they cross the deck and fall off the far side rather than piling up; there's a cap of 12 at once and each lasts 6 s.
+4. **Bot change for every race map:** at a gap, a bot now looks 5, 7 and 9 studs ahead and patient ones wait if there's nothing to land on yet. Check bots don't stall at long gaps on other maps (they re-decide every half second and eventually jump anyway).
 
 ## Phase 10
 1. **Not playtested.** The movement check numbers (`Config.Validation`) are guesses. Fast legal moves we haven't thought of (a strong bounce pad sideways, a conveyor plus wind, a big knockback) could be flagged and pulled back. Set `Enforce = false` to only log while tuning; watch Output for `[MovementValidator]` lines.

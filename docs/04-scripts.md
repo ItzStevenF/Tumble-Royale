@@ -59,6 +59,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
 | `Maps/FactoryFrenzy.luau` | Factory Frenzy: race against belts, sliding crates, presses and robot arms. |
+| `Maps/PiratePanic.luau` | Pirate Panic: race across sailing ships, a rolling deck under cannon fire, and rocking planks. |
 | `Maps/WindTunnel.luau` | Wind Tunnel: race through switching crosswinds, headwind gusts and a turning wind. |
 | `Maps/IceBreaker.luau` | Ice Breaker: survival on slippery ice; crack lines break slabs in waves. |
 | `Maps/CrownRush.luau` | Crown Rush: Crown mode on a round island with terraces, sweeper and bumpers. |

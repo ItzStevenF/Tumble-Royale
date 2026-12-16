@@ -85,4 +85,5 @@ return {
 	{ "ServerScriptService.Server.Maps.FactoryFrenzy", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.WindLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.WindTunnel", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.PiratePanic", "ModuleScript" },
 }
