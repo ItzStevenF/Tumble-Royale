@@ -7,6 +7,8 @@
 	  Bouncy      standing/landing on it launches you upward
 	  Knockback   touching it knocks you away (spinners, bumpers, hammers)
 	  WindZone    while inside the volume you drift in its Direction
+	  LowGravity  while inside the volume an upward force cancels part of
+	              gravity, so you jump higher and farther and fall slowly
 
 	Server-side surfaces (Slippery, Conveyor, Spinner motion,
 	MovingPlatform, Hazard) are in server/Services/SurfaceService.
@@ -30,6 +32,7 @@ local Movement -- MovementController, injected in init()
 
 local knockbackParts: { BasePart } = {}
 local windZones: { BasePart } = {}
+local lowGravityZones: { BasePart } = {}
 local lastBounceAt = 0
 local lastKnockAt: { [BasePart]: number } = setmetatable({}, { __mode = "k" }) :: any
 local overlapParams = OverlapParams.new()
@@ -157,12 +160,53 @@ local function updateWind(root: BasePart)
 	Movement.setDrift("Wind", if total.Magnitude > 0 then total else nil)
 end
 
+-- Low gravity: a VectorForce on the root pushes up with part of the
+-- character's weight. Made on the client because the client simulates its
+-- own character; the server never needs to see it.
+local liftForce: VectorForce? = nil
+local function updateLowGravity(root: BasePart)
+	local factor = 1
+	for _, zone in lowGravityZones do
+		if zone.Parent and insideBox(zone, root.Position) then
+			factor = math.min(factor, attr(zone, "Gravity", cfg.LowGravity.DefaultGravity))
+		end
+	end
+	if factor >= 1 then
+		if liftForce then
+			liftForce.Enabled = false
+		end
+		return
+	end
+	if not liftForce or liftForce.Parent ~= root then
+		if liftForce then
+			liftForce:Destroy()
+		end
+		local attachment = root:FindFirstChild("RootAttachment") :: Attachment?
+		if not attachment then
+			attachment = Instance.new("Attachment")
+			attachment.Name = "LowGravityAttachment"
+			attachment.Parent = root
+		end
+		local force = Instance.new("VectorForce")
+		force.Name = "LowGravityLift"
+		force.Attachment0 = attachment
+		force.RelativeTo = Enum.ActuatorRelativeTo.World
+		force.ApplyAtCenterOfMass = true
+		force.Parent = root
+		liftForce = force
+	end
+	local lift = liftForce :: VectorForce
+	lift.Force = Vector3.new(0, root.AssemblyMass * workspace.Gravity * (1 - math.max(factor, 0)), 0)
+	lift.Enabled = true
+end
+
 function SurfaceEffects.init(movementController)
 	Movement = movementController
 	trackTag(Tags.Knockback, knockbackParts, function()
 		overlapParams.FilterDescendantsInstances = knockbackParts
 	end)
 	trackTag(Tags.WindZone, windZones)
+	trackTag(Tags.LowGravity, lowGravityZones)
 
 	RunService.Heartbeat:Connect(function()
 		local r = Movement.getRig()
@@ -172,6 +216,7 @@ function SurfaceEffects.init(movementController)
 		checkBounce(r.root)
 		checkKnockback(r.root)
 		updateWind(r.root)
+		updateLowGravity(r.root)
 	end)
 end
 

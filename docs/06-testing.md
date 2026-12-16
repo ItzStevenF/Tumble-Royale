@@ -379,3 +379,12 @@ Performance and release
 - [ ] The three planks rock; the anchor swings over the middle one and knocks you off.
 - [ ] Both checkpoints and the finish work.
 - [ ] Bots wait at the dock edge for a ship (some jump too early and fall), jump cannonballs, and pick different planks.
+
+## Extra map: Space Scramble (race)
+- [ ] Past the glowing line, jumps go much higher and farther and you fall slowly; the launch pad behind it feels normal.
+- [ ] Every Moon Hops gap can be cleared with a running jump; the middle rock drifts side to side and carries you.
+- [ ] Sweepers on the Orbit Deck knock you a long way in low gravity.
+- [ ] Star tiles flash and drop a moment after you land, then come back after about 3 s.
+- [ ] After leaving the map (finish, elimination or respawn in the lobby) gravity is normal again.
+- [ ] Both checkpoints and the finish work.
+- [ ] Bots float like players, take both sides on the first and last rock rows, and most reach the finish.

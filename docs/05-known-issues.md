@@ -61,6 +61,11 @@ Wind Tunnel
 3. **Wind is drift added to your own walking**, so standing still in a crosswind slides you off the bridge. That's intended; check it feels fair with the 0.8 s amber warning.
 4. **Fan blades spin on the server** by changing their CFrame every frame (7 fans, 14 blades). If it looks choppy for players, move the spin to a client script.
 5. **The Turnabout arrow** points where the wind blows. Check it matches what you feel.
+Space Scramble and the LowGravity tag
+1. **Not playtested.** Gravity 0.55 and the 8-12 stud gaps are worked out on paper (jump about 25 studs, 14 high). If jumps feel too floaty, raise `GRAVITY` in the map.
+2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
+3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
+4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
 Pirate Panic
 1. **Not playtested.** Ship speeds, the 4-stud gaps between rows, cannon timing (3.2 s down to 1.8 s) and the deck's roll (5 degrees) are guesses.
 2. **Ships are physics-moved models** (hull plus welded bow, stern, mast and sail). Check riders move with the ship and don't slide off at the turn-around, and that the welded parts don't wobble.

@@ -9,6 +9,7 @@ How to tag: select a part > Properties > Tags > add the tag name exactly. Attrib
 | `Slippery` | floor part or model | `Friction` (0.02), `FrictionWeight` (100) | Ice. Anchored OK. |
 | `Bouncy` | pad part | `Power` (95) up speed | Triggers when standing/landing on it. |
 | `WindZone` | invisible box part | `Direction` (Vector3, world), `Strength` (14) | Set CanCollide off, CanTouch off, CollisionGroup `Zones`, Transparency ~0.9. |
+| `LowGravity` | invisible box part | `Gravity` (0.55 = 55% of normal) | Same settings as a wind zone. Jumps go about 25 studs and 14 high at 0.55, so space gaps for that. Bots feel it too. |
 | `Conveyor` | belt part | `Speed` (12) | Moves along the part's LookVector (front face). Anchored. |
 | `Spinner` | part, or model with PrimaryPart | `Speed` (1.2 rad/s), `Axis` (`"Y"`) | Must be **unanchored**; model parts welded to PrimaryPart. Spins around its own centre. |
 | `MovingPlatform` | part, or model with PrimaryPart | `Axis` (`"X"`), `Travel` (24), `Period` (5), `Phase` (0..1) | Must be **unanchored**. Moves back and forth around where it was placed. |

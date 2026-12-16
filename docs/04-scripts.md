@@ -59,6 +59,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
 | `Maps/FactoryFrenzy.luau` | Factory Frenzy: race against belts, sliding crates, presses and robot arms. |
+| `Maps/SpaceScramble.luau` | Space Scramble: low-gravity race over floating rocks, an orbit deck with sweepers, and falling star tiles. |
 | `Maps/PiratePanic.luau` | Pirate Panic: race across sailing ships, a rolling deck under cannon fire, and rocking planks. |
 | `Maps/WindTunnel.luau` | Wind Tunnel: race through switching crosswinds, headwind gusts and a turning wind. |
 | `Maps/IceBreaker.luau` | Ice Breaker: survival on slippery ice; crack lines break slabs in waves. |
@@ -79,7 +80,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Match/Contestants.luau` | Players plus bots: `all`, `fromPart`, `fromCharacter`, `byUserId`, `isBot`, `isPresent`. |
 | `Bots/Bot.luau` | One bot: Player-like object, its folder in `ReplicatedStorage.Bots`, builds its R15 character. |
 | `Bots/BotBrain.luau` | A bot's decisions: follow the route, pick doors, wander safe spots, jump gaps and obstacles, react late or miss. |
-| `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions, and wind drift (same `WindZone` maths as the client). |
+| `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions, wind drift and low-gravity lift (same `WindZone` / `LowGravity` maths as the client). |
 | `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
@@ -90,7 +91,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `init.client.luau` | Boots controllers and wires them. |
 | `Controllers/InputController.luau` | Dive action (Ctrl/E, X/B, touch DIVE), F3 debug toggle. |
 | `Controllers/MovementController.luau` | Drives the local character each frame; public API for knockback, launch, drift. |
-| `Controllers/SurfaceEffects.luau` | Bouncy, Knockback, WindZone effects on the local character. |
+| `Controllers/SurfaceEffects.luau` | Bouncy, Knockback, WindZone and LowGravity effects on the local character. |
 | `Controllers/CameraController.luau` | Zoom range, raised focus, FOV spring, shake. |
 | `Controllers/DebugHud.luau` | Movement debug overlay plus server FPS (F3; Studio only unless `Config.Release.DebugHudInLive`). |
 | `Controllers/MatchHud.luau` | Match banner, timer, qualified counter, big centre messages, feed. |

@@ -6,7 +6,8 @@
 	    low bar ahead, which moving obstacles are close
 	  * reactions players get from client-side SurfaceEffects, done here
 	    for server-owned bots: Knockback (stumble), Bouncy (launch) and
-	    WindZone drift (so bots get blown around exactly like players)
+	    WindZone drift (so bots get blown around exactly like players) and
+	    LowGravity lift
 	  * animations: the standard Roblox R15 walk/run/jump/fall/idle set
 	    (Config.Bots.Animations), switched by Humanoid state
 
@@ -33,8 +34,9 @@ rayParams.RespectCanCollide = true
 local knockParams = OverlapParams.new()
 knockParams.FilterType = Enum.RaycastFilterType.Include
 
--- WindZone parts, refreshed with the other shared filters.
+-- WindZone and LowGravity parts, refreshed with the other shared filters.
 local windZones: { BasePart } = {}
+local lowGravityZones: { BasePart } = {}
 
 local function refreshFilters()
 	local exclude = {}
@@ -53,6 +55,12 @@ local function refreshFilters()
 	for _, zone in CollectionService:GetTagged(Tags.WindZone) do
 		if zone:IsA("BasePart") then
 			table.insert(windZones, zone)
+		end
+	end
+	lowGravityZones = {}
+	for _, zone in CollectionService:GetTagged(Tags.LowGravity) do
+		if zone:IsA("BasePart") then
+			table.insert(lowGravityZones, zone)
 		end
 	end
 end
@@ -96,6 +104,7 @@ function BotBody.new(character: Model)
 		current = nil :: AnimationTrack?,
 		-- Bot.luau sets the bot's own run speed before the body exists.
 		baseSpeed = humanoid.WalkSpeed,
+		lift = nil :: VectorForce?,
 	}, BotBody)
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
@@ -253,6 +262,47 @@ function BotBody.windDrift(self: any): Vector3
 	return MathUtil.flat(total)
 end
 
+-- Fraction of normal gravity where the bot stands (1 outside LowGravity).
+function BotBody.gravityFactor(self: any): number
+	local factor = 1
+	local position = self.root.Position
+	for _, zone in lowGravityZones do
+		if zone.Parent and insideBox(zone, position) then
+			factor = math.min(factor, attr(zone, "Gravity", cfg.LowGravity.DefaultGravity))
+		end
+	end
+	return math.max(factor, 0)
+end
+
+-- Same upward VectorForce the client puts on a player's character.
+function BotBody._updateLift(self: any)
+	local factor = self:gravityFactor()
+	local lift = self.lift
+	if factor >= 1 then
+		if lift then
+			lift.Enabled = false
+		end
+		return
+	end
+	if not lift then
+		local attachment = self.root:FindFirstChild("RootAttachment") :: Attachment?
+		if not attachment then
+			attachment = Instance.new("Attachment")
+			attachment.Name = "LowGravityAttachment"
+			attachment.Parent = self.root
+		end
+		lift = Instance.new("VectorForce")
+		lift.Name = "LowGravityLift"
+		lift.Attachment0 = attachment
+		lift.RelativeTo = Enum.ActuatorRelativeTo.World
+		lift.ApplyAtCenterOfMass = true
+		lift.Parent = self.root
+		self.lift = lift
+	end
+	lift.Force = Vector3.new(0, self.root.AssemblyMass * workspace.Gravity * (1 - factor), 0)
+	lift.Enabled = true
+end
+
 --------------------------------------------------------------------------
 -- Actions
 --------------------------------------------------------------------------
@@ -288,6 +338,7 @@ end
 -- Physics reactions players get on their own client.
 function BotBody.react(self: any, now: number)
 	local root = self.root
+	self:_updateLift()
 	-- Bounce pads.
 	local floor = self:groundAt(root.Position, 3)
 	if floor and isTagged(floor.Instance :: BasePart, Tags.Bouncy) and now - self.lastBounce > cfg.Bouncy.Cooldown then

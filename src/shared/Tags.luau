@@ -11,6 +11,8 @@
 	Slippery            Friction, FrictionWeight             server (physics)
 	Bouncy              Power (number, up speed)             client
 	WindZone            Direction (Vector3), Strength        client + bots
+	LowGravity          Gravity (0..1 of normal) inside the  client + bots
+	                    zone box
 	Conveyor            Speed (number, along LookVector)     server
 	Spinner             Speed (rad/s), Axis ("X"|"Y"|"Z")    server
 	MovingPlatform      Travel (studs), Period (s), Axis     server
@@ -39,6 +41,7 @@ local Tags = {
 	Slippery = "Slippery",
 	Bouncy = "Bouncy",
 	WindZone = "WindZone",
+	LowGravity = "LowGravity",
 	Conveyor = "Conveyor",
 	Spinner = "Spinner",
 	MovingPlatform = "MovingPlatform",

@@ -131,7 +131,9 @@ function BotBrain._reflexes(self: any, direction: Vector3, now: number, avoidGap
 				local headwind = -body:windDrift():Dot(direction)
 				local pos = body.root.Position
 				local landingSeen = false
-				for _, distance in { 5, 7, 9 } do
+				-- In low gravity a jump carries much farther, so look farther.
+				local reach = if body:gravityFactor() < 1 then { 5, 10, 15, 20 } else { 5, 7, 9 }
+				for _, distance in reach do
 					if body:groundAt(pos + direction * distance, 10) then
 						landingSeen = true
 						break
