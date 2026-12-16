@@ -109,4 +109,6 @@ return {
 	{ "ServerScriptService.Server.Util.StarField", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.FireflyField", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.RaftRiot", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.ShadeLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.ShadeShift", "ModuleScript" },
 }

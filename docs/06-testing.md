@@ -506,3 +506,10 @@ Performance and release
 - [ ] The wind blows east or west, rests, then north or south, and so on. Before each gust the lantern on the side it comes from glows amber, then blue while it blows.
 - [ ] Falling into the lake knocks you out.
 - [ ] Bots move between rafts and are pushed by the wind like players.
+
+## New map: Shade Shift (survival, can be the final)
+- [ ] The floor starts white; after about 3 s the tiles take colours and the board shows one colour with its name and a countdown.
+- [ ] At zero, every tile of another colour turns see-through and drops you; the called colour stays solid.
+- [ ] After about 2.5 s the floor comes back white ("GET READY"), then the next call starts.
+- [ ] Countdowns get shorter and more colours appear as the round goes on; there is always at least a few tiles of the called colour.
+- [ ] Bots move onto the called colour (slower bots sometimes too late).
