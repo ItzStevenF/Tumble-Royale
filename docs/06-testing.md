@@ -672,3 +672,10 @@ Performance and release
 - [ ] The puffball pads throw you up for a look round; the wall keeps everyone in.
 - [ ] Nobody spawns inside a mushroom or the log.
 - [ ] Bots chase, flee and thaw as on the other Freeze maps, and don't stay stuck against the log.
+
+## New map: Dodgem Derby (Pad Grab)
+- [ ] All 24 grab pads sit flat in four rows of six; no car passes over a pad.
+- [ ] The five cars run smoothly up and down their lanes, never jam, and knock you back when they hit you.
+- [ ] You can wait for a car to pass and then dash across its lane.
+- [ ] Nobody spawns on a pad or in a car's lane; the walls keep everyone in.
+- [ ] Bots wander, run for lit pads when they light, and get bumped like players.

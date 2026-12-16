@@ -132,6 +132,7 @@ return {
 	{ "ServerScriptService.Server.Maps.BoomboxBallroom", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SkateSplat", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.MushroomGrove", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.DodgemDerby", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.MeteorLogic", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.StatueLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Freeze", "ModuleScript" },

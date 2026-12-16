@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Dodgem Derby
+1. **Not playtested.** Cars are no-collide and knock you back by overlap (Force 45, Up 18). If a car feels unfair right as the pads light, slow the lanes (`LANES` periods).
+2. **Spawns sit 1.5 studs from the pads either side.** If people spawn touching a pad, move the spawns or widen the grid.
+3. **Bots don't time the lanes**, so they get bumped more than a careful player. That's on purpose; if it makes bots far too weak here, it's a BotBrain change, not a map change.
 Mushroom Grove
 1. **Not playtested.** The log is 6 wide and 6.5 high inside; if characters catch on the roof, raise the roof and sides together.
 2. **The log's walls split the middle**, so a chasing bot can stall against one for a moment (like the hedges in Hedge Hollow). Watch for bots stuck there.

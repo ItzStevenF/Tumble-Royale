@@ -79,10 +79,11 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Pearl Reef | `Maps/PearlReef.luau` | no | 2 | 1 | 90 |
 | Star Catcher | `Maps/StarCatcher.luau` | no | 2 | 1 | 90 |
 
-## Pad Grab (3)
+## Pad Grab (4)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
+| Dodgem Derby | `Maps/DodgemDerby.luau` | yes | 1 | 1 | 150 |
 | Lily Lagoon | `Maps/LilyLagoon.luau` | yes | 1 | 1 | 150 |
 | Party Plaza | `Maps/PartyPlaza.luau` | yes | 1 | 1 | 150 |
 | Pinball Palace | `Maps/PinballPalace.luau` | yes | 1 | 1 | 150 |
@@ -95,4 +96,4 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 51 maps.
+Total: 52 maps.
