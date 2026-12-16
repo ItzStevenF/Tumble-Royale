@@ -423,3 +423,14 @@ Performance and release
 - [ ] The mattress bounces you on every landing; the pillows push you; the mobile's arm sweeps round above the middle of the bed.
 - [ ] Reaching the nightstand finish qualifies you.
 - [ ] Bots cross the blocks and wagons, get through the cars some of the time and bounce over the bed.
+
+## Extra map: Championship Mountain (race, finals only)
+- [ ] It only comes up as the final, never in an earlier round.
+- [ ] The icy Glacier Steps are slippery and each is a little higher; you can make every jump.
+- [ ] On Gale Ridge each stretch's lamp turns amber, then blue while the wind pushes you sideways; the wind swaps sides and the two stretches are out of step. The two hammers swing across the ridge.
+- [ ] The stone pistons bob up and down and you can climb from one to the next.
+- [ ] Snow tiles on the cornice drop a moment after you step on them and come back after about 4 s.
+- [ ] The summit disc turns and the gold bar above it turns the other way; you can jump it.
+- [ ] Falling sends you back to your last checkpoint (three on this course).
+- [ ] The first contestant over the summit line wins the show.
+- [ ] Bots climb the course; weaker ones get blown off the ridge or knocked by the hammers more often.

@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Championship Mountain
+1. **Not playtested.** It's the longest course (about 330 studs and 32 up) with a 220 s limit; the wind strength (10 on an 8-wide ridge), hammer timing and piston bob are guesses. It's only picked for finals, so check it's hard but finishable.
+2. **Pistons are MovingPlatforms on the Y axis** (±1 stud every 2.4 s). Check players standing on one aren't jittered, and that bots manage the 2-stud steps while they bob.
+3. **Gale Ridge reuses Wind Tunnel's timing** (WindLogic.cross), so bots feel the same gusts. The ridge has no rails, so expect weaker bots to be blown off; that's the point of a final.
 Toybox Trouble
 1. **Not playtested.** Block heights (0 to 4), the 3-stud gaps, car speeds (2.4 to 3.8 s per trip) and the mattress bounce (50) are guesses.
 2. **The whole mattress is a Bouncy part**, so you bounce on every landing. If bots or players lose too much control, lower `MATTRESS_POWER` or make the mattress a normal floor with a few bounce pads.
