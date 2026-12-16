@@ -75,6 +75,7 @@ local function build(model: Model, origin: Vector3)
 		Size = Vector3.new(3, 3, 3),
 		Position = at(0, 1, 0),
 		Color = FLOWER,
+		CanCollide = false, -- the reed turns through it
 	})
 	flower.Material = Enum.Material.SmoothPlastic
 	local reed = Obstacles.sweeper(model, at(0, 1.6, 0), CENTRE_DIAMETER - 2, 0.5, REED)

@@ -66,6 +66,12 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Honey Hive
+1. **Not playtested.** Honey slows you to 0.45 of your speed; stair steps are 2 studs each. If the puddles feel like a trap, raise `SpeedFactor`.
+2. **Bots climb one step at a time** (they only pick drops up to 4 studs above them). A bot that heads for the middle cell from the wrong side meets a 4-high side; it should hop up, but watch for bots stuck against the cells.
+3. **The bee is a sweeper on the queen's cell**, clear of the cell top. The queen's drop sits under its path on purpose.
+Lily Lagoon fix
+1. **The flower in the middle no longer collides**, so the reed (an unanchored spinning bar) can't jam against it.
 Lighthouse Isle
 1. **Not playtested.** The wave is 2 high and crosses the island every 7 s each way, Force 35. If it knocks people into the sea too often, lower its Force or slow it (the period is 14).
 2. **The wave passes through the lighthouse and rocks** (they're all anchored). It's meant to read as water; if it looks wrong, make it transparent where it overlaps, or shorten it.

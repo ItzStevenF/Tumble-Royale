@@ -641,3 +641,11 @@ Performance and release
 - [ ] The lighthouse beam turns and doesn't block anyone; the tower itself is solid.
 - [ ] Falling into the sea respawns you.
 - [ ] Bots follow the circle onto the rocks and jump the wave (sometimes late).
+
+## New map: Honey Hive (collection)
+- [ ] Honey drops appear on the stair cells, in the puddles, on the queen's cell and round the floor.
+- [ ] Each stair step is one easy hop; the top cells' drops can be reached.
+- [ ] Standing in a honey puddle slows you right down; stepping out gives your speed back.
+- [ ] The bee turns over the queen's cell and knocks you off it; it never jams.
+- [ ] The hive wall keeps everyone in; nobody spawns inside a cell.
+- [ ] Bots collect drops, climb the stairs a step at a time, and don't stay stuck against a cell.
