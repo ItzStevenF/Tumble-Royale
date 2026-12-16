@@ -29,6 +29,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `BombLogic.luau` | Hot Bomb rules: how many bombs, pass timing, closest player in range, fuse blink speed, and bot chase / flee choices. Unit-tested. |
 | `ShadeLogic.luau` | Shade Shift rules: colours in play, dealing tile colours, picking the call, timings. Unit-tested. |
 | `StageLogic.luau` | Spotlight Stage rules: tile rings, blackout wedges, curtain calls, timings. Unit-tested. |
+| `FreezeLogic.luau` | Freeze Tag rules: how many Frosters, thaw progress, who wins, HUD texts. Unit-tested. |
 | `PadLogic.luau` | Pad Grab rules: how many pads light up, who holds which pad, who is out, HUD texts. Unit-tested. |
 | `CollectLogic.luau` | Collection rules: free spots, reach test, time-up ranking, which star a bot goes for, HUD texts. Unit-tested. |
 | `CrownLogic.luau` | Crown mode maths: in-zone test, crowd rate, next spot, time-up ranking, texts. Unit-tested. |
@@ -61,6 +62,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `GameModes/Crown.luau` | Crown: stand in the moving gold circle to fill crown time; first to the goal qualify, the rest by most time. |
 | `GameModes/Bomb.luau` | Hot Bomb: pass the ticking bomb by touching someone; holders when time runs out are knocked out. |
 | `Maps/BombBowl.luau` | Bomb Bowl: walled round arena for Hot Bomb with crates, bumpers, a turning dais and escape pads. |
+| `GameModes/Freeze.luau` | Freeze Tag: Frosters freeze Runners on touch; Runners thaw each other by standing close; Frosters win if all are frozen. |
 | `GameModes/Pads.luau` | Pad Grab: pads light up, fewer than players; anyone without a pad when time runs out is knocked out. |
 | `Maps/PartyPlaza.luau` | Party Plaza: Pad Grab on a round dance plaza with 24 pads and a slow sweeping bar. |
 | `Maps/PinballPalace.luau` | Pinball Palace: Pad Grab on a walled pinball table with bumpers and flipper bars. |
@@ -73,6 +75,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/SnowdriftYard.luau` | Snowdrift Yard: Freeze Tag in a walled snowy yard with pines, an igloo, snowbanks and ice patches. |
 | `Maps/RooftopRush.luau` | Rooftop Rush: race over city roofs (wrecking balls, cradles, air vents, glass skybridge). |
 | `Maps/BubbleBathBash.luau` | Bubble Bath Bash: race across a bathtub (soap slide, sponges, low-gravity bubbles, spinning plug). |
 | `Maps/ShadeShift.luau` | Shade Shift: survival where a board calls a colour and every other colour of tile drops. |

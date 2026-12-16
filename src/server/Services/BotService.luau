@@ -254,6 +254,15 @@ local function bombPlan(loaded: any, def: any): any
 	return plan
 end
 
+-- Freeze Tag plan: wander; Frosters chase Runners, Runners flee Frosters
+-- and thaw frozen Runners (BotBrain._freeze reads FreezeRole).
+local function freezePlan(loaded: any, def: any): any
+	local plan = survivePlan(loaded, def)
+	plan.freeze = true
+	plan.others = Contestants.all
+	return plan
+end
+
 -- Collection plan: wander, but head for stars the bot can see (the
 -- "Collectibles" folder the mode fills), using the map's botVia waypoints.
 local function collectPlan(loaded: any, def: any): any
@@ -288,6 +297,8 @@ function BotService.startRound(loaded: any, def: any)
 				entry.brain:setPlan(crownPlan(loaded, def))
 			elseif def.mode == "Bomb" then
 				entry.brain:setPlan(bombPlan(loaded, def))
+			elseif def.mode == "Freeze" then
+				entry.brain:setPlan(freezePlan(loaded, def))
 			elseif def.mode == "Pads" then
 				entry.brain:setPlan(padsPlan(loaded, def))
 			elseif def.mode == "Collect" or (def.mode == "Team" and def.teamObjective == "collect") then

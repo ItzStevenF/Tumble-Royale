@@ -61,6 +61,7 @@ function BotBrain.new(bot: any)
 		dangerHandled = false,
 		seat = nil :: BasePart?, -- Pad Grab: the lit pad the bot is heading for
 		seatNoticeAt = nil :: number?,
+		thawNoticeAt = nil :: number?, -- Freeze Tag: when the bot notices a frozen runner
 		door = nil :: number?,
 		doorTried = {} :: { boolean },
 		pad = nil :: number?,
@@ -267,60 +268,45 @@ function BotBrain._race(self: any, now: number): Vector3?
 	return direction
 end
 
--- Hot Bomb: holding a bomb, go after a bomb-free player (re-picked after a
--- reaction delay, weaker bots often pick badly); not holding one, run from
--- holders that come close. Returns nil to fall back to wandering.
+-- Chase one of `prey` (positions, with `keys` the players they belong
+-- to): the target is re-picked now and then after a reaction delay, and
+-- weaker bots often pick badly (BombLogic.pickChase). Shared by Hot Bomb
+-- holders and Freeze Tag Frosters. Returns nil when there's no one to chase.
 local FLEE_RADIUS = 18
-function BotBrain._bomb(self: any, now: number): Vector3?
+function BotBrain._chase(self: any, now: number, prey: { Vector3 }, keys: { any }): Vector3?
+	local pos = self.body.root.Position
+	local chased = self.bombTarget
+	local stillThere = false
+	for _, key in keys do
+		if key == chased then
+			stillThere = true
+		end
+	end
+	if not stillThere or now >= (self.bombRepickAt or 0) then
+		local index = BombLogic.pickChase(pos, prey, self.bot.profile, self.rand)
+		self.bombTarget = index and keys[index]
+		local delay = BotLogic.reactionDelay(self.bot.profile, self.rand) or 1.2
+		self.bombRepickAt = now + 1.5 + delay * 2
+	end
+	local target = self.bombTarget
+	local character = target and target.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return nil
+	end
+	local direction = MathUtil.flatUnit(root.Position - pos, Vector3.zAxis)
+	self:_reflexes(direction, now, true)
+	return direction
+end
+
+-- Run from `threats` (positions) that come within FLEE_RADIUS, once the
+-- bot notices (its reaction time), staying inside the plan's area.
+-- Returns nil when nothing is close.
+function BotBrain._flee(self: any, now: number, threats: { Vector3 }): Vector3?
 	local plan = self.plan
-	local body = self.body
-	local pos = body.root.Position
-	local holding = self.bot:GetAttribute("HasBomb") == true
-	local free, freeKeys, holders = {}, {}, {}
-	for _, other in plan.others() do
-		if other ~= self.bot and MatchState.getStatus(other) == Status.Contestant then
-			local character = other.Character
-			local root = character and character:FindFirstChild("HumanoidRootPart")
-			if root then
-				if other:GetAttribute("HasBomb") == true then
-					table.insert(holders, root.Position)
-				else
-					table.insert(free, root.Position)
-					table.insert(freeKeys, other)
-				end
-			end
-		end
-	end
-	local area = plan.area
-	local center = plan.origin + Vector3.new(area.x, 0, area.z)
-	if holding then
-		-- Re-pick a target now and then, after a reaction delay.
-		local chased = self.bombTarget
-		local stillFree = false
-		for _, key in freeKeys do
-			if key == chased then
-				stillFree = true
-			end
-		end
-		if not stillFree or now >= (self.bombRepickAt or 0) then
-			local index = BombLogic.pickChase(pos, free, self.bot.profile, self.rand)
-			self.bombTarget = index and freeKeys[index]
-			local delay = BotLogic.reactionDelay(self.bot.profile, self.rand) or 1.2
-			self.bombRepickAt = now + 1.5 + delay * 2
-		end
-		local target = self.bombTarget
-		local character = target and target.Character
-		local root = character and character:FindFirstChild("HumanoidRootPart")
-		if not root then
-			return nil
-		end
-		local direction = MathUtil.flatUnit(root.Position - pos, Vector3.zAxis)
-		self:_reflexes(direction, now, true)
-		return direction
-	end
-	-- Not holding: only notice holders within FLEE_RADIUS, after reacting.
+	local pos = self.body.root.Position
 	local near = {}
-	for _, h in holders do
+	for _, h in threats do
 		if MathUtil.flat(h - pos).Magnitude < FLEE_RADIUS then
 			table.insert(near, h)
 		end
@@ -335,8 +321,101 @@ function BotBrain._bomb(self: any, now: number): Vector3?
 	if now < self.fleeNoticeAt then
 		return nil
 	end
+	local area = plan.area
+	local center = plan.origin + Vector3.new(area.x, 0, area.z)
 	local goal = BombLogic.fleePoint(pos, near, center, area.radius - (area.margin or 4), 8)
 	local direction = MathUtil.flatUnit(goal - pos, Vector3.zAxis)
+	self:_reflexes(direction, now, true)
+	return direction
+end
+
+-- The other contestants still in the round, with their root parts.
+function BotBrain._rivals(self: any): { { player: any, root: BasePart } }
+	local out = {}
+	for _, other in self.plan.others() do
+		if other ~= self.bot and MatchState.getStatus(other) == Status.Contestant then
+			local character = other.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if root then
+				table.insert(out, { player = other, root = root })
+			end
+		end
+	end
+	return out
+end
+
+-- Hot Bomb: holding a bomb, go after a bomb-free player; not holding one,
+-- run from holders that come close. Returns nil to fall back to wandering.
+function BotBrain._bomb(self: any, now: number): Vector3?
+	local free, freeKeys, holders = {}, {}, {}
+	for _, rival in self:_rivals() do
+		if rival.player:GetAttribute("HasBomb") == true then
+			table.insert(holders, rival.root.Position)
+		else
+			table.insert(free, rival.root.Position)
+			table.insert(freeKeys, rival.player)
+		end
+	end
+	if self.bot:GetAttribute("HasBomb") == true then
+		return self:_chase(now, free, freeKeys)
+	end
+	return self:_flee(now, holders)
+end
+
+-- Freeze Tag: a Froster chases free Runners. A Runner runs from Frosters
+-- that come close; otherwise, once it notices a frozen Runner nearby
+-- (reaction time), it goes and stands next to them to thaw them out. It
+-- reads only FreezeRole, which players see as the blue glow and the ice.
+local THAW_SEEK = 26 -- how far a bot looks for someone to thaw
+function BotBrain._freeze(self: any, now: number): Vector3?
+	local role = self.bot:GetAttribute("FreezeRole")
+	if role ~= "froster" and role ~= "runner" then
+		return nil
+	end
+	local runners, runnerKeys, frosters, frozen = {}, {}, {}, {}
+	for _, rival in self:_rivals() do
+		local other = rival.player:GetAttribute("FreezeRole")
+		if other == "runner" then
+			table.insert(runners, rival.root.Position)
+			table.insert(runnerKeys, rival.player)
+		elseif other == "froster" then
+			table.insert(frosters, rival.root.Position)
+		elseif other == "frozen" then
+			table.insert(frozen, rival.root.Position)
+		end
+	end
+	if role == "froster" then
+		return self:_chase(now, runners, runnerKeys)
+	end
+	local away = self:_flee(now, frosters)
+	if away then
+		self.thawNoticeAt = nil
+		return away
+	end
+	-- Nobody chasing: help the nearest frozen Runner, if one is close.
+	local pos = self.body.root.Position
+	local best, bestDistance = nil, THAW_SEEK
+	for _, p in frozen do
+		local d = MathUtil.flat(p - pos).Magnitude
+		if d < bestDistance then
+			best, bestDistance = p, d
+		end
+	end
+	if not best then
+		self.thawNoticeAt = nil
+		return nil
+	end
+	if not self.thawNoticeAt then
+		self.thawNoticeAt = now + (BotLogic.reactionDelay(self.bot.profile, self.rand) or 1.5)
+	end
+	if now < self.thawNoticeAt then
+		return nil
+	end
+	if bestDistance < 2.5 then
+		self.pauseUntil = now + 0.2 -- next to them: stay put while they thaw
+		return Vector3.zero
+	end
+	local direction = MathUtil.flatUnit(best - pos, Vector3.zAxis)
 	self:_reflexes(direction, now, true)
 	return direction
 end
@@ -459,6 +538,13 @@ function BotBrain._survive(self: any, now: number): Vector3?
 	end
 	if plan.collect then
 		local direction = self:_collect(now)
+		if direction then
+			self.target = nil
+			return direction
+		end
+	end
+	if plan.freeze then
+		local direction = self:_freeze(now)
 		if direction then
 			self.target = nil
 			return direction

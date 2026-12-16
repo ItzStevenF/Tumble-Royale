@@ -588,3 +588,14 @@ Performance and release
 - [ ] The rest islands hold still, crumble after a moment, and come back about 4 s later.
 - [ ] Nobody spawns on an island or in a slider lane.
 - [ ] Bots walk against the belt; slower bots get carried off as it speeds up.
+
+## New mode: Freeze Tag (Snowdrift Yard)
+- [ ] With 3+ players (bots count), about one in five starts as a Froster with a blue glow; everyone else is a Runner. The hint says which you are.
+- [ ] For the first 3 s nobody can be frozen.
+- [ ] A Froster touching a Runner freezes them: they stop, an ice block appears round them, and the counter shows FREE and FROZEN.
+- [ ] Standing next to a frozen Runner fills their thaw bar (hint) in about 2 s and frees them; stepping away drains it.
+- [ ] A Froster can't thaw anyone; a frozen Runner can't move or jump.
+- [ ] Freezing every Runner ends the round early and the Frosters qualify; otherwise at the bell the free Runners qualify and the rest are out.
+- [ ] A frozen player who falls (or is moved) respawns still frozen; a free one respawns free.
+- [ ] Bots: Froster bots chase, Runner bots run from Frosters and come back to thaw friends nearby. None of them teleport.
+- [ ] Snowdrift Yard: nobody can leave over the walls; trees and the igloo block you, the needles don't; the ice patches are slippery; nobody spawns inside a tree or on ice.

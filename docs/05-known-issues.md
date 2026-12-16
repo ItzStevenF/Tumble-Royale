@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Freeze Tag and Snowdrift Yard
+1. **Not playtested.** Freeze range 4, thaw range 5 and thaw time 2 s are guesses. If Frosters never win, raise `freezeShare` or `thawTime` on the map; if they always win, lower them.
+2. **A frozen player's root is anchored on the server.** The client may still try to move it for a moment (network ownership); check frozen players don't jitter, and that they move again straight after thawing.
+3. **Bots read only `FreezeRole`**, which players see as the glow and the ice. Runner bots thaw a friend only within 26 studs and after a reaction delay, so a lone runner far away may stay frozen; that's intended.
+4. **The ice block doesn't collide.** If players want it solid (to hide behind), make it collide and push the thaw range out to 6.
 Treadmill Tumble
 1. **Not playtested.** Belt speed 8 rising to 15 over 75 s is a guess (run speed is about 23). If nobody ever falls, raise `BELT_MAX`; if everyone falls in the first minute, lower it.
 2. **The belt is one Conveyor part** whose speed start() changes in 0.25 steps. If players feel a jolt at each step, make the steps smaller.

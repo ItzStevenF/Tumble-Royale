@@ -122,4 +122,7 @@ return {
 	{ "ServerScriptService.Server.Maps.PearlReef", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.TempleTiles", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.TreadmillTumble", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.SnowdriftYard", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes.Freeze", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.FreezeLogic", "ModuleScript" },
 }
