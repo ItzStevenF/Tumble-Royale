@@ -397,3 +397,12 @@ Performance and release
 - [ ] Gummy blocks slide across and knock you back; the caramel strip slows you between them.
 - [ ] Both checkpoints and the finish work.
 - [ ] Bots are slowed in the syrup and caramel too, and most finish.
+
+## Extra map: Volcano Run (race, falls knock you out)
+- [ ] The lava flow waits about 12 s after GO, then moves along the course behind you and slowly speeds up.
+- [ ] Touching the lava flow, or being behind its front edge, knocks you out; falling into the lava below does too.
+- [ ] Vents glow red, then a fire column bursts up and throws you into the air; it sinks away after about a second.
+- [ ] Red circles appear on the bridge and a rock lands on each one about 1.4 s later, knocking you away; rocks and circles clear up.
+- [ ] Crust tiles shake and drop a moment after you step on them and don't come back.
+- [ ] Reaching the finish qualifies you; the lava stops before the finish plaza.
+- [ ] Bots run the course; weaker ones get caught by vents, rocks or the lava.

@@ -88,4 +88,6 @@ return {
 	{ "ServerScriptService.Server.Maps.PiratePanic", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SpaceScramble", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.CandyCatastrophe", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.VolcanoLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.VolcanoRun", "ModuleScript" },
 }

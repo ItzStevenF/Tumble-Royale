@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Volcano Run
+1. **Not playtested.** The lava's start (12 s), speeds (3 rising to 7 studs/s) and the vent and rock timings are guesses. At these numbers the lava reaches the Crust about 50 s after GO; tune `FLOW` in the map if rounds end too early or too late.
+2. **Fire columns throw you up 75 and out 18.** On the Ash Fields the rails are only 2 tall, so a column can throw you into the lava (you're out). If that's too harsh, lower `Up` or raise the rails.
+3. **Fire columns and rock circles are moved by the server** (fire columns jump between underground and the vent). Bots don't read the vent glow or the circles, so expect weaker bots to get caught; that's intended.
+4. **Crust tiles never come back**, so the last runners find holes. Check that a big lobby still has a way through.
 Candy Catastrophe and the Sticky tag
 1. **Not playtested.** Syrup at 0.45 and caramel at 0.55 of run speed are guesses; the swamp is 54 studs long, so wading it takes about 5 s.
 2. **Sticky lasts while airborne** after leaving a sticky floor, so hopping doesn't dodge it; landing on a normal floor or a gumdrop clears it. Check that feels right.

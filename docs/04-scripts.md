@@ -24,6 +24,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `MovementCheck.luau` | Pure movement-cheat check: teleport and sustained-speed verdicts, grace for server moves, strikes that fade. Unit-tested. |
 | `RateLimiter.luau` | Token-bucket limiter per player for remotes. Unit-tested. |
 | `IceLogic.luau` | Ice Breaker crack waves: line distance, which slabs a crack hits, crack size cap, wave timing. Unit-tested. |
+| `VolcanoLogic.luau` | Volcano Run timing: how far the lava flow has come, and each vent's idle / warn / erupt state. Unit-tested. |
 | `WindLogic.luau` | Wind map timing: crosswinds that switch sides, headwind gusts, a wind that turns in a circle. Unit-tested. |
 | `CrownLogic.luau` | Crown mode maths: in-zone test, crowd rate, next spot, time-up ranking, texts. Unit-tested. |
 | `FootingLayout.luau` | Which False Footing pads hold: always one safe path across. Unit-tested. |
@@ -59,6 +60,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
 | `Maps/FactoryFrenzy.luau` | Factory Frenzy: race against belts, sliding crates, presses and robot arms. |
+| `Maps/VolcanoRun.luau` | Volcano Run: outrun a lava flow past fire vents, falling rocks and crumbling crust (falls knock you out). |
 | `Maps/CandyCatastrophe.luau` | Candy Catastrophe: race through sticky syrup, spinning lollipops and sliding gummy blocks. |
 | `Maps/SpaceScramble.luau` | Space Scramble: low-gravity race over floating rocks, an orbit deck with sweepers, and falling star tiles. |
 | `Maps/PiratePanic.luau` | Pirate Panic: race across sailing ships, a rolling deck under cannon fire, and rocking planks. |
