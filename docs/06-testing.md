@@ -663,3 +663,12 @@ Performance and release
 - [ ] The skateboard rolls along the middle lane between the rails and knocks you over; it never touches the floor or the rails.
 - [ ] The grind rails are an easy hop; the low walls keep everyone in.
 - [ ] Bots paint the funboxes as well as the flat.
+
+## New map: Mushroom Grove (Freeze Tag)
+- [ ] You can run through the hollow log from end to end without catching on the roof.
+- [ ] Each tier of a stepped mushroom is one easy hop; you can reach the top tier.
+- [ ] Giant mushroom stems block you; their caps are out of reach.
+- [ ] Mud slows you while you stand in it and your speed comes back when you step out.
+- [ ] The puffball pads throw you up for a look round; the wall keeps everyone in.
+- [ ] Nobody spawns inside a mushroom or the log.
+- [ ] Bots chase, flee and thaw as on the other Freeze maps, and don't stay stuck against the log.

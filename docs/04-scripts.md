@@ -77,6 +77,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/MushroomGrove.luau` | Mushroom Grove: Freeze Tag in a forest clearing with a hollow log, stepped and giant mushrooms, mud and puffball bounce pads. |
 | `Maps/SkateSplat.luau` | Skate Splat: Team paint in a skate park; funbox tops and wedge ramps are paint tiles too. |
 | `Maps/BoomboxBallroom.luau` | Boombox Ballroom: Hot Bomb on a dance floor with a turntable, bass bounce pads and speaker bumpers. |
 | `Maps/HoneyHive.luau` | Honey Hive: Collection in a beehive with wax-cell stairs, sticky honey puddles and a bee sweeper. |

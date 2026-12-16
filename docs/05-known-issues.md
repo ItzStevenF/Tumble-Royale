@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Mushroom Grove
+1. **Not playtested.** The log is 6 wide and 6.5 high inside; if characters catch on the roof, raise the roof and sides together.
+2. **The log's walls split the middle**, so a chasing bot can stall against one for a moment (like the hedges in Hedge Hollow). Watch for bots stuck there.
+3. **Mud uses SpeedFactor 0.5.** It slows Frosters as much as Runners; if it makes the centre a trap, raise it.
 Skate Splat
 1. **Not playtested.** 144 tiles; the funbox tops and ramps are 16 of them, so they're a bonus, not the whole game.
 2. **Ramp direction depends on how a WedgePart faces.** The code assumes the sloped face is the wedge's front (low edge outward). If the ramps rise the wrong way in Studio, change `outward` to `-outward` in the ramp loop.

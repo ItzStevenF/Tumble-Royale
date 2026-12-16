@@ -87,11 +87,12 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Party Plaza | `Maps/PartyPlaza.luau` | yes | 1 | 1 | 150 |
 | Pinball Palace | `Maps/PinballPalace.luau` | yes | 1 | 1 | 150 |
 
-## Freeze Tag (2)
+## Freeze Tag (3)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
 | Hedge Hollow | `Maps/HedgeHollow.luau` | no | 3 | 1 | 80 |
+| Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 50 maps.
+Total: 51 maps.
