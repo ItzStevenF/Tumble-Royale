@@ -21,6 +21,15 @@
 	Works on any map whose model has PaintTile parts; Color Clash
 	(src/server/Maps/ColorClash.luau) is the first. Team maps must not be
 	finals (a final needs one winner) and need minPlayers >= 4.
+
+	Objectives (map field `teamObjective`):
+	  "paint"   (default) paint PaintTile floor tiles, as above
+	  "collect" glowing pick-ups appear around the map (a StarField, see
+	            Util/StarField.luau, using the map's collectSpots,
+	            collectAtOnce, collectRespawn and collectColor); each one a
+	            member grabs adds 1 to the team's score. Lowest team is out.
+	            Each contestant also gets attribute TeamObjective = "collect"
+	            so the HUD hint says what to do. See Maps/FireflyField.luau.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -28,6 +37,8 @@ local CollectionService = game:GetService("CollectionService")
 
 local Tags = require(ReplicatedStorage.Shared.Tags)
 local TeamLogic = require(ReplicatedStorage.Shared.TeamLogic)
+
+local StarField = require(script.Parent.Parent.Util.StarField)
 
 local PAINT_INTERVAL = 0.15 -- seconds between paint checks
 local RAY_DOWN = 9 -- studs below the root part to look for a tile
@@ -48,6 +59,16 @@ function Team.new(ctx)
 	self.owner = {} :: { [BasePart]: number } -- tile -> team number
 	self.painted = {} :: { [any]: number } -- player -> tiles they painted
 	self.results = nil :: { qualified: { any }, eliminated: { any } }?
+	self.objective = if ctx.map.def.teamObjective == "collect" then "collect" else "paint"
+	if self.objective == "collect" then
+		local def = ctx.map.def
+		self.field = StarField.new(ctx.map.model, ctx.map.origin, def.collectSpots or {}, {
+			atOnce = def.collectAtOnce or 10,
+			respawn = def.collectRespawn or 2,
+			color = def.collectColor,
+			name = def.collectName,
+		})
+	end
 
 	-- Tiles of this map only.
 	self.tiles = {}
@@ -103,8 +124,14 @@ end
 function Team:start()
 	for player, team in self.teamOf do
 		player:SetAttribute("Team", TeamLogic.Teams[team].name)
+		if self.objective == "collect" then
+			player:SetAttribute("TeamObjective", "collect")
+		end
 		self:dress(player)
 		self.painted[player] = 0
+	end
+	if self.field then
+		self.field:start()
 	end
 	self:refreshCounter()
 end
@@ -136,8 +163,37 @@ function Team:paintUnder(player)
 	return true
 end
 
+-- Collect objective: every pick-up a member grabs scores 1 for the team.
+function Team:updateCollect(dt: number)
+	local roots = {}
+	for player in self.teamOf do
+		self:dress(player)
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if root then
+			roots[player] = root.Position
+		end
+	end
+	local changed = false
+	for _, player in self.field:update(dt, self.ctx.now(), roots) do
+		local team = self.teamOf[player]
+		if team then
+			self.scores[team] += 1
+			self.painted[player] = (self.painted[player] or 0) + 1
+			changed = true
+		end
+	end
+	if changed then
+		self:refreshCounter()
+	end
+end
+
 function Team:update(dt: number)
 	if self.over then
+		return
+	end
+	if self.field then
+		self:updateCollect(dt)
 		return
 	end
 	self.sinceTick += dt
@@ -230,6 +286,7 @@ function Team:cleanup()
 		for _, player in list do
 			pcall(function()
 				player:SetAttribute("Team", nil)
+				player:SetAttribute("TeamObjective", nil)
 				local character = player.Character
 				local glow = character and character:FindFirstChild(GLOW_NAME)
 				if glow then
@@ -239,6 +296,9 @@ function Team:cleanup()
 		end
 	end
 	table.clear(self.owner)
+	if self.field then
+		self.field:destroy()
+	end
 end
 
 return Team

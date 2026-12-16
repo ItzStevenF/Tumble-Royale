@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Firefly Field and the Team collect objective
+1. **Not playtested.** 9 fireflies out at once, 1.5 s to come back and 75 s are guesses. With big teams the counter may climb fast; that's fine, only the order matters.
+2. **Collection mode now uses `Util/StarField.luau`** for its stars (same behaviour, moved code). Retest Star Catcher and Comet Hill after pulling this.
+3. **Team scores are per pick-up, not per player**, so a team with more members has an edge; `TeamLogic.assign` keeps teams within one player of each other.
 Spotlight Stage
 1. **Not playtested.** Blackout timing (6 s easing to 2.5 s), wedge size (44 degrees) and the curtain calls at 40 s and 75 s are guesses. If rounds end too fast, raise `SLOW`/`FAST` or narrow `BLACKOUT_HALF_WIDTH`.
 2. **Tiles overlap a little at their inner edge** (each is as wide as its slice's outer edge so neighbours meet without gaps). Same-height overlaps can flicker; if it shows, shrink `width` slightly in `StageLogic.layout`.

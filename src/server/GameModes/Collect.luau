@@ -13,22 +13,24 @@
 	  collectGoal     stars needed to qualify (default 8)
 	  collectAtOnce   stars on the map at the same time (default 10)
 	  collectRespawn  seconds before a taken star reappears (default 2)
+	  collectColor    optional Color3 for the pick-ups (default gold)
+	  collectName     optional part name for the pick-ups (default "Star")
 	  botVia          optional function(fromLocal, toLocal) -> Vector3?
 	                  giving bots a waypoint (e.g. a bridge) between two
 	                  places that aren't connected in a straight line
 
 	Each contestant gets the attributes Collected and CollectGoal for the
-	HUD hint. Stars live in a Folder named "Collectibles" in the map model,
-	so bots see them the same way players do (BotService collect plan).
+	HUD hint. The stars themselves (spawning, bobbing, grabbing) are a
+	StarField (Util/StarField.luau), which keeps them in a Folder named
+	"Collectibles" in the map model so bots see them the same way players
+	do (BotService collect plan).
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CollectLogic = require(ReplicatedStorage.Shared.CollectLogic)
 
-local TICK = 0.1
-local STAR_COLOR = Color3.fromRGB(255, 220, 70)
-local HOVER = 2 -- star centre this far above the ground
+local StarField = require(script.Parent.Parent.Util.StarField)
 
 local Collect = {}
 Collect.id = "Collect"
@@ -45,61 +47,22 @@ function Collect.new(ctx)
 	local self = setmetatable({}, Collect)
 	local def = ctx.map.def
 	self.ctx = ctx
-	self.spots = def.collectSpots or { { 0, 0, 0 } }
 	self.goal = def.collectGoal or 8
-	self.atOnce = math.min(def.collectAtOnce or 10, #self.spots)
-	self.respawn = def.collectRespawn or 2
 	self.active = {} :: { [any]: boolean }
 	self.score = {} :: { [any]: number }
 	self.done = {} :: { any }
 	self.doneSet = {} :: { [any]: boolean }
-	self.busy = {} :: { [number]: boolean }
-	self.items = {} :: { [number]: BasePart } -- spot index -> star
-	self.pending = {} :: { { at: number, avoid: number } } -- stars to bring back
-	self.sinceTick = 0
-	self.spin = 0
 	for _, player in ctx.contestants do
 		self.active[player] = true
 		self.score[player] = 0
 	end
-	local folder = Instance.new("Folder")
-	folder.Name = "Collectibles"
-	folder.Parent = ctx.map.model
-	self.folder = folder
+	self.field = StarField.new(ctx.map.model, ctx.map.origin, def.collectSpots or {}, {
+		atOnce = def.collectAtOnce or 10,
+		respawn = def.collectRespawn or 2,
+		color = def.collectColor,
+		name = def.collectName,
+	})
 	return self
-end
-
-function Collect:spotPosition(index: number): Vector3
-	local s = self.spots[index]
-	return self.ctx.map.origin + Vector3.new(s[1], s[2] + HOVER, s[3])
-end
-
-function Collect:spawnStar(avoid: number?)
-	local index = CollectLogic.pickSpot(#self.spots, self.busy, avoid, math.random)
-	if not index then
-		return
-	end
-	self.busy[index] = true
-	local star = Instance.new("Part")
-	star.Name = "Star"
-	star.Shape = Enum.PartType.Ball
-	star.Size = Vector3.new(2, 2, 2)
-	star.Color = STAR_COLOR
-	star.Material = Enum.Material.Neon
-	star.Anchored = true
-	star.CanCollide = false
-	star.CanTouch = false
-	star.CanQuery = false
-	star.CastShadow = false
-	star.Position = self:spotPosition(index)
-	star:SetAttribute("Spot", index)
-	local light = Instance.new("PointLight")
-	light.Color = STAR_COLOR
-	light.Range = 8
-	light.Brightness = 1.5
-	light.Parent = star
-	star.Parent = self.folder
-	self.items[index] = star
 end
 
 function Collect:refreshCounter()
@@ -111,9 +74,7 @@ function Collect:start()
 		player:SetAttribute("Collected", 0)
 		player:SetAttribute("CollectGoal", self.goal)
 	end
-	for _ = 1, self.atOnce do
-		self:spawnStar(nil)
-	end
+	self.field:start()
 	self:refreshCounter()
 end
 
@@ -128,48 +89,23 @@ function Collect:finishPlayer(player)
 end
 
 function Collect:update(dt: number)
-	local now = self.ctx.now()
-
-	-- A gentle bob so stars catch the eye (a handful of parts, server-side).
-	self.spin += dt
-	for index, star in self.items do
-		star.Position = self:spotPosition(index) + Vector3.new(0, math.sin(self.spin * 3 + index) * 0.4, 0)
-	end
-
-	-- Bring back taken stars.
-	for i = #self.pending, 1, -1 do
-		local entry = self.pending[i]
-		if now >= entry.at then
-			table.remove(self.pending, i)
-			self:spawnStar(entry.avoid)
-		end
-	end
-
-	self.sinceTick += dt
-	if self.sinceTick < TICK then
-		return
-	end
-	self.sinceTick = 0
-
+	-- Everyone still collecting, by where they are.
+	local roots = {}
 	for player in self.active do
 		if not self.doneSet[player] then
 			local root = rootOf(player)
 			if root then
-				for index, star in self.items do
-					if CollectLogic.inReach(root.Position - star.Position) then
-						star:Destroy()
-						self.items[index] = nil
-						self.busy[index] = nil
-						table.insert(self.pending, { at = now + self.respawn, avoid = index })
-						local have = self.score[player] + 1
-						self.score[player] = have
-						player:SetAttribute("Collected", have)
-						if have >= self.goal then
-							self:finishPlayer(player)
-							break
-						end
-					end
-				end
+				roots[player] = root.Position
+			end
+		end
+	end
+	for _, player in self.field:update(dt, self.ctx.now(), roots) do
+		if self.active[player] and not self.doneSet[player] then
+			local have = (self.score[player] or 0) + 1
+			self.score[player] = have
+			player:SetAttribute("Collected", have)
+			if have >= self.goal then
+				self:finishPlayer(player)
 			end
 		end
 	end
@@ -227,8 +163,7 @@ function Collect:cleanup()
 		player:SetAttribute("Collected", nil)
 		player:SetAttribute("CollectGoal", nil)
 	end
-	self.folder:Destroy()
-	table.clear(self.items)
+	self.field:destroy()
 	table.clear(self.active)
 end
 

@@ -106,4 +106,6 @@ return {
 	{ "ServerScriptService.Server.Maps.CometHill", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.StageLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SpotlightStage", "ModuleScript" },
+	{ "ServerScriptService.Server.Util.StarField", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.FireflyField", "ModuleScript" },
 }

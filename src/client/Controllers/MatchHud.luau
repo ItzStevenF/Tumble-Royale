@@ -320,7 +320,9 @@ local function renderHint()
 		ui.hint.Text = "You're out this time. Next match soon!"
 	elseif phase == Phase.Playing and type(player:GetAttribute("Team")) == "string" then
 		-- Team mode (Phase 9) sets "Team" on each contestant.
-		ui.hint.Text = "You're on team " .. player:GetAttribute("Team") .. "! Run over tiles to paint them your colour."
+		ui.hint.Text = if player:GetAttribute("TeamObjective") == "collect"
+			then "You're on team " .. player:GetAttribute("Team") .. "! Grab the glowing pick-ups for your team."
+			else "You're on team " .. player:GetAttribute("Team") .. "! Run over tiles to paint them your colour."
 	elseif status == Status.Qualified and phase == Phase.Playing then
 		ui.hint.Text = "Qualified! Wait for the others to finish."
 	elseif phase == Phase.Playing and type(player:GetAttribute("Collected")) == "number" then

@@ -63,6 +63,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/StarCatcher.luau` | Star Catcher: Collection on floating islands joined by bridges, with high ledges and a sweeper. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
+| `Maps/FireflyField.luau` | Firefly Field: Team mode with the collect objective on a dusk meadow (fireflies, windmill sweepers, haystacks). |
 | `Maps/SpotlightStage.luau` | Spotlight Stage: survival on a round stage whose wedges and outer rings drop away. |
 | `Maps/CometHill.luau` | Comet Hill: Collection on a stepped round hill with sweepers on the upper rings. |
 | `Maps/FrostyFuse.luau` | Frosty Fuse: Hot Bomb on a slippery ice rink with a loop of conveyor belts. |
@@ -101,6 +102,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Bots/BotBody.luau` | A bot's senses (raycasts) and controls (`Humanoid:Move`, jump), animations, knockback and bounce reactions, wind drift, low-gravity lift and sticky floors (same maths as the client); floors marked `Danger` count as gaps. |
 | `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
+| `Util/StarField.luau` | Glowing pick-ups that spawn at map spots, bob, get grabbed and come back elsewhere. Used by Collection mode and Team mode's collect objective. |
 | `Util/CrownZone.luau` | Builds the glowing crown circle (ring, light column, floating crown) that Crown mode moves around. Used by every Crown map. |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
 

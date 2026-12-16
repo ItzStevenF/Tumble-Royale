@@ -490,3 +490,12 @@ Performance and release
 - [ ] At about 40 s and 75 s the outermost ring left glows red and drops (the stage shrinks).
 - [ ] The centre disc never drops. Falling into the pit knocks you out.
 - [ ] Bots standing on a red tile step off after a moment (slower bots sometimes too late); bots in Ice Breaker still behave.
+
+## New: Team collect objective on Firefly Field (4+ contestants; add bots)
+- [ ] Firefly Field comes up as a normal round with 4+ contestants, never as the final.
+- [ ] Each player gets a team glow; the hint says to grab the glowing pick-ups for your team.
+- [ ] Green fireflies bob over the meadow; catching one adds 1 to your team on the counter, and another appears elsewhere.
+- [ ] Windmill sweepers knock you over; haystacks bounce you; falling off respawns you.
+- [ ] When time runs out, the team with the fewest fireflies is out.
+- [ ] Bots go for fireflies they can see.
+- [ ] Star Catcher and Comet Hill still work the same (Collection mode now uses the shared StarField).

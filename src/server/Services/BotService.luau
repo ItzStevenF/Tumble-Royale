@@ -276,7 +276,7 @@ function BotService.startRound(loaded: any, def: any)
 				entry.brain:setPlan(crownPlan(loaded, def))
 			elseif def.mode == "Bomb" then
 				entry.brain:setPlan(bombPlan(loaded, def))
-			elseif def.mode == "Collect" then
+			elseif def.mode == "Collect" or (def.mode == "Team" and def.teamObjective == "collect") then
 				entry.brain:setPlan(collectPlan(loaded, def))
 			elseif def.mode == "Survival" or def.mode == "Team" or (def.botArea and not def.botRoute) then
 				entry.brain:setPlan(survivePlan(loaded, def))
