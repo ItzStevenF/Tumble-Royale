@@ -29,7 +29,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Warm-Up Dash | `Maps/WarmUpDash.luau` | yes | 1 | 1 | 120 |
 | Wind Tunnel | `Maps/WindTunnel.luau` | no | 1 | 1 | 140 |
 
-## Survival (8)
+## Survival (9)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
@@ -37,6 +37,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Jump Frenzy | `Maps/JumpFrenzy.luau` | yes | 1 | 1 | 100 |
 | Last Tile | `Maps/LastTile.luau` | yes | 1 | 1 | 150 |
 | Meteor Meadow | `Maps/MeteorMeadow.luau` | yes | 1 | 1 | 100 |
+| Pendulum Pier | `Maps/PendulumPier.luau` | yes | 1 | 0.9 | 90 |
 | Raft Riot | `Maps/RaftRiot.luau` | yes | 1 | 0.9 | 120 |
 | Shade Shift | `Maps/ShadeShift.luau` | yes | 1 | 0.9 | 150 |
 | Spotlight Stage | `Maps/SpotlightStage.luau` | yes | 1 | 0.9 | 120 |
@@ -99,4 +100,4 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 55 maps.
+Total: 56 maps.

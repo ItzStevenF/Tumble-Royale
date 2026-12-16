@@ -703,3 +703,11 @@ Performance and release
 - [ ] Bombs pass on touch as in Bomb Bowl, including mid-jump.
 - [ ] Nobody spawns over a gap.
 - [ ] Bots chase and flee across the islands, jump the gaps, and don't fall far more often than players.
+
+## New map: Pendulum Pier (survival)
+- [ ] All five hammers swing along the pier smoothly, never touch each other or a post, and knock you back hard.
+- [ ] At about 17.5 s the outermost plank column each side glows red; at 20 s it drops and you fall through. The same at 38 s and 56 s, leaving a 16-wide strip.
+- [ ] Falling into the sea is out.
+- [ ] Nobody can stand on a piling or a gantry post after the planks drop.
+- [ ] Nobody spawns in a hammer's path.
+- [ ] Bots step off glowing planks, stay on the strip that's left, and get knocked by hammers like players.
