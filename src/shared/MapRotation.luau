@@ -9,6 +9,8 @@
 	  * final rounds use maps marked `final = true`; other rounds use maps
 	    marked `rounds = true` (a map can be both)
 	  * maps played recently are avoided while there is any alternative
+	  * a different game mode than last round is preferred (variety), as
+	    long as some fresh map with another mode exists
 	  * `weight` (default 1) makes a map come up more or less often
 	  * if no map fits the final/round rule, any map that fits the player
 	    count is used, so a match never stalls
@@ -31,6 +33,7 @@ export type PickOptions = {
 	playerCount: number,
 	isFinal: boolean,
 	recent: { string }?,
+	lastMode: string?, -- mode of the previous round, avoided if possible
 }
 
 local MapRotation = {}
@@ -102,7 +105,19 @@ function MapRotation.pick(maps: { MapDef }, options: PickOptions, random: () -> 
 			table.insert(fresh, map)
 		end
 	end
-	return weightedPick(if #fresh > 0 then fresh else candidates, random)
+	local pool = if #fresh > 0 then fresh else candidates
+	if options.lastMode then
+		local otherMode = {}
+		for _, map in pool do
+			if map.mode ~= options.lastMode then
+				table.insert(otherMode, map)
+			end
+		end
+		if #otherMode > 0 then
+			pool = otherMode
+		end
+	end
+	return weightedPick(pool, random)
 end
 
 -- Keeps the `recent` list at most `memory` long, newest last.

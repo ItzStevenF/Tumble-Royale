@@ -29,3 +29,13 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 5. **The Turntable is a welded model** (disc plus six bumper posts). If the motor torque is too low with many players on it, it slows down; raise `Config.Surfaces.Spinner.DefaultTorque`.
 6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
 7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.
+
+## Phase 4
+1. **Not playtested.** None of the four maps or the Survival mode has run in Studio. Survival logic is unit tested with fake players.
+2. **Knocked-out players go straight to the lobby** (survival rounds and Slime Escape). Watching the rest of the round is Phase 5.
+3. **Crumble detection** looks for tiles in a small box under each character's feet 10 times a second. A player sprinting may cross part of a tile between checks without dropping it; that is fine for gameplay, but check that standing still always drops your tile.
+4. **Door bursts** unanchor the door and throw it; it stops colliding at once. Watch for doors hitting players on their way out (they shouldn't, CanCollide is off).
+5. **Slime Escape speeds** (slime starts after 10 s, rises 0.55 studs/s, stops at y 38) are guesses. If nobody gets caught, raise the speed; if nobody finishes, lower it.
+6. **Jump Frenzy high beam** relies on diving to get under it (bottom of the beam is 4.1 studs above the stage). If the dive pose is taller than that in practice, raise the beam a little.
+7. **Last Tile timer**: with few players the top floor may last the whole 2:30, so everyone qualifies. Shorten `timeLimit` or the tile `Delay` after testing.
+8. **Spawn grids** on several maps were moved so all 24 spawn spots are on the start plaza (Spin City too). Check nobody spawns over the edge.

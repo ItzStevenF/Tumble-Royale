@@ -172,4 +172,27 @@ function Build.spawnGrid(parent: Instance, center: Vector3, forward: Vector3, co
 	return folder
 end
 
+-- A "Spawns" folder with `count` markers in a ring around `center`, all
+-- facing the middle (arenas like Jump Frenzy).
+function Build.spawnRing(parent: Instance, center: Vector3, radius: number, count: number): Folder
+	local folder = Instance.new("Folder")
+	folder.Name = "Spawns"
+	for i = 1, count do
+		local angle = (i - 1) / count * math.pi * 2
+		local position = center + Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
+		local marker = Instance.new("Part")
+		marker.Name = string.format("Spawn%02d", i)
+		marker.Anchored = true
+		marker.CanCollide = false
+		marker.CanQuery = false
+		marker.CanTouch = false
+		marker.Transparency = 1
+		marker.Size = Vector3.new(2, 1, 2)
+		marker.CFrame = CFrame.lookAt(position, Vector3.new(center.X, position.Y, center.Z))
+		marker.Parent = folder
+	end
+	folder.Parent = parent
+	return folder
+end
+
 return Build

@@ -23,6 +23,7 @@ local SERVICE_ORDER = {
 	"CharacterService",
 	"RespawnService", -- takes over CharacterService.onFall
 	"SurfaceService",
+	"BreakablesService", -- Crumble tiles, BreakableDoor
 	"MovementValidator",
 	"LobbyBuilder",
 	"TestArenaBuilder",

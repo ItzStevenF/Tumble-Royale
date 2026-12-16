@@ -2,7 +2,7 @@
 
 An original party battle royale for Roblox: up to 24 wobbly contestants race and survive through random rounds until one champion is left.
 
-**Status:** Phases 1-3 (movement and camera; lobby, rounds and qualification; the Spin City course) are written and build-checked but **not yet tested in Roblox Studio**. See `docs/03-roadmap.md`.
+**Status:** Phases 1-4 (movement and camera; lobby, rounds and qualification; Spin City; Last Tile, Slime Escape, Door Disaster, Jump Frenzy and Survival mode) are written and build-checked but **not yet tested in Roblox Studio**. See `docs/03-roadmap.md`.
 
 ## Quick start (Mac)
 ```bash

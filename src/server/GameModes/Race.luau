@@ -8,7 +8,9 @@
 
 	Finishing is checked on the server every few frames by testing each
 	contestant's position against the finish volumes (no client claims,
-	no Touched-event spam). Falling respawns you at your last checkpoint.
+	no Touched-event spam). Falling respawns you at your last checkpoint,
+	unless the map sets `fallEliminates = true` (Slime Escape): then a fall
+	knocks you out of the round.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -31,6 +33,7 @@ function Race.new(ctx)
 	self.active = {} :: { [Player]: boolean } -- still racing
 	self.finished = {} :: { Player } -- in finishing order
 	self.finishedSet = {} :: { [Player]: boolean }
+	self.out = {} :: { [Player]: boolean } -- knocked out (fallEliminates maps)
 	self.finishParts = {} :: { BasePart }
 	self.accumulator = 0
 	for _, player in ctx.contestants do
@@ -62,7 +65,7 @@ function Race:update(dt: number)
 	end
 	self.accumulator = 0
 	for player in self.active do
-		if not self.finishedSet[player] and #self.finished < self.ctx.qualifyTarget then
+		if not self.finishedSet[player] and not self.out[player] and #self.finished < self.ctx.qualifyTarget then
 			local character = player.Character
 			local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 			if root then
@@ -83,9 +86,9 @@ function Race:isOver(): boolean
 	if #self.finished >= self.ctx.qualifyTarget then
 		return true
 	end
-	-- Everyone still in the race has finished (others left the game).
+	-- Everyone still in the race has finished or is out (others left).
 	for player in self.active do
-		if not self.finishedSet[player] then
+		if not self.finishedSet[player] and not self.out[player] then
 			return false
 		end
 	end
@@ -96,8 +99,16 @@ function Race:onPlayerRemoved(player: Player)
 	self.active[player] = nil
 end
 
-function Race:onFall(_player: Player, _reason: string): boolean
-	return false -- respawn at checkpoint
+function Race:onFall(player: Player, _reason: string): boolean
+	if not self.ctx.map.def.fallEliminates then
+		return false -- respawn at checkpoint
+	end
+	if self.active[player] and not self.finishedSet[player] and not self.out[player] then
+		self.out[player] = true
+		self.ctx.eliminate(player)
+		self.ctx.sendToLobby(player)
+	end
+	return true
 end
 
 function Race:getResults(): ({ Player }, { Player })

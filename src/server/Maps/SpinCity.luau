@@ -57,7 +57,7 @@ local function build(model: Model, origin: Vector3)
 
 	-- Start plaza ---------------------------------------------------------------
 	slab("StartPlaza", 0, 52, -20, 20, 0, C.floorAlt)
-	Build.spawnGrid(model, at(0, 0, -2), Vector3.zAxis, 24, 5)
+	Build.spawnGrid(model, at(0, 0, 6), Vector3.zAxis, 24, 5)
 	Build.sign(model, "SPIN CITY", at(0, 13, 19), at(0, 13, -20), Vector2.new(30, 7))
 
 	-- Turnstile Alley -------------------------------------------------------------

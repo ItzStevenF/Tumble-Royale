@@ -17,6 +17,7 @@
 	  MapName, ModeName, Objective
 	  QualifyTarget    how many qualify this round
 	  QualifiedCount   how many have qualified so far
+	  CounterText      custom HUD counter text (e.g. "ALIVE 7"); "" = default
 	  ContestantCount  players in this round
 	  Message          short line for the top banner
 	  ChampionName     display name of the last champion ("" if none)

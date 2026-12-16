@@ -49,6 +49,33 @@ return function(T)
 		end
 	end)
 
+	T.test("prefers a different mode than last round", function()
+		local maps = {
+			{ id = "R1", rounds = true, mode = "Race" },
+			{ id = "R2", rounds = true, mode = "Race" },
+			{ id = "S1", rounds = true, mode = "Survival" },
+		}
+		for _ = 1, 20 do
+			local m = MapRotation.pick(maps, { playerCount = 8, isFinal = false, lastMode = "Race" }, math.random)
+			T.eq(m and m.id, "S1")
+		end
+	end)
+
+	T.test("falls back to the same mode when it is the only one", function()
+		local maps = { { id = "R1", rounds = true, mode = "Race" } }
+		local m = MapRotation.pick(maps, { playerCount = 8, isFinal = false, lastMode = "Race" }, math.random)
+		T.eq(m and m.id, "R1")
+	end)
+
+	T.test("fresh maps beat mode variety", function()
+		local maps = {
+			{ id = "R1", rounds = true, mode = "Race" },
+			{ id = "S1", rounds = true, mode = "Survival" },
+		}
+		local m = MapRotation.pick(maps, { playerCount = 8, isFinal = false, recent = { "S1" }, lastMode = "Race" }, math.random)
+		T.eq(m and m.id, "R1")
+	end)
+
 	T.test("uses recent maps when nothing else fits", function()
 		local m = MapRotation.pick(MAPS, { playerCount = 8, isFinal = true, recent = { "C" } }, math.random)
 		T.eq(m and m.id, "C")

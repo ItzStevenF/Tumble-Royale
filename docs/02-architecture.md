@@ -54,10 +54,10 @@ Lobby ─(enough players)─▶ Intermission ─▶ for each round:
 - Round sizes come from `Shared/MatchRules.luau`; `targetFor` adapts when players leave.
 
 ### Game modes
-`src/server/GameModes/<Name>.luau`. The full interface is documented at the top of `GameModes/init.luau`. In short a mode gets a context (`map`, `contestants`, `qualifyTarget`, `isFinal`, `qualify(p)`, `eliminate(p)`) and implements `start`, `update(dt)`, `isOver`, `onPlayerRemoved`, `onFall`, `getResults`, `cleanup`, optional `timeUp`.
+`src/server/GameModes/<Name>.luau`. The full interface is documented at the top of `GameModes/init.luau`. In short a mode gets a context (`map`, `contestants`, `qualifyTarget`, `isFinal`, `qualify(p)`, `eliminate(p)`, `sendToLobby(p)`, `setCounter(text)`) and implements `start`, `update(dt)`, `isOver`, `onPlayerRemoved`, `onFall`, `getResults`, `cleanup`, optional `timeUp`.
 
 ### Maps
-`src/server/Maps/<Name>.luau` returns a definition (`id`, `mode`, `rounds`/`final`, player limits, `timeLimit`, `build(model, origin)`), or names a Studio model in `ServerStorage.Maps`. See `08-map-building-guide.md`.
+`src/server/Maps/<Name>.luau` returns a definition (`id`, `mode`, `rounds`/`final`, player limits, `timeLimit`, `build(model, origin)`, optional `fallEliminates` and `start(loaded, ctx)` hook for map behaviour during the round), or names a Studio model in `ServerStorage.Maps`. See `08-map-building-guide.md`.
 
 ### Falls and checkpoints
 `CharacterService.reportFall(player, reason)` is the single entry point (void or hazard). `RespawnService` handles it: the current round's `onFall` first (e.g. eliminate in survival), otherwise back to the last `Checkpoint`, otherwise a normal respawn.
@@ -68,3 +68,9 @@ Lobby ─(enough players)─▶ Intermission ─▶ for each round:
 | Lobby | `Config.Places.LobbyCenter` (0, 0, -240) | `LobbyBuilder` |
 | Test arena | origin, along +Z | `TestArenaBuilder` |
 | Match maps | `Config.Places.ArenaOrigin` (800, 0, 0) in `workspace.Arena` | `MapLoader` |
+
+## Modes and finals (Phase 4)
+- Race: first N to a `Finish` volume qualify. Falls respawn at the last checkpoint unless the map sets `fallEliminates`.
+- Survival: falls knock you out (sent to the lobby for now; spectating is Phase 5). The round ends at N alive, or on the timer (all standing qualify).
+- A final needs one winner. If a final ends with several qualified, `MatchService.runMatch` replays it with them (max `Config.Match.MaxExtraFinals`, then the first listed wins).
+- Rotation (`MapRotation.pick`) avoids recent maps, then prefers a different mode than last round.

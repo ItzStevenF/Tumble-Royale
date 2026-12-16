@@ -22,6 +22,10 @@
 	Finish              (none) race finish volume            server (Race mode)
 	Teleporter          Destination (Vector3),               server
 	                    SetCheckpoint (bool)
+	Crumble             Delay (s before it drops),           server
+	                    Respawn (s, 0 = never comes back)
+	BreakableDoor       (none) bursts open when a contestant  server
+	                    runs into it; untagged doors stay shut
 
 	Spinner, MovingPlatform and Swinger parts must be UNANCHORED. The server drives
 	them with physics constraints so standing characters ride along
@@ -41,6 +45,8 @@ local Tags = {
 	Checkpoint = "Checkpoint",
 	Finish = "Finish",
 	Teleporter = "Teleporter",
+	Crumble = "Crumble",
+	BreakableDoor = "BreakableDoor",
 }
 
 return Tags

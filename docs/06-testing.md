@@ -115,3 +115,35 @@ Tip: to force Spin City, set `enabled = false` in `Maps/WarmUpDash.luau` (or giv
 - [ ] Crossing the FINISH arch qualifies you. Falling anywhere puts you on the last checkpoint.
 - [ ] Output shows no warnings from SurfaceService ("must be unanchored", "needs a BasePart...").
 - [ ] With 4+ players (Clients and Servers), hammers, discs and the Turntable move the same for everyone.
+
+## Phase 4 checklist (four new maps, Survival mode, rotation)
+Status: **written and build-checked, NOT yet tested in Studio.**
+
+Tip: to force one map, set `enabled = false` on the others in `src/server/Maps/` while testing (put them back afterwards). Solo survival rounds run until you fall or the timer ends.
+
+Last Tile (Survival)
+- [ ] Two floors of checkered tiles; the HUD counter shows ALIVE n / target instead of QUALIFIED.
+- [ ] Tiles do NOT drop during the intro or the 3-2-1, even though you are standing on them.
+- [ ] After GO, a tile you stand on blinks red and drops after about half a second. Standing still always drops it.
+- [ ] Falling through the top floor lands you on the bottom floor (you're still in). Falling through the bottom floor into the slime: ELIMINATED, sent to the lobby.
+
+Slime Escape (Race, falls knock you out)
+- [ ] Slime starts rising about 10 s after GO and keeps climbing. Getting caught or falling in: ELIMINATED.
+- [ ] Sweeper, stepping pads, the dark Backslide belt (pushes you back down), the side hop blocks, the two sliding platforms, and the summit ramp all work.
+- [ ] The finish arch on the summit qualifies you; the slime stops below the summit.
+
+Door Disaster (Race)
+- [ ] Five walls of six doors. Running into a real door bursts it open (flies away, fades). Fake doors are solid.
+- [ ] Different doors are real each time the map loads. Burst doors stay open for players behind you.
+- [ ] Doors don't burst during the intro/countdown. Checkpoints after walls 2 and 4; bumpers and a sweeper between the last walls.
+
+Jump Frenzy (Survival)
+- [ ] Beams are still until GO, then the yellow low beam and the red high beam turn in opposite directions.
+- [ ] Jumping clears the yellow beam; diving gets you under the red one. Getting hit knocks you; off the edge = ELIMINATED.
+- [ ] Every 8 s both beams get faster.
+
+Mode, rotation and finals
+- [ ] With 3+ players in a survival round, the round ends as soon as only the target number are left.
+- [ ] A survival final that times out with 2+ players left: the feed says they play it again, and the final replays (at most twice more).
+- [ ] Consecutive rounds tend to switch between Race and Survival maps.
+- [ ] No errors in Output from BreakablesService, MatchService ("map start failed" / "map update failed"), Survival or the maps.

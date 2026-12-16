@@ -2,14 +2,14 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 3**
+Latest phase written: **Phase 4**
 
 | Phase | Scope | Status |
 |------|-------|--------|
 | 1 | Architecture, movement, camera, test arena | Written, not Studio-tested |
 | 2 | Lobby, round management, qualification | Written, not Studio-tested |
 | 3 | First playable course (Spin City) | Written, not Studio-tested |
-| 4 | Last Tile, Slime Escape, Door Disaster, Jump Frenzy, map rotation | Not started |
+| 4 | Last Tile, Slime Escape, Door Disaster, Jump Frenzy, map rotation | Written, not Studio-tested |
 | 5 | Spectator mode, elimination, championship | Not started |
 | 6 | Menus and UI | Not started |
 | 7 | Customization and persistent progression | Not started |
@@ -45,5 +45,15 @@ Latest phase written: **Phase 3**
 - `Util/Obstacles.luau`: reusable obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint strip, finish arch, hazard floor) for every later map.
 - Spin City is in the rotation for regular rounds and finals (weight 2), next to Warm-Up Dash.
 
+## Phase 4 contents
+- Survival mode (`GameModes/Survival.luau`): falling knocks you out; last N standing qualify; time up = everyone standing qualifies; playable solo for Studio tests. Unit tested.
+- Race maps can set `fallEliminates = true` (falls knock you out instead of respawning).
+- Maps can add their own behaviour with a `start(loaded, ctx)` hook (rising slime, speeding-up beams).
+- New tags `Crumble` (tiles that drop after you step on them) and `BreakableDoor` (doors that burst open), run by `Services/BreakablesService.luau`. Nothing breaks in the arena before GO.
+- Four maps: Last Tile (survival, two floors of crumbling tiles), Slime Escape (race up and away from rising slime), Door Disaster (race through walls of real and fake doors, shuffled every load), Jump Frenzy (survival, jump one beam and dive under the other while both speed up).
+- Rotation now prefers a different mode than the previous round (unit tested).
+- A final must end with one winner: if several survive a final, they replay it (up to `Config.Match.MaxExtraFinals` times).
+- HUD counter can show custom text ("ALIVE 7 / 3"); feed announces replayed finals.
+
 ## Upcoming (in order)
-Phase 4 next. See each phase's section in `06-testing.md` for what must be verified.
+Phase 5 next. See each phase's section in `06-testing.md` for what must be verified.

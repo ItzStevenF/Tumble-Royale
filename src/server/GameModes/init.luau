@@ -19,7 +19,14 @@
 		isFinal        boolean
 		qualify(p)     call when a player qualifies; returns their place
 		eliminate(p)   call when a player is knocked out mid-round
+		sendToLobby(p) move a player out of the arena now
+		setCounter(s)  custom HUD counter text ("ALIVE 7"); "" = default
 		now()          server time in seconds
+
+	Maps can add their own behaviour on top of the mode: a map definition
+	may have `start(loaded, ctx)` (called at GO) returning a table with
+	optional `update(dt)` and `cleanup()`. Slime Escape uses it to raise
+	the slime, Jump Frenzy to speed up its beams.
 
 	ModeInstance methods (all required unless marked optional):
 		start()                     -- round begins (after the countdown)

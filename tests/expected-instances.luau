@@ -17,4 +17,11 @@ return {
 	-- Phase 3
 	{ "ServerScriptService.Server.Util.Obstacles", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SpinCity", "ModuleScript" },
+	-- Phase 4
+	{ "ServerScriptService.Server.Services.BreakablesService", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes.Survival", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.LastTile", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.SlimeEscape", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.DoorDisaster", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.JumpFrenzy", "ModuleScript" },
 }

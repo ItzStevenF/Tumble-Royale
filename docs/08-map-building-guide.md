@@ -17,6 +17,8 @@ How to tag: select a part > Properties > Tags > add the tag name exactly. Attrib
 | `Hazard` | lava/slime/kill floor | - | Touching it counts as a fall: back to your checkpoint (survival modes may eliminate instead). |
 | `Checkpoint` | invisible strip or pad | `Order` (0) | Saves your respawn point. Higher Order = further along; you never go back. |
 | `Finish` | invisible volume | - | Race mode: entering it qualifies you. |
+| `Crumble` | floor tile | `Delay` (0.55 s), `Respawn` (0 = never) | Drops away shortly after a player stands on it. In the round arena, only after GO. |
+| `BreakableDoor` | door part (anchored) | - | Bursts open when a player runs into it. Untagged doors that look the same stay solid. |
 | `Teleporter` | pad | `Destination` (Vector3), `SetCheckpoint` (bool) | Lobby/practice only; ignored while you are in a round. |
 
 Ready-made pieces: `src/server/Util/Obstacles.luau` builds sweepers, hammers (with gantry), spinning discs, moving walls, bounce pads, bumpers, checkpoint strips, finish arches and hazard floors. `Maps/SpinCity.luau` shows them all in use.
@@ -36,6 +38,10 @@ Rules of thumb
    - what the mode needs (Race: at least one `Finish` zone),
    - a `Hazard` floor below the course so falls reset quickly, and `Checkpoint` strips along the way.
 4. Nothing else to register: `MapRegistry` finds every module in `Maps/`.
+5. Optional extras in the definition table:
+   - `fallEliminates = true` (Race): a fall knocks you out instead of respawning.
+   - `start = function(loaded, ctx) ... return { update = function(dt) end, cleanup = function() end } end`: runs at GO for behaviour that changes during the round (see `SlimeEscape.luau`, `JumpFrenzy.luau`). `loaded.model` is the built map, `loaded.origin` its origin.
+   - Survival maps (`mode = "Survival"`) need no `Finish`; give them a `Hazard` floor or let players fall into the void. `Build.spawnRing` places spawns round an arena.
 
 ## Adding a map built in Studio
 1. Build it as a Model named exactly like its `id`. Put the model's pivot at the centre of the start area, at floor height.

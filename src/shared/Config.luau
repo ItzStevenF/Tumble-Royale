@@ -119,6 +119,15 @@ Config.Surfaces = {
 		DefaultPeriod = 3, -- seconds for a full swing there and back
 		Torque = 1e9,
 	},
+	Crumble = {
+		DefaultDelay = 0.55, -- seconds a tile shakes before it drops
+		DefaultRespawn = 0, -- 0 = gone for the rest of the round
+		CheckInterval = 0.1, -- how often the server looks under each player
+	},
+	BreakableDoor = {
+		BurstSpeed = 40, -- how fast a burst door flies away
+		FadeTime = 1.2,
+	},
 	Knockback = {
 		DefaultForce = 60, -- velocity change applied on touch
 		DefaultUp = 22,
@@ -193,6 +202,10 @@ Config.Match = {
 	-- A map is not picked again until this many other maps have been played
 	-- (when there are enough maps).
 	RecentMapMemory = 3,
+	-- A final must end with one winner. If several survive a final (e.g. a
+	-- survival final that times out), they play the final again, up to this
+	-- many extra times; after that the first listed survivor wins.
+	MaxExtraFinals = 2,
 }
 
 return Config

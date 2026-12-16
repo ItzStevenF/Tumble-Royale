@@ -49,6 +49,7 @@ local folder: Folder
 local matchEvent: RemoteEvent
 local currentMode: any = nil
 local recentMaps: { string } = {}
+local lastMode: string? = nil -- mode of the previous round (for variety)
 local matchRunning = false
 
 --------------------------------------------------------------------------
@@ -216,9 +217,11 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 		playerCount = #alive,
 		isFinal = round.isFinal,
 		recent = recentMaps,
+		lastMode = lastMode,
 	}, math.random)
 	assert(def, "No maps registered (src/server/Maps)")
 	MapRotation.remember(recentMaps, def.id, M.RecentMapMemory)
+	lastMode = def.mode
 	local modeModule = GameModes.get(def.mode)
 
 	local loaded = MapLoader.load(def, Config.Places.ArenaOrigin)
@@ -233,6 +236,7 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 		QualifyTarget = target,
 		QualifiedCount = 0,
 		ContestantCount = #alive,
+		CounterText = "",
 	})
 	for _, player in alive do
 		setStatus(player, Status.Contestant)
@@ -265,6 +269,16 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 			setStatus(player, Status.Eliminated)
 			fire("Eliminated", { name = player.DisplayName, userId = player.UserId })
 		end,
+		-- Move a player out of the arena right away (e.g. knocked out of a
+		-- survival round). Phase 5 replaces this with spectating.
+		sendToLobby = function(player: Player)
+			task.defer(sendToLobby, player)
+		end,
+		-- Replace the HUD counter ("QUALIFIED 3 / 8") with custom text,
+		-- e.g. "ALIVE 7". Empty string restores the default.
+		setCounter = function(text: string)
+			setState({ CounterText = text })
+		end,
 	}
 	local mode = modeModule.new(ctx)
 	currentMode = mode
@@ -282,12 +296,31 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 	setPhase(Phase.Playing, timeLimit)
 	mode:start()
 
+	-- Optional map behaviour (rising slime, speeding-up spinners...): a map
+	-- definition may have start(loaded, ctx) returning { update(dt)?, cleanup()? }.
+	local runtime: any = nil
+	if def.start then
+		local ok, result = pcall(def.start, loaded, ctx)
+		if ok then
+			runtime = result
+		else
+			warn("[MatchService] map start failed:", result)
+		end
+	end
+
 	local endsAt = os.clock() + timeLimit
 	while true do
 		local dt = RunService.Heartbeat:Wait()
 		local ok, err = pcall(mode.update, mode, dt)
 		if not ok then
 			warn("[MatchService] mode update failed:", err)
+		end
+		if runtime and runtime.update then
+			local mapOk, mapErr = pcall(runtime.update, dt)
+			if not mapOk then
+				warn("[MatchService] map update failed:", mapErr)
+				runtime = nil
+			end
 		end
 		if mode:isOver() then
 			break
@@ -300,6 +333,9 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 		end
 	end
 
+	if runtime and runtime.cleanup then
+		pcall(runtime.cleanup)
+	end
 	local qualified, eliminated = mode:getResults()
 	mode:cleanup()
 	currentMode = nil
@@ -336,7 +372,11 @@ local function runMatch(contestants: { Player })
 	local alive = contestants
 	local champion: Player? = nil
 
-	for roundIndex, round in plan do
+	local planIndex = 1
+	local extraFinals = 0
+	while planIndex <= #plan do
+		local round = plan[planIndex]
+		local roundIndex = planIndex + extraFinals
 		alive = stillHere(alive)
 		if #alive == 0 then
 			break
@@ -346,7 +386,7 @@ local function runMatch(contestants: { Player })
 			champion = alive[1]
 			break
 		end
-		local ok, result = pcall(runRound, roundIndex, #plan, round, alive)
+		local ok, result = pcall(runRound, roundIndex, #plan + extraFinals, round, alive)
 		if not ok then
 			warn("[MatchService] round failed:", result)
 			RespawnService.setFallPolicy(nil)
@@ -354,8 +394,15 @@ local function runMatch(contestants: { Player })
 			break
 		end
 		alive = result.qualified
-		if round.isFinal then
-			champion = alive[1]
+		if round.isFinal and #alive > 1 and extraFinals < M.MaxExtraFinals then
+			-- Several survived the final: they play it again.
+			extraFinals += 1
+			fire("ExtraFinal", { count = #alive })
+		else
+			if round.isFinal then
+				champion = alive[1]
+			end
+			planIndex += 1
 		end
 	end
 

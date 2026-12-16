@@ -295,8 +295,10 @@ local function renderBanner()
 	local showCounter = phase == Phase.Playing or phase == Phase.Results
 	ui.chip.Visible = showCounter
 	if showCounter then
-		ui.counter.Text =
-			string.format("QUALIFIED %d / %d", attr("QualifiedCount") or 0, attr("QualifyTarget") or 0)
+		local custom = attr("CounterText")
+		ui.counter.Text = if type(custom) == "string" and custom ~= ""
+			then custom
+			else string.format("QUALIFIED %d / %d", attr("QualifiedCount") or 0, attr("QualifyTarget") or 0)
 	end
 end
 
@@ -414,6 +416,8 @@ function MatchHud.init()
 			addFeed(tostring(data.name) .. " was eliminated", COLORS.bad)
 		elseif kind == "Champion" then
 			addFeed(tostring(data.name) .. " is the champion!", COLORS.accent)
+		elseif kind == "ExtraFinal" then
+			addFeed(string.format("%s players survived the final: play it again!", tostring(data.count)), COLORS.accent)
 		end
 	end)
 

@@ -34,6 +34,12 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `GameModes/Race.luau` | Race: first N to a `Finish` volume qualify. |
 | `Maps/WarmUpDash.luau` | Short starter race map. |
 | `Maps/SpinCity.luau` | Spin City: the first full race course (Phase 3). |
+| `Maps/LastTile.luau` | Last Tile: survival on two floors of crumbling tiles. |
+| `Maps/SlimeEscape.luau` | Slime Escape: race up away from rising slime; falls knock you out. |
+| `Maps/DoorDisaster.luau` | Door Disaster: race through walls of real and fake doors. |
+| `Maps/JumpFrenzy.luau` | Jump Frenzy: survival on a round stage with two speeding beams. |
+| `GameModes/Survival.luau` | Survival: falls knock you out; last N standing qualify. |
+| `Services/BreakablesService.luau` | `Crumble` tiles and `BreakableDoor` doors (server-side detection). |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
 
