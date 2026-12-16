@@ -55,7 +55,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Splash Square | `Maps/SplashSquare.luau` | no | 4 | 0.8 | 90 |
 | Temple Tiles | `Maps/TempleTiles.luau` | no | 4 | 0.8 | 90 |
 
-## Crown (5)
+## Crown (6)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
@@ -64,6 +64,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Crown Rush | `Maps/CrownRush.luau` | no | 2 | 0.9 | 120 |
 | Lighthouse Isle | `Maps/LighthouseIsle.luau` | no | 2 | 0.9 | 120 |
 | Pillow Fort | `Maps/PillowFort.luau` | no | 2 | 0.9 | 120 |
+| Sandcastle Siege | `Maps/SandcastleSiege.luau` | no | 2 | 0.9 | 120 |
 
 ## Hot Bomb (5)
 
@@ -105,4 +106,4 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 61 maps.
+Total: 62 maps.

@@ -749,3 +749,11 @@ Performance and release
 - [ ] The chef's knife turns on the counter and knocks you off if it hits you; it never jams.
 - [ ] You can hop onto the tables (top 3 studs up) and the counter.
 - [ ] Nobody spawns on the belt or the tables; bots wander, ride the belt and pick up sushi.
+
+## New map: Sandcastle Siege (Crown)
+- [ ] The gold circle starts on the keep and hops to the towers and the sand every 12 s.
+- [ ] You can climb sand -> castle base -> keep and towers with normal jumps.
+- [ ] The moat slows you down but never traps you.
+- [ ] The four crabs scuttle along their lanes and knock you back; they never jam.
+- [ ] The dunes keep everyone on the beach; nobody spawns in a crab's lane.
+- [ ] Bots follow the circle onto the castle and fight for it.

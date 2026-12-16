@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Sandcastle Siege
+1. **Not playtested.** The crabs are no-collide Knockback movers. One circle spot, (0, -20), sits on the south crab's lane on purpose; if it feels unfair, move it to (0, -24) or slow that crab.
+2. **The moat is Sticky (0.5 speed)** and you cross it to reach the castle. Check bots don't stall in it, and that the circle on the keep isn't too hard to reach in 12 s.
+3. **The tower tops are 4.5 above the base.** That's inside the jump, but check bots manage it on their first try often enough.
 Sushi Spin
 1. **Not playtested.** The belt is 16 Conveyor segments in a ring, each pushing along its own tangent. Check it carries you smoothly round and doesn't jerk at the joins or fling you off the outer edge.
 2. **Sushi on the belt sits still while the belt moves you.** Pick-ups are anchored, so riding the belt past them is fine; check they're easy enough to grab at Speed 8.

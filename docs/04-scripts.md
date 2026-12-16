@@ -77,6 +77,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/SandcastleSiege.luau` | Sandcastle Siege: Crown on a sandcastle; keep and towers to climb, a Sticky moat, four knockback crabs, 6 circle spots. |
 | `Maps/SushiSpin.luau` | Sushi Spin: Collection round a sushi bar; a ring of 16 conveyor segments, a knife sweeper on the counter, 20 sushi spots. |
 | `Maps/GrandClock.luau` | Grand Clock: Pad Grab on a clock face; 24 pads on two rings, two stacked sweepers as the clock hands. |
 | `Maps/BouncyCastle.luau` | Bouncy Castle: Freeze Tag in an inflatable castle; eight spring pads, Knockback walls, corner towers and a centre hump. |
