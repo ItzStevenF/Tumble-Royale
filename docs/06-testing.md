@@ -606,3 +606,13 @@ Performance and release
 - [ ] The ring where everyone spawns is an open track with no hedge across it; nobody spawns inside a hedge.
 - [ ] Nobody can leave over the outer wall.
 - [ ] Bots don't stay stuck against a hedge for more than a few seconds.
+
+## New map: Midnight Museum (race)
+- [ ] The Watchman's eye and the wall lamps all show the same colour: green, then amber for about a second, then red.
+- [ ] Stopping during amber is safe; still running a moment into red sends you back to your last checkpoint (start, checkpoint 1 or 2).
+- [ ] Standing still in red, or turning the camera, never catches you. Jumping in place doesn't either.
+- [ ] Right after being caught you aren't caught again straight away.
+- [ ] Plinths and display walls block you; the statues and paintings don't. The display walls are too tall to jump.
+- [ ] Falling off a plank respawns you at checkpoint 2.
+- [ ] Nobody spawns behind the back wall or inside a plinth.
+- [ ] Bots stop for red most of the time, sometimes late; they start again for green, weave the plinths, zigzag the gallery and cross the middle plank.

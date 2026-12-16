@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Midnight Museum
+1. **Not playtested.** Timings (amber 0.9 s, red 2 to 3.5 s, green 1.5 to 5 s) and the 4 studs/s limit are guesses. If people are caught when they think they stopped, raise `GRACE` or `MOVE_LIMIT` in `StatueLogic`.
+2. **The server reads your speed from your character**, which your own client moves. With lag the server sees you a little late, so a player on a slow connection could be caught just after stopping. The 0.35 s grace is meant to cover that; check it with a laggy test client.
+3. **Falling off a plank in the red** sends you back too (through the pit), so it isn't extra punishment; being caught only ever sends you to your last checkpoint.
+4. **Bots get caught sometimes on purpose** (a missed amber). If too many bots get stuck near the start, lower their reaction times or raise the green length.
 Hedge Hollow
 1. **Not playtested.** Sprinkler power 65 should throw you about 10 studs up, over the 6-high hedges. If you can't clear them, raise the power.
 2. **Hedges can block a chasing bot** for a moment: bots steer straight at what they chase. A wander target lasts a second or two and stuck bots hop and sidestep, so they shouldn't stay stuck, but Froster bots may be weaker here than on Snowdrift Yard. That's acceptable (it favours runners who use the corners).

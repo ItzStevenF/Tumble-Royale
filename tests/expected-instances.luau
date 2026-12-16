@@ -124,6 +124,8 @@ return {
 	{ "ServerScriptService.Server.Maps.TreadmillTumble", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SnowdriftYard", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.HedgeHollow", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.MidnightMuseum", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.StatueLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Freeze", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.FreezeLogic", "ModuleScript" },
 }

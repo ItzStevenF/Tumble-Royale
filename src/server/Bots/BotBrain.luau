@@ -28,6 +28,7 @@ local BotLogic = require(ReplicatedStorage.Shared.BotLogic)
 local CollectLogic = require(ReplicatedStorage.Shared.CollectLogic)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local MathUtil = require(ReplicatedStorage.Shared.MathUtil)
+local StatueLogic = require(ReplicatedStorage.Shared.StatueLogic)
 
 local BotBody = require(script.Parent.BotBody)
 
@@ -101,7 +102,36 @@ function BotBrain.setPlan(self: any, plan: any)
 	self.seat = nil
 	self.seatNoticeAt = nil
 	self.jumpAt = nil
+	self.lightSeen = nil
+	self.lightHoldFrom = nil
+	self.lightGoAt = nil
 	self.progress = BotLogic.newProgress(-math.huge, os.clock())
+end
+
+-- Midnight Museum: the watcher's light (plan.light, a part whose "Light"
+-- attribute is what its colour shows). After its reaction time the bot
+-- stops for amber/red and starts again for green; a bot that misses the
+-- amber stops late and can be caught, like a player. Returns true while
+-- the bot should stand still.
+function BotBrain._obeyLight(self: any, now: number): boolean
+	local state = self.plan.light:GetAttribute("Light")
+	if state ~= self.lightSeen then
+		local delay = StatueLogic.botReaction(state, BotLogic.reactionDelay(self.bot.profile, self.rand))
+		if state == "go" then
+			self.lightHoldFrom = nil
+			self.lightGoAt = now + delay
+		elseif state == "warn" or not self.lightHoldFrom then
+			self.lightHoldFrom = now + delay
+		end
+		self.lightSeen = state
+	end
+	local hold = (self.lightHoldFrom ~= nil and now >= self.lightHoldFrom) or (self.lightGoAt ~= nil and now < self.lightGoAt)
+	if hold then
+		-- Standing still on purpose isn't being stuck.
+		local localZ = (self.body.root.Position - self.plan.origin).Z
+		self.progress = BotLogic.newProgress(localZ, now)
+	end
+	return hold
 end
 
 --------------------------------------------------------------------------
@@ -646,6 +676,10 @@ function BotBrain.update(self: any, now: number)
 	end
 	local status = bot:GetAttribute(MatchState.Attr.Status)
 	if status ~= Status.Contestant then
+		body:move(Vector3.zero)
+		return
+	end
+	if self.plan.light and self:_obeyLight(now) then
 		body:move(Vector3.zero)
 		return
 	end

@@ -207,6 +207,8 @@ local function racePlan(loaded: any, def: any, profile: BotLogic.Profile): any
 		kind = "race",
 		origin = loaded.origin,
 		steps = BotLogic.planRoute(route, profile, rand),
+		-- A watcher light the bot must obey (Midnight Museum), if any.
+		light = def.botLight and loaded.model:FindFirstChild(def.botLight, true),
 	}
 end
 
