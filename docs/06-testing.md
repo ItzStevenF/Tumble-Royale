@@ -742,3 +742,10 @@ Performance and release
 - [ ] The two hands never touch each other and never jam.
 - [ ] The rim keeps everyone on the face; nobody spawns on a pad or in a hand's reach.
 - [ ] Bots wander, jump the minute hand, and run for lit pads when they light.
+
+## New map: Sushi Spin (Collection)
+- [ ] The conveyor ring carries you round the counter in one direction and you can walk against it, slowly.
+- [ ] Sushi shows up on the belt, the counter, the tables and the floor, and respawns after you grab it.
+- [ ] The chef's knife turns on the counter and knocks you off if it hits you; it never jams.
+- [ ] You can hop onto the tables (top 3 studs up) and the counter.
+- [ ] Nobody spawns on the belt or the tables; bots wander, ride the belt and pick up sushi.

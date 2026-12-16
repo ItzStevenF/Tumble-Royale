@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Sushi Spin
+1. **Not playtested.** The belt is 16 Conveyor segments in a ring, each pushing along its own tangent. Check it carries you smoothly round and doesn't jerk at the joins or fling you off the outer edge.
+2. **Sushi on the belt sits still while the belt moves you.** Pick-ups are anchored, so riding the belt past them is fine; check they're easy enough to grab at Speed 8.
+3. **The counter sushi sits under the chef's knife** on purpose. If it's too punishing, move those two spots to the counter's edge or slow the knife (speed 0.7).
 Grand Clock
 1. **Not playtested.** Two sweepers share the centre at different heights (bars 0.8..2.4 and 3.8..5.4 up). Check they never touch and neither jams.
 2. **The hour hand is too high to jump**, by design. If it feels unfair, slow it (speed 0.3) or shorten it.

@@ -141,6 +141,7 @@ return {
 	{ "ServerScriptService.Server.Maps.BakeryBustle", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.BouncyCastle", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.GrandClock", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.SushiSpin", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.MeteorLogic", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.StatueLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Freeze", "ModuleScript" },

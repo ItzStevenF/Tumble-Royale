@@ -75,7 +75,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Seesaw Showdown | `Maps/SeesawShowdown.luau` | no | 4 | 0.9 | 60 |
 | Sky Garden | `Maps/SkyGarden.luau` | no | 4 | 0.9 | 60 |
 
-## Collection (5)
+## Collection (6)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
@@ -84,6 +84,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Orchard Rush | `Maps/OrchardRush.luau` | no | 1 | 1 | 100 |
 | Pearl Reef | `Maps/PearlReef.luau` | no | 2 | 1 | 90 |
 | Star Catcher | `Maps/StarCatcher.luau` | no | 2 | 1 | 90 |
+| Sushi Spin | `Maps/SushiSpin.luau` | no | 1 | 1 | 100 |
 
 ## Pad Grab (5)
 
@@ -104,4 +105,4 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 60 maps.
+Total: 61 maps.
