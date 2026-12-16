@@ -649,3 +649,10 @@ Performance and release
 - [ ] The bee turns over the queen's cell and knocks you off it; it never jams.
 - [ ] The hive wall keeps everyone in; nobody spawns inside a cell.
 - [ ] Bots collect drops, climb the stairs a step at a time, and don't stay stuck against a cell.
+
+## New map: Boombox Ballroom (Hot Bomb)
+- [ ] The turntable spins smoothly, carries you round, and never jams or wobbles.
+- [ ] You can hop onto the turntable; the bass pads bounce you up and away.
+- [ ] Speakers knock you back; the wall keeps everyone in.
+- [ ] Bombs pass on touch as in Bomb Bowl, including on the turntable.
+- [ ] Bots chase and flee across the turntable and use the floor round it.

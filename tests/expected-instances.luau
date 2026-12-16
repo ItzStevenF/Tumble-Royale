@@ -129,6 +129,7 @@ return {
 	{ "ServerScriptService.Server.Maps.MeteorMeadow", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.LighthouseIsle", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.HoneyHive", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.BoomboxBallroom", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.MeteorLogic", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.StatueLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Freeze", "ModuleScript" },

@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Boombox Ballroom
+1. **Not playtested.** The turntable turns at 0.55 rad/s; at its edge (11 studs out) that's about 6 studs/s sideways. If it throws people around too much, slow it.
+2. **The turntable floats just above the floor** (underside 0.1 up) so the spinning part never rubs; its top is a 1.6 hop. Check you can step or hop on easily.
+3. **Bass pads (power 45) are an escape**, not a trap; if they throw you into a speaker too often, move them in.
 Honey Hive
 1. **Not playtested.** Honey slows you to 0.45 of your speed; stair steps are 2 studs each. If the puddles feel like a trap, raise `SpeedFactor`.
 2. **Bots climb one step at a time** (they only pick drops up to 4 studs above them). A bot that heads for the middle cell from the wrong side meets a 4-high side; it should hop up, but watch for bots stuck against the cells.
