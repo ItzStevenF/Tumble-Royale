@@ -290,3 +290,21 @@ Cosmetics
 - [ ] Sprinkles and Team Colours trails, and Popcorn Pop and Fireworks bursts, show their colours.
 - [ ] Old saves still load (no items lost).
 
+## Phase 10 checklist (movement check, limits, performance, release prep)
+Movement check (watch Output for `[MovementValidator]`)
+- [ ] Play a whole match normally on every map, including bounce pads, Slime Escape's slope, wind and conveyors, diving and getting knocked by sweepers and food: no `[MovementValidator]` lines and no being pulled back.
+- [ ] Respawns after a fall, the start of each round and returning to the lobby never cause a strike.
+- [ ] Cheat test (Studio only): in the command bar on the **client** view, move your character 200 studs sideways (`game.Players.LocalPlayer.Character:PivotTo(CFrame.new(200, 20, 0))`). You are put back within a second and Output shows a teleport strike.
+- [ ] Teleport to a race finish arch the same way: you are put back and do not qualify.
+- [ ] Set `Config.Validation.Enforce = false`: the same test logs a strike but leaves you where you went.
+- [ ] Use the Studio network settings (incoming replication lag) to add lag: honest play still isn't pulled back, or only rarely.
+
+Limits
+- [ ] Open the Leaderboards panel and switch tabs quickly many times: it keeps showing the lists (never goes blank) and Output shows no errors.
+
+Performance and release
+- [ ] Press F3 in Studio: the overlay shows Server FPS and awake parts, and they change while Food Avalanche is running.
+- [ ] If server FPS drops below 45 for a few samples, Output shows one `[PerfService]` warning naming the map.
+- [ ] The main menu shows the version (`v0.10.0`) at the bottom right.
+- [ ] In a published test place (not Studio), F3 does nothing.
+- [ ] Read `docs/09-release-checklist.md` and decide which steps to do next.

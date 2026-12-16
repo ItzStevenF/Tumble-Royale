@@ -30,6 +30,15 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
 7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.
 
+## Phase 10
+1. **Not playtested.** The movement check numbers (`Config.Validation`) are guesses. Fast legal moves we haven't thought of (a strong bounce pad sideways, a conveyor plus wind, a big knockback) could be flagged and pulled back. Set `Enforce = false` to only log while tuning; watch Output for `[MovementValidator]` lines.
+2. **Bad lag can cause a pull-back.** A player whose connection stutters badly may catch up faster than `TeleportSpeed` allows over more than `MinTeleportDistance`. Raise those two if it happens to honest players.
+3. **New server moves must announce themselves.** Any code that moves a character on the server must go through `RespawnService.teleport` or call `MovementValidator.expectMove(player, target)` first, or the player gets pulled back.
+4. **Only race finishes are protected.** Survival and team rounds have no position-based win to steal, so a flagged player there is only pulled back.
+5. **Kicking is off.** Persistent cheaters are only slowed down. Turn on `KickStrikes` after looking at live logs.
+6. **PerfService only warns.** It doesn't lower detail or remove parts by itself. Food Avalanche's rolling food is the most likely map to show low server FPS.
+7. **No client performance settings yet** (for example fewer particles on phones).
+
 ## Phase 9
 1. **Team sizes vs the round plan.** One whole team goes out, so a team round can let a few more or fewer through than planned (24 players: 3 teams of 8, so 16 go through, as planned; odd counts drift). Later rounds adapt, but check the match still ends with one champion.
 2. **Painting is checked 6 to 7 times a second** with a short raycast under each contestant. Fast runners can skip a tile now and then. Tiles under a jumping player are painted when they land.

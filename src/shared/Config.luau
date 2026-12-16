@@ -164,11 +164,23 @@ Config.Camera = {
 -- Network / anti-exploit (server side)
 --------------------------------------------------------------------------
 Config.Validation = {
-	-- Horizontal speeds above this, held for SustainTime, are logged.
-	-- Phase 1 only logs; real enforcement comes in Phase 10.
-	SuspiciousSpeed = 75,
+	-- Server-side movement checks (Services/MovementValidator, maths in
+	-- Shared/MovementCheck). Horizontal speeds only.
+	SuspiciousSpeed = 75, -- studs/s held for SustainTime = "speeding"
 	SustainTime = 1.0,
+	TeleportSpeed = 190, -- studs/s in one sample = "teleport"...
+	MinTeleportDistance = 20, -- ...but only if it also moved this far
+	GraceTime = 1.5, -- after a server move (respawn, round start, pads)...
+	GraceRadius = 30, -- ...the character must turn up within this of the target
+	StrikeDecay = 20, -- seconds for one strike to fade
 	CheckInterval = 0.25,
+	-- Enforce = true puts a cheating character back at its last good spot.
+	-- false only logs (use while tuning the numbers above in Studio).
+	Enforce = true,
+	-- Kick after this many strikes at once. 0 = never kick (default until
+	-- the limits are proven in real play: lag can cause a rare strike).
+	KickStrikes = 0,
+	KickMessage = "Tumble Royale: unusual movement detected. Please rejoin.",
 }
 
 --------------------------------------------------------------------------
@@ -278,6 +290,26 @@ Config.Matchmaking = {
 	PrivateBotsDefault = true,
 	PrivateFillToChoices = { 0, 8, 12, 16, 24 },
 	SettingsCooldown = 0.5,
+}
+
+--------------------------------------------------------------------------
+-- Performance monitoring (Phase 10, Services/PerfService)
+--------------------------------------------------------------------------
+Config.Performance = {
+	SampleInterval = 2, -- seconds between server samples
+	LowFpsWarn = 45, -- warn in Output when server FPS stays below this...
+	LowFpsSamples = 3, -- ...for this many samples in a row
+}
+
+--------------------------------------------------------------------------
+-- Release (Phase 10)
+--------------------------------------------------------------------------
+Config.Release = {
+	-- Shown in the menu. Bump it every time you publish (major.minor.patch).
+	Version = "0.10.0",
+	-- The F3 debug overlay always works in Studio. In a live game it only
+	-- opens when this is true (leave false for players).
+	DebugHudInLive = false,
 }
 
 return Config

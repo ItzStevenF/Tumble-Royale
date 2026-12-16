@@ -2,7 +2,7 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 9**
+Latest phase written: **Phase 10** (all ten phases written)
 
 | Phase | Scope | Status |
 |------|-------|--------|
@@ -15,7 +15,7 @@ Latest phase written: **Phase 9**
 | 7 | Customization and persistent progression | Written, not Studio-tested |
 | 8 | AI contestants, advanced matchmaking | Written, not Studio-tested |
 | 9 | More maps, modes, cosmetics | Written, not Studio-tested |
-| 10 | Optimization, security, release prep | Not started |
+| 10 | Optimization, security, release prep | Written, not Studio-tested |
 
 ## Phase 1 contents
 - Rojo project, toolchain pinned (rokit), lint/format/test scripts.
@@ -100,5 +100,15 @@ Latest phase written: **Phase 9**
 - **Cosmetic collections**: items can belong to a themed set (`collection` in `Shared/Cosmetics.luau`). Two new sets, 12 items: *Snack Pack* (Berry Smoothie, Mustard, Cupcake Cap, Snack Stack, Sprinkles trail, Popcorn Pop) and *Team Spirit* (Coral, Sky Stripe, Sun Visor, Pennant Cap, Team Colours trail, Fireworks). Shop and Customize tiles show the set name. 48 items in all. Catalogue rules unit-tested.
 - Bots play all three new maps (`botRoute` / `botArea`).
 
-## Upcoming (in order)
-Phase 10 next. See each phase's section in `06-testing.md` for what must be verified.
+## Phase 10 contents
+- **Movement check** (`Shared/MovementCheck.luau`, unit-tested, run by `Services/MovementValidator.luau` 4 times a second): flags a character that jumps far in one sample (teleport) or holds an impossible speed for a second (speeding). Only sideways distance counts, so falls and bounce pads never trigger it. A lag freeze followed by catch-up is forgiven. When the server moves someone on purpose (respawn, round start) it says where to, and for 1.5 s the character may be at its old spot or near that target, but nowhere else.
+- **Enforcement**: a flagged player is put back where they last were honestly. Race finishes don't count for 3 s after a strike, so teleporting to the finish arch doesn't qualify you. Kicking is built but off (`KickStrikes = 0`).
+- **Rate limiting** (`Shared/RateLimiter.luau`, unit-tested): the leaderboard request is now limited too. All other remotes already had checks (audited).
+- **Performance watch** (`Services/PerfService.luau`): server FPS and moving-part count every 2 s, a warning naming the map after 3 slow samples. The F3 overlay shows both.
+- **Release prep**: version label on the main menu (`Config.Release.Version`), F3 overlay Studio-only in live games, and `docs/09-release-checklist.md` (what to check, configure and publish, with Steven's own steps marked).
+
+## Upcoming
+All ten phases are written. Next: Studio-test every phase checklist in `06-testing.md`, then follow `09-release-checklist.md`. Meanwhile new maps and modes are added one per commit (listed below as they land).
+
+## Extra maps and modes (after Phase 10)
+Each is written and build-checked, not Studio-tested, with its own checklist in `06-testing.md`.

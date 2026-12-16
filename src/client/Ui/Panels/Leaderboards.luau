@@ -83,7 +83,7 @@ return function()
 					return remote:InvokeServer()
 				end)
 				loading = false
-				if ok and type(result) == "table" then
+				if ok and type(result) == "table" and not result.throttled then
 					fill(allTime, result.allTime, false)
 					fill(server, result.server, true)
 				end

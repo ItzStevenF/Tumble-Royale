@@ -38,6 +38,7 @@ local SERVICE_ORDER = {
 	"BotService", -- AI contestants (thinks on Heartbeat)
 	"MatchService", -- start() runs the match loop forever
 	"ProgressionService", -- XP, coins, stats (listens to MatchService)
+	"PerfService", -- server FPS / awake parts for the debug overlay
 }
 
 Remotes.init()

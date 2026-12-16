@@ -18,6 +18,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Tags = require(ReplicatedStorage.Shared.Tags)
 
+local MovementValidator = require(script.Parent.Parent.Services.MovementValidator)
+
 local Race = {}
 Race.id = "Race"
 Race.displayName = "Race"
@@ -70,7 +72,9 @@ function Race:update(dt: number)
 			local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 			if root then
 				for _, part in self.finishParts do
-					if inside(part, root.Position) then
+					-- A player the anti-cheat just pulled back can't finish
+					-- until they have moved normally for a moment.
+					if inside(part, root.Position) and MovementValidator.isTrusted(player) then
 						self.finishedSet[player] = true
 						table.insert(self.finished, player)
 						self.ctx.qualify(player)

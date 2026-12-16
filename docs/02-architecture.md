@@ -95,6 +95,14 @@ Lobby ─(enough players)─▶ Intermission ─▶ for each round:
 - Food Avalanche uses a map `start()` hook to spawn server-owned, unanchored food pieces tagged `Knockback`; the hook removes them when they reach the bottom, fall off or get old, and `cleanup()` removes the folder.
 - `Cosmetics.Collections` lists themed sets; `Cosmetics.byCollection(id)` and `collectionName(item)` read them. Items with no `collection` are "Classic".
 
+## Security and performance (Phase 10)
+- The server trusts the client with its own character's movement (Roblox's normal network ownership), so it checks the result instead. `MovementValidator` samples each root part every `CheckInterval` and asks the pure `MovementCheck.step` for a verdict. A teleport is a sideways jump bigger than `MinTeleportDistance` at more than `TeleportSpeed`; speeding is over `SuspiciousSpeed` for `SustainTime`. Distances are measured from the previous sample; samples where the character didn't move don't restart the clock, so a lag freeze followed by a burst isn't a teleport.
+- On a strike the player is moved back to the last honest spot (sideways only, velocity zeroed, the client told through `Teleported`). `isTrusted(player)` is false for 3 s after a strike; `Race` checks it before counting a finish. Strikes fade one every `StrikeDecay` seconds; `KickStrikes` (0 = off) kicks.
+- Server moves: `RespawnService.teleport` calls `MovementValidator.expectMove(player, target)`. For `GraceTime` the character may be near its old spot (the move hasn't reached the client) or within `GraceRadius` of the target; landing there resets the check. Anywhere else is still judged.
+- Remotes: every client-to-server remote validates types and is cooled down or rate-limited (`Shared/RateLimiter.luau` for `GetLeaderboards`).
+- `PerfService` publishes `ServerFps` and `ServerAwakeParts` on the MatchState folder and warns after `Config.Performance.LowFpsSamples` slow samples.
+- `Config.Release` holds the version shown on the menu and whether the F3 overlay works in live games.
+
 ## Data, progression and cosmetics (Phase 7)
 - One DataStore record per player (`Config.Data.StoreName`), shape in `Shared/PlayerData.luau`: coins, xp, crowns, stats, owned item ids, equipped item per category, settings, challenges. `PlayerData.reconcile` cleans anything old or broken, so adding a field or item never breaks old saves.
 - `DataService` is the only code that touches the DataStore. Others call `DataService.get(player)` / `DataService.update(player, fn)` and listen to `DataService.Changed(player, key)`.

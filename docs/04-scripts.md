@@ -21,6 +21,8 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `PlayerData.luau` | Saved record shape and `reconcile` for old or broken saves. Unit-tested. |
 | `MatchState.luau` | Names of match phases, player statuses and replicated attributes. |
 | `BotLogic.luau` | Pure bot maths: names, skill, reaction delay, mistakes, route planning, door choice, wander points. Unit-tested. |
+| `MovementCheck.luau` | Pure movement-cheat check: teleport and sustained-speed verdicts, grace for server moves, strikes that fade. Unit-tested. |
+| `RateLimiter.luau` | Token-bucket limiter per player for remotes. Unit-tested. |
 | `TeamLogic.luau` | Team mode maths: team count, dealing players into teams, ranking, the losing team, counter text. Unit-tested. |
 | `BotDirectory.luau` | Reads bots from `ReplicatedStorage.Bots` (client and server): `everyone()`, `isPresent()`. |
 
@@ -31,7 +33,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Services/WorldService.luau` | Gravity, respawn time, collision groups. |
 | `Services/CharacterService.luau` | Character setup on spawn, disables unused Humanoid states, fall-off-map check. |
 | `Services/SurfaceService.luau` | Slippery, Conveyor, Spinner, MovingPlatform, Swinger, Tilter, Hazard tags. |
-| `Services/MovementValidator.luau` | Logs sustained impossible speeds (no punishment yet). |
+| `Services/MovementValidator.luau` | Runs `MovementCheck` on every player 4 times a second; pulls cheaters back, blocks race finishes after a strike, optional kick. `expectMove` before server moves. |
 | `Services/TestArenaBuilder.luau` | Builds the Phase 1 movement test arena at runtime (reached from the lobby practice pad). |
 | `Services/RespawnService.luau` | Checkpoints, fall handling, teleporter pads, `teleport()` used by everything. |
 | `Services/LobbyBuilder.luau` | Builds the lobby (spawn, podium, bounce pads, practice pad). |
@@ -58,7 +60,8 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Services/ProgressionService.luau` | Match rewards, levels, stats, challenges, leaderstats, profile pushes. |
 | `Services/InventoryService.luau` | `ProfileRequest` remote: buy, equip, claim, save settings (all validated). |
 | `Services/AppearanceService.luau` | Dresses characters: colours, part-built hats, trails. |
-| `Services/LeaderboardService.luau` | All-time crowns board and this server's board. |
+| `Services/LeaderboardService.luau` | All-time crowns board and this server's board (requests rate-limited). |
+| `Services/PerfService.luau` | Server FPS and awake-part count on the MatchState folder; warns when slow. |
 | `Services/BotService.luau` | Makes AI bots, gives them a plan each round, runs their brains, removes them after a match. |
 | `Services/MatchmakingService.luau` | Public/private server rules, minimum players, how many bots; owner settings remote. |
 | `Match/Contestants.luau` | Players plus bots: `all`, `fromPart`, `fromCharacter`, `byUserId`, `isBot`, `isPresent`. |
@@ -77,7 +80,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Controllers/MovementController.luau` | Drives the local character each frame; public API for knockback, launch, drift. |
 | `Controllers/SurfaceEffects.luau` | Bouncy, Knockback, WindZone effects on the local character. |
 | `Controllers/CameraController.luau` | Zoom range, raised focus, FOV spring, shake. |
-| `Controllers/DebugHud.luau` | Movement debug overlay. |
+| `Controllers/DebugHud.luau` | Movement debug overlay plus server FPS (F3; Studio only unless `Config.Release.DebugHudInLive`). |
 | `Controllers/MatchHud.luau` | Match banner, timer, qualified counter, big centre messages, feed. |
 | `Controllers/SpectateController.luau` | Spectate panel, switching targets, WATCH button, victory cam. |
 | `Controllers/MenuController.luau` | Main menu, panels (Settings, How to Play, and slots filled by `Ui/Panels`), MENU button, queue pill. |

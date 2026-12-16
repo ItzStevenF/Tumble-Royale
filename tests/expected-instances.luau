@@ -69,4 +69,8 @@ return {
 	{ "ServerScriptService.Server.Maps.ColorClash", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.FoodAvalanche", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.TiltTrouble", "ModuleScript" },
+	-- Phase 10
+	{ "ReplicatedStorage.Shared.MovementCheck", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.RateLimiter", "ModuleScript" },
+	{ "ServerScriptService.Server.Services.PerfService", "ModuleScript" },
 }

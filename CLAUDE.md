@@ -64,6 +64,8 @@ Players and bots: gameplay code must find contestants through `Match/Contestants
 
 Team maps: mode `"Team"`, `final = false`, `minPlayers >= 4`, floor tiles tagged `PaintTile`. Cosmetic sets: give new items a `collection` listed in `Cosmetics.Collections`.
 
+Server moves: anything that moves a character on the server goes through `RespawnService.teleport`, or calls `MovementValidator.expectMove(player, targetPosition)` first, or the movement check pulls the player back. Bump `Config.Release.Version` with each release; publishing and Roblox questionnaires are the owner's to do (`docs/09-release-checklist.md`).
+
 Architecture detail: `docs/02-architecture.md`. Script-by-script reference: `docs/04-scripts.md`.
 
 ## Current status

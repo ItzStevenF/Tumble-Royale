@@ -29,6 +29,7 @@ local Tags = require(ReplicatedStorage.Shared.Tags)
 
 local CharacterService = require(script.Parent.CharacterService)
 local Contestants = require(script.Parent.Parent.Match.Contestants)
+local MovementValidator = require(script.Parent.MovementValidator)
 
 local RespawnService = {}
 
@@ -66,6 +67,8 @@ function RespawnService.teleport(player: Player, cframe: CFrame)
 	if not (character and root) then
 		return
 	end
+	-- Tell the anti-cheat this move is ours (Phase 10).
+	MovementValidator.expectMove(player, cframe.Position)
 	character:PivotTo(cframe + LIFT)
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.AssemblyAngularVelocity = Vector3.zero

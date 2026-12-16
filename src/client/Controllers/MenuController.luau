@@ -57,7 +57,7 @@ local HOW_TO_PLAY = {
 	},
 	{
 		title = "Round types",
-		body = "RACE: reach the finish before the qualifying spots run out.\nSURVIVAL: stay on the stage. Fall off and you're out.\nTHE FINAL: only one player can win it.",
+		body = "RACE: reach the finish before the qualifying spots run out.\nSURVIVAL: stay on the stage. Fall off and you're out.\nTEAM: paint the floor in your team's colour. The team with the fewest tiles is out.\nTHE FINAL: only one player can win it.",
 	},
 	{
 		title = "Tips",
@@ -394,6 +394,18 @@ local function buildMain()
 		Size = UDim2.new(1, -32, 0, 22),
 		Text = "Tumble. Bounce. Be the last one standing.",
 		TextColor3 = C.muted,
+		ZIndex = 3,
+	})
+	-- Build version (Config.Release.Version), bottom right. Handy when
+	-- someone reports a bug.
+	Theme.label(main, {
+		Name = "Version",
+		AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.new(1, -10, 1, -6),
+		Size = UDim2.fromOffset(120, 16),
+		Text = "v" .. Config.Release.Version,
+		TextColor3 = C.muted,
+		TextXAlignment = Enum.TextXAlignment.Right,
 		ZIndex = 3,
 	})
 

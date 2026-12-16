@@ -21,6 +21,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
+local RateLimiter = require(ReplicatedStorage.Shared.RateLimiter)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local DataService = require(script.Parent.DataService)
@@ -126,9 +127,17 @@ end
 
 function LeaderboardService.init()
 	local remote = Remotes.get("GetLeaderboards") :: RemoteFunction
-	remote.OnServerInvoke = function(_player: Player)
+	-- Phase 10: a client spamming this gets an empty answer, not a rebuild.
+	local limiter = RateLimiter.new(1, 4)
+	remote.OnServerInvoke = function(player: Player)
+		if not RateLimiter.allow(limiter, player, os.clock()) then
+			return { allTime = {}, server = {}, throttled = true }
+		end
 		return { allTime = allTime, server = serverBoard() }
 	end
+	Players.PlayerRemoving:Connect(function(player)
+		RateLimiter.forget(limiter, player)
+	end)
 	DataService.Changed:Connect(function(player, data)
 		-- Only crown changes matter; submit skips repeats.
 		if data.crowns ~= lastSubmitted[player.UserId] and data.crowns > 0 then
