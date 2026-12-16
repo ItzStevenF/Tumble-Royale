@@ -476,3 +476,10 @@ Performance and release
 - [ ] The snowman and corner bumpers bounce you off.
 - [ ] Bombs pass on touch, blink faster near the end, and holders are out when time runs out.
 - [ ] Bots chase and flee on the ice and use the belts without getting stuck on the boards.
+
+## New map: Comet Hill (Collection, 2+ contestants)
+- [ ] The hill has three steps you can hop up; eight stars glow across all three rings.
+- [ ] The three short bars on the middle ring and the long bar on the summit knock you over and can be jumped.
+- [ ] Grabbing 7 stars qualifies you; time up ranks the rest by stars.
+- [ ] The comet and its tail hang far overhead and never get in the way.
+- [ ] Bots climb the steps to reach stars and don't stall at a step edge.

@@ -66,6 +66,9 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Comet Hill
+1. **Not playtested.** Goal 7 with 8 stars out at once is a guess for 2 to 24 players. Watch whether the summit stars are too hard to grab under the long sweeper.
+2. **Bots hop up the 2-stud steps** with their usual "something ahead, jump" reflex; check they don't stall at a step edge.
 Frosty Fuse
 1. **Not playtested.** Ice plus fast belts may make chasing too hard; if holders can never catch anyone, lower `BELT_SPEED` or take the `Slippery` tag off the rink.
 2. **Bots on ice** steer the same way as on normal floor and will overshoot turns, which is fair (players do too) but may look clumsy.

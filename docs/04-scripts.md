@@ -62,6 +62,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/StarCatcher.luau` | Star Catcher: Collection on floating islands joined by bridges, with high ledges and a sweeper. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
+| `Maps/CometHill.luau` | Comet Hill: Collection on a stepped round hill with sweepers on the upper rings. |
 | `Maps/FrostyFuse.luau` | Frosty Fuse: Hot Bomb on a slippery ice rink with a loop of conveyor belts. |
 | `Maps/CrownCarousel.luau` | Crown Carousel: Crown mode on a cloud fairground with a carousel, four stands and four short sweepers. |
 | `Maps/SplashSquare.luau` | Splash Square: Team mode on a round square of paving stones, with street rollers and a fountain bumper. |
