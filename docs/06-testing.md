@@ -454,3 +454,11 @@ Performance and release
 - [ ] When time runs out, the rest of the places go to whoever has the most stars; anyone with none is out.
 - [ ] Falling off respawns you on the centre island and you keep your stars.
 - [ ] Bots go for stars, cross the bridges rather than walking off the edge, and weaker bots are slower to notice stars.
+
+## New map: Splash Square (Team mode, 4+ contestants; add bots)
+- [ ] It comes up as a normal round with 4+ contestants, never as the final.
+- [ ] The floor is a round square of stones; running over a stone paints it your team's colour, and the counter updates.
+- [ ] The four yellow rollers move back and forth in their lanes and knock you aside without killing you; they never reach the spawn ring.
+- [ ] The fountain in the middle bounces you off.
+- [ ] Falling off respawns you at your spawn; when time runs out the team with the fewest stones is out.
+- [ ] Bots wander, paint and mostly get out of the rollers' way.

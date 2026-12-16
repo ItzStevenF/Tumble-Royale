@@ -99,4 +99,5 @@ return {
 	{ "ReplicatedStorage.Shared.CollectLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Collect", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.StarCatcher", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.SplashSquare", "ModuleScript" },
 }
