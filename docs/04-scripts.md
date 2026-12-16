@@ -77,6 +77,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/BakeryBustle.luau` | Bakery Bustle: Race with a backward conveyor and rolling pins, cake-tier stairs under a sweeper, an oven wall with doorways, a downhill conveyor and donut bumpers. |
 | `Maps/CrystalQuarry.luau` | Crystal Quarry: Team (collect objective) in a quarry with raised ledges and steps, two no-collide mine carts and crystal bumpers. |
 | `Maps/PendulumPier.luau` | Pendulum Pier: Survival on a pier with five pendulum hammers; start() drops the outer plank columns in pairs at 20, 38 and 56 s. |
 | `Maps/SkyGarden.luau` | Sky Garden: Hot Bomb on floating islands joined by short jumps and stepping stones (`botHopGaps`); no wall, falls respawn. |

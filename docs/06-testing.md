@@ -719,3 +719,12 @@ Performance and release
 - [ ] The crystal clusters bump you; the rock walls keep everyone in.
 - [ ] Nobody spawns in a cart's path or inside a cluster.
 - [ ] Bots grab crystals, use the steps to reach the ledges, and get bumped by carts like players.
+
+## New map: Bakery Bustle (race)
+- [ ] The dough belt pushes you back toward the start; you can still run forward at full speed.
+- [ ] The rolling pins slide across the belt, knock you, and never jam or leave the belt.
+- [ ] Each cake tier is one hop; the baker's paddle turns over the top tiers without touching them.
+- [ ] All three oven doorways are wide and tall enough to run through.
+- [ ] Checkpoint 1 (z 62) and checkpoint 2 (z 110) both work; falling respawns you at the last one.
+- [ ] The cooling slide speeds you downhill; the donuts bump you; the finish counts.
+- [ ] Bots run the belt, climb the tiers, use a doorway and finish.
