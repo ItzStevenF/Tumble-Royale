@@ -135,6 +135,7 @@ return {
 	{ "ServerScriptService.Server.Maps.DodgemDerby", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.PillowFort", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.OrchardRush", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.SkyGarden", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.MeteorLogic", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.StatueLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.GameModes.Freeze", "ModuleScript" },

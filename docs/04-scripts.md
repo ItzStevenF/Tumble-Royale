@@ -77,6 +77,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/SkyGarden.luau` | Sky Garden: Hot Bomb on floating islands joined by short jumps and stepping stones (`botHopGaps`); no wall, falls respawn. |
 | `Maps/OrchardRush.luau` | Orchard Rush: Collection in an orchard; apples by the trees, on a stepped haystack and in the corners; two no-collide barrels roll the edge lanes. |
 | `Maps/PillowFort.luau` | Pillow Fort: Crown in a giant bedroom; spots on the bed, couch, inside a pillow fort, the rug and the floor; pillow sweeper and toy car. |
 | `Maps/DodgemDerby.luau` | Dodgem Derby: Pad Grab on a dodgem floor; a grid of pads with bumper cars (no-collide knockback) running the lanes. |

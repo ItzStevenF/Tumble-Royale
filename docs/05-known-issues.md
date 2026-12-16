@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Sky Garden
+1. **Not playtested.** It's the only Hot Bomb map with no wall. Gaps are 5 studs (centre) and about 3 studs (stepping stones); if too many people fall, shrink `OUTER_RADIUS` or `STONE_RADIUS`.
+2. **A fall respawns you on a spawn island and you keep your bomb** (Bomb:onFall). If falling turns out to be a good way to escape a chaser, that's worth a rethink in Bomb.luau.
+3. **Bots wander toward points over the gaps** (same as Lily Lagoon) and rely on `botHopGaps` to jump. Watch for bots that keep falling.
 Orchard Rush
 1. **Not playtested.** Tree tops are no-collide, so you can see apples under them from above but the camera may sit inside the leaves near a tree. If that's annoying, make the leaves more transparent.
 2. **Barrels knock you back by overlap** (Force 40, Up 16) and never collide, so they can't jam on the fence or trees.

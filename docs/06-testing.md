@@ -695,3 +695,11 @@ Performance and release
 - [ ] Both barrels roll smoothly along their lanes, knock you back, and never jam.
 - [ ] Nobody spawns inside the haystack or a tree; the fence keeps everyone in.
 - [ ] Bots collect apples, climb the haystack a tier at a time, and get bumped by barrels like players.
+
+## New map: Sky Garden (Hot Bomb)
+- [ ] Every gap (centre to outer island, island to stepping stone) can be jumped from a run; none can be walked.
+- [ ] Falling into the clouds puts you back on an outer island, still holding your bomb if you had one.
+- [ ] The rake turns on the centre island, knocks you, and never jams.
+- [ ] Bombs pass on touch as in Bomb Bowl, including mid-jump.
+- [ ] Nobody spawns over a gap.
+- [ ] Bots chase and flee across the islands, jump the gaps, and don't fall far more often than players.

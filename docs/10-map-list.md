@@ -62,7 +62,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Lighthouse Isle | `Maps/LighthouseIsle.luau` | no | 2 | 0.9 | 120 |
 | Pillow Fort | `Maps/PillowFort.luau` | no | 2 | 0.9 | 120 |
 
-## Hot Bomb (4)
+## Hot Bomb (5)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
@@ -70,6 +70,7 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Boombox Ballroom | `Maps/BoomboxBallroom.luau` | no | 4 | 0.9 | 60 |
 | Frosty Fuse | `Maps/FrostyFuse.luau` | no | 4 | 1 | 60 |
 | Seesaw Showdown | `Maps/SeesawShowdown.luau` | no | 4 | 0.9 | 60 |
+| Sky Garden | `Maps/SkyGarden.luau` | no | 4 | 0.9 | 60 |
 
 ## Collection (5)
 
@@ -98,4 +99,4 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 54 maps.
+Total: 55 maps.
