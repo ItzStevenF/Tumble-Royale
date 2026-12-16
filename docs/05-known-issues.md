@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Bubble Bath Bash
+1. **Not playtested.** Slide friction 0.15, sponge bounce 42, bubble gravity 0.45 and the plug speeds are guesses. If the slide is too fast to steer round the ducks, raise `Friction` on `SoapSlide`.
+2. **Sponge Steps**: each bounce carries you about one row. If players keep landing in the gaps, lower `SPONGE_POWER` or move the rows closer (`SPONGE_ROWS`).
+3. **Bobbing bubble pads** use `MovingPlatform` with Axis "X", because a flat cylinder's own X axis points up. Check pads 2 and 4 move up and down, not sideways.
+4. **Bots** jump the bubble gaps with their low-gravity reach; watch for bots that miss a bobbing pad every time.
 Shade Shift
 1. **Not playtested.** Countdown (5 s down to 2.5 s), 2.5 s drop and colours in play (3 rising to 6) are guesses. Watch that the last calls are hard but fair.
 2. **Colour-blind players**: the board writes the colour's name too, but the tiles only show colour. If testers struggle, add a small symbol per colour on each tile.

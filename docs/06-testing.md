@@ -513,3 +513,12 @@ Performance and release
 - [ ] After about 2.5 s the floor comes back white ("GET READY"), then the next call starts.
 - [ ] Countdowns get shorter and more colours appear as the round goes on; there is always at least a few tiles of the called colour.
 - [ ] Bots move onto the called colour (slower bots sometimes too late).
+
+## New map: Bubble Bath Bash (race)
+- [ ] The soap ramp is slippery; the three rubber ducks knock you aside, and the side rails keep most people on.
+- [ ] Landing on a sponge bounces you up; you can bounce row to row to the second soap dish (checkpoint 1).
+- [ ] Inside the bubble column you fall slowly and jump far; pads 2 and 4 bob up and down.
+- [ ] Checkpoint 2 on the faucet ledge works after a fall.
+- [ ] The plug turns slowly and the soap bar sweeps the other way; you can cross it to the tub rim and the finish.
+- [ ] Falling in the bath water sends you back to your last checkpoint.
+- [ ] Bots finish the course at different speeds, sometimes falling off a sponge or a bubble pad.

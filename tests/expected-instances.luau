@@ -111,4 +111,5 @@ return {
 	{ "ServerScriptService.Server.Maps.RaftRiot", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.ShadeLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.ShadeShift", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.BubbleBathBash", "ModuleScript" },
 }
