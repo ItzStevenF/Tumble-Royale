@@ -18,6 +18,9 @@
 	Hazard              (none) touching it eliminates/kills  server
 	Swinger             Amplitude (deg), Period (s), Phase,  server
 	                    Axis ("X"|"Z", hinge axis)
+	Tilter              Amplitude (deg), Period (s), Phase,  server
+	                    Axis ("X"|"Z"); rocks about its centre
+	PaintTile           (none) floor tile Team mode paints    server (Team mode)
 	Checkpoint          Order (number, higher = further)     server
 	Finish              (none) race finish volume            server (Race mode)
 	Teleporter          Destination (Vector3),               server
@@ -27,7 +30,7 @@
 	BreakableDoor       (none) bursts open when a contestant  server
 	                    runs into it; untagged doors stay shut
 
-	Spinner, MovingPlatform and Swinger parts must be UNANCHORED. The server drives
+	Spinner, MovingPlatform, Swinger and Tilter parts must be UNANCHORED. The server drives
 	them with physics constraints so standing characters ride along
 	correctly. Everything else can be anchored.
 ]]
@@ -42,6 +45,8 @@ local Tags = {
 	Knockback = "Knockback",
 	Hazard = "Hazard",
 	Swinger = "Swinger",
+	Tilter = "Tilter",
+	PaintTile = "PaintTile",
 	Checkpoint = "Checkpoint",
 	Finish = "Finish",
 	Teleporter = "Teleporter",

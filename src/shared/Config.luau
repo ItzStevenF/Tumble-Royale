@@ -119,6 +119,11 @@ Config.Surfaces = {
 		DefaultPeriod = 3, -- seconds for a full swing there and back
 		Torque = 1e9,
 	},
+	Tilter = {
+		DefaultAmplitude = 14, -- degrees either side of level
+		DefaultPeriod = 4,
+		Torque = 1e9,
+	},
 	Crumble = {
 		DefaultDelay = 0.55, -- seconds a tile shakes before it drops
 		DefaultRespawn = 0, -- 0 = gone for the rest of the round

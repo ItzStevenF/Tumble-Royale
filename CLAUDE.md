@@ -60,7 +60,9 @@ Client controllers: modules with `init(...)`, wired in `src/client/init.client.l
 
 Saved data: only `Services/DataService.luau` touches DataStores; everyone else uses `DataService.get/update`. Cosmetic ids are saved in player data, so never rename or reuse one. New saved fields go in `Shared/PlayerData.luau` (`new` and `reconcile`) with a test.
 
-Players and bots: gameplay code must find contestants through `Match/Contestants.luau` (never `Players:GetPlayers()` / `GetPlayerFromCharacter` alone), or bots will be ignored. Code that saves data or fires a remote to someone must skip bots (`Contestants.isBot`). Bots must stay fair: only `Humanoid:Move` and jump, no reading hidden map data (like which doors are real). New maps should add a `botRoute` (race) or `botArea` (survival).
+Players and bots: gameplay code must find contestants through `Match/Contestants.luau` (never `Players:GetPlayers()` / `GetPlayerFromCharacter` alone), or bots will be ignored. Code that saves data or fires a remote to someone must skip bots (`Contestants.isBot`). Bots must stay fair: only `Humanoid:Move` and jump, no reading hidden map data (like which doors are real). New maps should add a `botRoute` (race) or `botArea` (survival or team).
+
+Team maps: mode `"Team"`, `final = false`, `minPlayers >= 4`, floor tiles tagged `PaintTile`. Cosmetic sets: give new items a `collection` listed in `Cosmetics.Collections`.
 
 Architecture detail: `docs/02-architecture.md`. Script-by-script reference: `docs/04-scripts.md`.
 

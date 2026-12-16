@@ -13,6 +13,8 @@ How to tag: select a part > Properties > Tags > add the tag name exactly. Attrib
 | `Spinner` | part, or model with PrimaryPart | `Speed` (1.2 rad/s), `Axis` (`"Y"`) | Must be **unanchored**; model parts welded to PrimaryPart. Spins around its own centre. |
 | `MovingPlatform` | part, or model with PrimaryPart | `Axis` (`"X"`), `Travel` (24), `Period` (5), `Phase` (0..1) | Must be **unanchored**. Moves back and forth around where it was placed. |
 | `Swinger` | arm part, or model with PrimaryPart (the arm) | `Amplitude` (60 degrees), `Period` (3 s), `Phase` (0..1), `Axis` (`"X"`) | Must be **unanchored**. Swings like a pendulum around the TOP centre of the arm, around the arm's local `Axis`. Weld the head to the arm and tag the head `Knockback`. |
+| `Tilter` | platform part, or model with PrimaryPart | `Amplitude` (14 degrees), `Period` (4 s), `Phase` (0..1), `Axis` (`"X"`) | Must be **unanchored**. Rocks either side of level around its CENTRE. `Axis` `"X"` dips front and back; `"Z"` rolls side to side. |
+| `PaintTile` | floor tile | - | Team mode: running over it paints it your team's colour. Anchored. |
 | `Knockback` | obstacle part | `Force` (60), `Up` (22) | Knocks players away on touch; combine with Spinner for sweepers. |
 | `Hazard` | lava/slime/kill floor | - | Touching it counts as a fall: back to your checkpoint (survival modes may eliminate instead). |
 | `Checkpoint` | invisible strip or pad | `Order` (0) | Saves your respawn point. Higher Order = further along; you never go back. |

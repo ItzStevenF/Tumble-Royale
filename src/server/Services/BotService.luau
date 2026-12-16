@@ -15,7 +15,7 @@
 
 	Plans come from the map definition:
 	  def.botRoute   race maps: points toward +Z (see Shared/BotLogic)
-	  def.botArea    survival maps: { x, z, radius, margin }
+	  def.botArea    survival and team maps: { x, z, radius, margin }
 	  def.botKeepMoving  survival maps where standing still is deadly
 	A map without them still works: race bots head for the Finish part,
 	survival bots wander around the spawns.
@@ -238,7 +238,9 @@ function BotService.startRound(loaded: any, def: any)
 	for _, entry in entries do
 		local bot = entry.bot
 		if bot:GetAttribute(Attr.Status) == Status.Contestant then
-			if def.mode == "Survival" then
+			-- Survival and Team rounds (or any map with an area and no route)
+			-- wander; everything else races.
+			if def.mode == "Survival" or def.mode == "Team" or (def.botArea and not def.botRoute) then
 				entry.brain:setPlan(survivePlan(loaded, def))
 			else
 				entry.brain:setPlan(racePlan(loaded, def, bot.profile))

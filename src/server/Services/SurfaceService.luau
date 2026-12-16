@@ -11,6 +11,7 @@
 	  MovingPlatform  unanchored part/model moved back and forth by physics
 	  Hazard          touching it reports a fall (CharacterService.reportFall)
 	  Swinger         unanchored arm swung like a pendulum around its top end
+	  Tilter          unanchored platform rocking about its centre (see-saw)
 
 	Why physics constraints instead of tweening CFrame?
 	A Humanoid only rides a platform whose movement the physics engine
@@ -252,27 +253,29 @@ end
 type SwingerData = { part: BasePart, hinge: HingeConstraint, amplitude: number, period: number, phase: number }
 local swingers: { SwingerData } = {}
 
-local function setupSwinger(instance: Instance)
+-- Shared by Swinger (pivot at the top of the part) and Tilter (pivot at
+-- the centre). Both are a servo hinge whose target angle follows a sine.
+local function setupRocker(instance: Instance, kind: string, defaults: { [string]: number }, atTop: boolean)
 	local part = rootPartOf(instance)
 	if not part then
-		warn("[SurfaceService] Swinger needs a BasePart or a Model with PrimaryPart:", instance:GetFullName())
+		warn("[SurfaceService]", kind, "needs a BasePart or a Model with PrimaryPart:", instance:GetFullName())
 		return
 	end
 	if part.Anchored then
-		warn("[SurfaceService] Swinger must be unanchored:", part:GetFullName())
+		warn("[SurfaceService]", kind, "must be unanchored:", part:GetFullName())
 		return
 	end
-	local amplitude = instance:GetAttribute("Amplitude") or cfg.Swinger.DefaultAmplitude -- degrees
-	local period = instance:GetAttribute("Period") or cfg.Swinger.DefaultPeriod
+	local amplitude = instance:GetAttribute("Amplitude") or defaults.DefaultAmplitude -- degrees
+	local period = instance:GetAttribute("Period") or defaults.DefaultPeriod
 	local phase = instance:GetAttribute("Phase") or 0
 
-	local top = part.CFrame * CFrame.new(0, part.Size.Y / 2, 0)
+	local centre = if atTop then part.CFrame * CFrame.new(0, part.Size.Y / 2, 0) else part.CFrame
 	local x = part.CFrame:VectorToWorldSpace(axisVector(instance:GetAttribute("Axis") or "X")).Unit
 	local ref = if math.abs(x.Y) < 0.9 then Vector3.yAxis else Vector3.xAxis
 	local y = (ref - x * ref:Dot(x)).Unit
-	local pivot = CFrame.fromMatrix(top.Position, x, y, x:Cross(y))
+	local pivot = CFrame.fromMatrix(centre.Position, x, y, x:Cross(y))
 
-	local anchor = makeAnchor("SwingerPivot", pivot, instance.Parent or workspace)
+	local anchor = makeAnchor(kind .. "Pivot", pivot, instance.Parent or workspace)
 	local a0 = Instance.new("Attachment")
 	a0.Name = "SwingerA0"
 	a0.Parent = anchor
@@ -286,7 +289,7 @@ local function setupSwinger(instance: Instance)
 	hinge.ActuatorType = Enum.ActuatorType.Servo
 	-- Peak speed of a sine swing is amplitude * 2pi / period; allow double.
 	hinge.AngularSpeed = math.rad(amplitude) * 2 * math.pi / period * 2
-	hinge.ServoMaxTorque = cfg.Swinger.Torque
+	hinge.ServoMaxTorque = defaults.Torque
 	hinge.TargetAngle = 0
 	hinge.Attachment0 = a0
 	hinge.Attachment1 = a1
@@ -294,6 +297,18 @@ local function setupSwinger(instance: Instance)
 
 	keepServerOwned(part)
 	table.insert(swingers, { part = part, hinge = hinge, amplitude = amplitude, period = period, phase = phase })
+end
+
+local function setupSwinger(instance: Instance)
+	setupRocker(instance, "Swinger", cfg.Swinger, true)
+end
+
+--------------------------------------------------------------------------
+-- Tilter (see-saw / balance platform). Pivot at the part's CENTRE, rocking
+-- gently either side of level. Shares the swinger update loop.
+--------------------------------------------------------------------------
+local function setupTilter(instance: Instance)
+	setupRocker(instance, "Tilter", cfg.Tilter, false)
 end
 
 local function updateSwingers()
@@ -345,6 +360,7 @@ local HANDLERS: { [string]: (Instance) -> () } = {
 	[Tags.MovingPlatform] = setupMovingPlatform,
 	[Tags.Hazard] = setupHazard,
 	[Tags.Swinger] = setupSwinger,
+	[Tags.Tilter] = setupTilter,
 }
 
 local done: { [string]: { [Instance]: boolean } } = {}

@@ -138,6 +138,40 @@ local HAT_BUILDERS: { [string]: (Model, BasePart, Color3) -> () } = {
 			ball(m, h, 0.28, Vector3.new(math.cos(a) * 0.7, 0.8, math.sin(a) * 0.7), c, Enum.Material.Neon)
 		end
 	end,
+	-- Phase 9 collections ---------------------------------------------------
+	cupcake = function(m, h, c)
+		-- Paper case, swirl of frosting, a cherry and a few sprinkles.
+		disc(m, h, 0.5, 1.45, 0.25, Color3.fromRGB(150, 200, 255))
+		ball(m, h, 1.55, Vector3.new(0, 0.7, 0), c)
+		ball(m, h, 0.95, Vector3.new(0, 1.2, 0), c)
+		ball(m, h, 0.42, Vector3.new(0, 1.7, 0), Color3.fromRGB(220, 30, 60))
+		for i, color in { Color3.fromRGB(255, 230, 90), Color3.fromRGB(120, 220, 255), Color3.fromRGB(150, 240, 140) } do
+			local a = i * 2.1
+			ball(m, h, 0.16, Vector3.new(math.cos(a) * 0.55, 1.05, math.sin(a) * 0.55), color)
+		end
+	end,
+	snackstack = function(m, h, c)
+		-- A stacked sandwich: bun, leaf, filling, cheese slice (item colour), bun.
+		local bun = Color3.fromRGB(220, 160, 80)
+		disc(m, h, 0.3, 1.55, 0.18, bun)
+		disc(m, h, 0.14, 1.7, 0.4, Color3.fromRGB(110, 200, 80))
+		disc(m, h, 0.3, 1.55, 0.6, Color3.fromRGB(120, 70, 45))
+		piece(m, h, Enum.PartType.Block, Vector3.new(1.55, 0.1, 1.55), CFrame.new(0, 0.8, 0) * CFrame.Angles(0, math.rad(45), 0), c)
+		piece(m, h, Enum.PartType.Ball, Vector3.new(1.6, 0.8, 1.6), CFrame.new(0, 1.05, 0), bun)
+	end,
+	visor = function(m, h, c)
+		-- A band round the head with a brim at the front.
+		disc(m, h, 0.28, 1.55, 0.3, c)
+		piece(m, h, Enum.PartType.Block, Vector3.new(1.3, 0.08, 0.75), CFrame.new(0, 0.2, -0.95) * CFrame.Angles(math.rad(-12), 0, 0), c)
+		disc(m, h, 0.3, 1.5, 0.3, WHITE)
+	end,
+	pennant = function(m, h, c)
+		-- A round cap with a little flag on a pole.
+		ball(m, h, 1.5, Vector3.new(0, 0, 0), c)
+		piece(m, h, Enum.PartType.Block, Vector3.new(0.8, 0.08, 0.5), CFrame.new(0, 0.05, -0.75), c)
+		piece(m, h, Enum.PartType.Cylinder, Vector3.new(1.3, 0.08, 0.08), CFrame.new(0.35, 1.25, 0) * CFrame.Angles(0, 0, math.rad(90)), WHITE)
+		piece(m, h, Enum.PartType.Wedge, Vector3.new(0.06, 0.45, 0.8), CFrame.new(0.35, 1.65, -0.42), Color3.fromRGB(255, 205, 60))
+	end,
 	tophat = function(m, h, c)
 		disc(m, h, 0.12, 1.9, 0.08, c)
 		disc(m, h, 1.3, 1.2, 0.8, c)

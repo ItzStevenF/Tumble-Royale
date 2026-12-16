@@ -2,7 +2,7 @@
 
 An original party battle royale for Roblox: up to 24 wobbly contestants race and survive through random rounds until one champion is left.
 
-**Status:** Phases 1-8 (movement and camera; lobby, rounds and qualification; Spin City; Last Tile, Slime Escape, Door Disaster, Jump Frenzy and Survival mode; spectating, placement and the championship; menus, loading screen, settings and the PLAY queue; saved progress, levels, coins, cosmetics shop, challenges and leaderboards; AI contestants and private-server matchmaking) are written and build-checked but **not yet tested in Roblox Studio**. See `docs/03-roadmap.md`.
+**Status:** Phases 1-9 (movement and camera; lobby, rounds and qualification; Spin City; Last Tile, Slime Escape, Door Disaster, Jump Frenzy and Survival mode; spectating, placement and the championship; menus, loading screen, settings and the PLAY queue; saved progress, levels, coins, cosmetics shop, challenges and leaderboards; AI contestants and private-server matchmaking; Team mode with Color Clash, Food Avalanche, Tilt Trouble and two cosmetic collections) are written and build-checked but **not yet tested in Roblox Studio**. See `docs/03-roadmap.md`.
 
 ## Quick start (Mac)
 ```bash

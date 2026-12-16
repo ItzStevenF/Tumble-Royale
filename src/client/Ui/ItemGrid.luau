@@ -120,6 +120,17 @@ function ItemGrid.create(container: Frame, opts: { [string]: any }, getProfile: 
 					Text = item.name,
 					ZIndex = 4,
 				})
+				if item.collection then
+					-- Collection badge (Phase 9), top-left of the tile.
+					Theme.label(tile, {
+						Position = UDim2.fromOffset(4, 2),
+						Size = UDim2.new(1, -8, 0, 12),
+						Text = string.upper(Cosmetics.collectionName(item)),
+						TextColor3 = C.accent,
+						TextXAlignment = Enum.TextXAlignment.Left,
+						ZIndex = 5,
+					})
+				end
 				local caption, color = opts.caption(item, profile)
 				Theme.label(tile, {
 					Position = UDim2.fromOffset(4, 82),

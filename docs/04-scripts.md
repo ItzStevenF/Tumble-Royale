@@ -14,13 +14,14 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Signal.luau` | Tiny in-process event object. |
 | `MatchRules.luau` | Round plan (24>16>10>5>1, scaled to any count) and qualify targets. Unit-tested. |
 | `MapRotation.luau` | Picks the next map (fits players, final vs normal round, avoids repeats, weights). Unit-tested. |
-| `Cosmetics.luau` | Every cosmetic item (colours, hats, trails, victory bursts), prices, levels, `canBuy`. |
+| `Cosmetics.luau` | Every cosmetic item (colours, hats, trails, victory bursts), prices, levels, collections, `canBuy`. Rules unit-tested. |
 | `Progression.luau` | Level curve and match rewards. Unit-tested. |
 | `Challenges.luau` | Daily and weekly challenge pools, picking, progress, claiming. Unit-tested. |
 | `SettingsSchema.luau` | Player settings definitions shared by client and server. |
 | `PlayerData.luau` | Saved record shape and `reconcile` for old or broken saves. Unit-tested. |
 | `MatchState.luau` | Names of match phases, player statuses and replicated attributes. |
 | `BotLogic.luau` | Pure bot maths: names, skill, reaction delay, mistakes, route planning, door choice, wander points. Unit-tested. |
+| `TeamLogic.luau` | Team mode maths: team count, dealing players into teams, ranking, the losing team, counter text. Unit-tested. |
 | `BotDirectory.luau` | Reads bots from `ReplicatedStorage.Bots` (client and server): `everyone()`, `isPresent()`. |
 
 ## Server (`src/server` -> ServerScriptService.Server)
@@ -29,7 +30,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `init.server.luau` | Boots services in order. |
 | `Services/WorldService.luau` | Gravity, respawn time, collision groups. |
 | `Services/CharacterService.luau` | Character setup on spawn, disables unused Humanoid states, fall-off-map check. |
-| `Services/SurfaceService.luau` | Slippery, Conveyor, Spinner, MovingPlatform, Swinger, Hazard tags. |
+| `Services/SurfaceService.luau` | Slippery, Conveyor, Spinner, MovingPlatform, Swinger, Tilter, Hazard tags. |
 | `Services/MovementValidator.luau` | Logs sustained impossible speeds (no punishment yet). |
 | `Services/TestArenaBuilder.luau` | Builds the Phase 1 movement test arena at runtime (reached from the lobby practice pad). |
 | `Services/RespawnService.luau` | Checkpoints, fall handling, teleporter pads, `teleport()` used by everything. |
@@ -45,6 +46,10 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/SlimeEscape.luau` | Slime Escape: race up away from rising slime; falls knock you out. |
 | `Maps/DoorDisaster.luau` | Door Disaster: race through walls of real and fake doors. |
 | `Maps/JumpFrenzy.luau` | Jump Frenzy: survival on a round stage with two speeding beams. |
+| `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
+| `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
+| `Maps/FoodAvalanche.luau` | Food Avalanche: race up a hill while giant food rolls down (Phase 9). |
+| `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
 | `GameModes/Survival.luau` | Survival: falls knock you out; last N standing qualify. |
 | `Services/BreakablesService.luau` | `Crumble` tiles and `BreakableDoor` doors (server-side detection). |
 | `Services/CelebrationService.luau` | Champion crown, confetti, knockout "poof". |

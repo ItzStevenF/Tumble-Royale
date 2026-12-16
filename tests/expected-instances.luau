@@ -63,4 +63,10 @@ return {
 	{ "ServerScriptService.Server.Services.BotService", "ModuleScript" },
 	{ "ServerScriptService.Server.Services.MatchmakingService", "ModuleScript" },
 	{ "StarterPlayer.StarterPlayerScripts.Client.Ui.Panels.Friends", "ModuleScript" },
+	-- Phase 9
+	{ "ReplicatedStorage.Shared.TeamLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes.Team", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.ColorClash", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.FoodAvalanche", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.TiltTrouble", "ModuleScript" },
 }

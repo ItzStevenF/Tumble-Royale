@@ -16,6 +16,11 @@
 	  Trail    a coloured trail behind you while you run
 	  Victory  the burst that plays when you qualify
 
+	Collections (Phase 9): themed sets of items across categories. An item
+	names its set with `collection`; items without one are "Classic". The
+	shop shows the set name on each tile. A new collection is a row in
+	Cosmetics.Collections plus items that name it.
+
 	Adding an item: add a row below with a new unique id. price 0 means
 	everyone owns it from the start. Never reuse or rename an id once the
 	game is live: saved data refers to items by id.
@@ -31,11 +36,18 @@ export type Item = {
 	color: Color3?,
 	colors: { Color3 }?,
 	style: string?,
+	collection: string?, -- id in Cosmetics.Collections; nil = "Classic"
 }
 
 local Cosmetics = {}
 
 Cosmetics.Categories = { "Color", "Accent", "Hat", "Trail", "Victory" }
+
+Cosmetics.Collections = {
+	{ id = "Classic", name = "Classic" },
+	{ id = "SnackPack", name = "Snack Pack" },
+	{ id = "TeamSpirit", name = "Team Spirit" },
+}
 
 Cosmetics.CategoryNames = {
 	Color = "Body colour",
@@ -93,6 +105,22 @@ local ITEMS: { Item } = {
 	{ id = "victory_confetti", name = "Confetti Pop", category = "Victory", price = 150, level = 1, rarity = "Common", colors = { rgb(255, 120, 200), rgb(255, 215, 90), rgb(120, 220, 255) } },
 	{ id = "victory_stars", name = "Star Burst", category = "Victory", price = 250, level = 3, rarity = "Rare", colors = { rgb(255, 240, 120), rgb(255, 200, 40) } },
 	{ id = "victory_gold", name = "Gold Shower", category = "Victory", price = 400, level = 8, rarity = "Legendary", colors = { rgb(255, 215, 60), rgb(255, 170, 20) } },
+
+	-- Snack Pack collection (Phase 9) -----------------------------------------
+	{ id = "color_berry", name = "Berry Smoothie", category = "Color", price = 140, level = 3, rarity = "Rare", color = rgb(170, 60, 140), collection = "SnackPack" },
+	{ id = "accent_mustard", name = "Mustard", category = "Accent", price = 80, level = 2, rarity = "Common", color = rgb(225, 180, 40), collection = "SnackPack" },
+	{ id = "hat_cupcake", name = "Cupcake Cap", category = "Hat", price = 260, level = 4, rarity = "Epic", style = "cupcake", color = rgb(255, 170, 210), collection = "SnackPack" },
+	{ id = "hat_snackstack", name = "Snack Stack", category = "Hat", price = 280, level = 5, rarity = "Epic", style = "snackstack", color = rgb(255, 205, 60), collection = "SnackPack" },
+	{ id = "trail_sprinkles", name = "Sprinkles", category = "Trail", price = 220, level = 3, rarity = "Rare", colors = { rgb(255, 120, 180), rgb(120, 220, 255), rgb(255, 230, 90), rgb(150, 240, 140) }, collection = "SnackPack" },
+	{ id = "victory_popcorn", name = "Popcorn Pop", category = "Victory", price = 200, level = 2, rarity = "Rare", colors = { rgb(255, 250, 225), rgb(255, 220, 110) }, collection = "SnackPack" },
+
+	-- Team Spirit collection (Phase 9) ------------------------------------------
+	{ id = "color_coral", name = "Coral", category = "Color", price = 100, level = 2, rarity = "Common", color = rgb(255, 110, 120), collection = "TeamSpirit" },
+	{ id = "accent_skystripe", name = "Sky Stripe", category = "Accent", price = 100, level = 2, rarity = "Common", color = rgb(90, 170, 255), collection = "TeamSpirit" },
+	{ id = "hat_visor", name = "Sun Visor", category = "Hat", price = 140, level = 2, rarity = "Common", style = "visor", color = rgb(130, 230, 90), collection = "TeamSpirit" },
+	{ id = "hat_pennant", name = "Pennant Cap", category = "Hat", price = 200, level = 3, rarity = "Rare", style = "pennant", color = rgb(90, 170, 255), collection = "TeamSpirit" },
+	{ id = "trail_teamcolors", name = "Team Colours", category = "Trail", price = 260, level = 4, rarity = "Rare", colors = { rgb(255, 110, 120), rgb(90, 170, 255), rgb(130, 230, 90), rgb(255, 205, 60) }, collection = "TeamSpirit" },
+	{ id = "victory_fireworks", name = "Fireworks", category = "Victory", price = 350, level = 6, rarity = "Epic", colors = { rgb(255, 110, 120), rgb(90, 170, 255), rgb(255, 255, 255) }, collection = "TeamSpirit" },
 }
 
 Cosmetics.Defaults = {
@@ -118,6 +146,27 @@ end
 
 function Cosmetics.get(id: string): Item?
 	return byId[id]
+end
+
+-- Display name of an item's collection ("Classic" when it has none).
+function Cosmetics.collectionName(item: Item): string
+	for _, c in Cosmetics.Collections do
+		if c.id == (item.collection or "Classic") then
+			return c.name
+		end
+	end
+	return "Classic"
+end
+
+-- Items in a collection, catalogue order. "Classic" = items with none.
+function Cosmetics.byCollection(id: string): { Item }
+	local out = {}
+	for _, item in ITEMS do
+		if (item.collection or "Classic") == id then
+			table.insert(out, item)
+		end
+	end
+	return out
 end
 
 function Cosmetics.all(): { Item }

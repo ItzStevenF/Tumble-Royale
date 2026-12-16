@@ -30,6 +30,15 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
 7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.
 
+## Phase 9
+1. **Team sizes vs the round plan.** One whole team goes out, so a team round can let a few more or fewer through than planned (24 players: 3 teams of 8, so 16 go through, as planned; odd counts drift). Later rounds adapt, but check the match still ends with one champion.
+2. **Painting is checked 6 to 7 times a second** with a short raycast under each contestant. Fast runners can skip a tile now and then. Tiles under a jumping player are painted when they land.
+3. **Highlights.** Each contestant gets a `Highlight` for their team colour. Roblox only draws about 31 highlights at once; with 24 contestants that's fine, but don't add highlights elsewhere during team rounds.
+4. **Bots paint by wandering.** In Color Clash bots roam the floor and paint where they walk; they don't hunt for the other team's tiles.
+5. **Food Avalanche physics.** Food rolls under normal physics, so how fast it goes and where it bounces depends on the hill and crates. It may bounce over the side rails or bunch up behind a crate; tune `PUSH_SPEED`, sizes and the drop rate at the top of the file. Players walking into food get the `Knockback` push.
+6. **Tilt Trouble balance.** Rocking amplitudes and gap widths are first guesses. A plank tilted at its steepest may slide players off. Bots don't wait for a platform to level out.
+7. **Hat shapes are guesses.** Cupcake Cap, Snack Stack, Sun Visor and Pennant Cap are built from offsets around the head like the earlier hats; check they sit right and don't poke through the face.
+
 ## Phase 8
 1. **Bot routes are first guesses.** The points in each map's `botRoute` were worked out from the build code, not watched in Studio. Expect bots to bump walls, hesitate at the Spin City discs, miss Slime Escape's moving ferries, and fall more than they should. Tune points, `spread` and `Config.Bots` after watching a few rounds.
 2. **Bot animations use standard Roblox R15 animation ids** (`Config.Bots.Animations`). Check they load; if a bot slides without moving its legs, swap in your own animation ids.

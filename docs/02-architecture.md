@@ -88,6 +88,13 @@ Lobby ─(enough players)─▶ Intermission ─▶ for each round:
 - `BotService` makes bots (`fill`), gives them a plan each round from the map's `botRoute` / `botArea` (`startRound`), and removes them after the match (`clear`). Dead bots respawn at their checkpoint (or the lobby) after `Config.Bots.RespawnDelay`.
 - `MatchmakingService` publishes `ServerType`, `PrivateOwner`, `BotsEnabled`, `BotFillTo` on the MatchState folder and answers `minPlayers()` and `botsFor(humans)` for `MatchService`. The private-server owner changes settings with the `MatchSettings` remote (validated, rate-limited).
 
+## Team mode and new maps (Phase 9)
+- `GameModes/Team.luau` follows the normal mode interface. `new()` collects the map's `PaintTile` parts and splits `ctx.contestants` with `TeamLogic.teamCount` / `shuffled` / `assign`. `update()` raycasts under each contestant every 0.15 s and repaints the tile; `finish()` ranks teams (`TeamLogic.rank`, ties go to the lower team number), knocks out the last one and calls `ctx.qualify` for everyone else. `onFall` returns false so the normal checkpoint respawn happens. It sets the attribute `Team` on each contestant (the client hint reads it) and a `Highlight` named `TeamGlow` on the character.
+- Because a whole team goes out, the number who qualify can differ a little from the round plan. `MatchRules.targetFor` works from whoever is left, so later rounds adapt.
+- `SurfaceService.setupRocker` drives both `Swinger` (pivot at the part's top) and `Tilter` (pivot at its centre): a servo `HingeConstraint` whose `TargetAngle` follows a sine each Heartbeat.
+- Food Avalanche uses a map `start()` hook to spawn server-owned, unanchored food pieces tagged `Knockback`; the hook removes them when they reach the bottom, fall off or get old, and `cleanup()` removes the folder.
+- `Cosmetics.Collections` lists themed sets; `Cosmetics.byCollection(id)` and `collectionName(item)` read them. Items with no `collection` are "Classic".
+
 ## Data, progression and cosmetics (Phase 7)
 - One DataStore record per player (`Config.Data.StoreName`), shape in `Shared/PlayerData.luau`: coins, xp, crowns, stats, owned item ids, equipped item per category, settings, challenges. `PlayerData.reconcile` cleans anything old or broken, so adding a field or item never breaks old saves.
 - `DataService` is the only code that touches the DataStore. Others call `DataService.get(player)` / `DataService.update(player, fn)` and listen to `DataService.Changed(player, key)`.

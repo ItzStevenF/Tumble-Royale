@@ -2,7 +2,7 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 8**
+Latest phase written: **Phase 9**
 
 | Phase | Scope | Status |
 |------|-------|--------|
@@ -14,7 +14,7 @@ Latest phase written: **Phase 8**
 | 6 | Menus and UI | Written, not Studio-tested |
 | 7 | Customization and persistent progression | Written, not Studio-tested |
 | 8 | AI contestants, advanced matchmaking | Written, not Studio-tested |
-| 9 | More maps, modes, cosmetics | Not started |
+| 9 | More maps, modes, cosmetics | Written, not Studio-tested |
 | 10 | Optimization, security, release prep | Not started |
 
 ## Phase 1 contents
@@ -91,5 +91,14 @@ Latest phase written: **Phase 8**
 - Bots are full contestants: they qualify, get eliminated, show in the feed, can win the crown, and can be spectated. They earn and save nothing and are removed after each match.
 - Matchmaking (`Services/MatchmakingService.luau`): public or private server, minimum players, how many bots. On a private server one player can start, and the owner picks OFF / 8 / 12 / 16 / 24 contestants in the new FRIENDS panel. Everyone can press INVITE FRIENDS (Roblox's own invite prompt).
 
+## Phase 9 contents
+- **Team mode** (`GameModes/Team.luau`, maths in `Shared/TeamLogic.luau`, unit-tested): contestants are split into 2 to 4 teams (CORAL, SKY, LIME, SUNNY) sized so the losing team is about the number the round plan wants out. Run over `PaintTile` floor tiles to paint them; stepping on another team's tile steals it. At time up the team with the fewest tiles is knocked out. Falls respawn you. A team-coloured glow and a HUD hint ("You're on team SKY!") show your team; the counter shows every team's score.
+- **Color Clash** (team map): 144 tiles on a square floor, a low centre sweeper and four bumpers. Never a final, needs 4+ contestants.
+- **Food Avalanche** (race): run up a 180-stud hill while giant melons, oranges, meatballs, tomatoes and cheese wheels roll down at you, faster as the round goes on. Crates to shelter behind, one checkpoint.
+- **Tilt Trouble** (race): every platform rocks. Side-to-side planks, two lanes of nose-to-tail planks, then a 3 x 3 wobble grid; two checkpoints.
+- New surface tag **`Tilter`**: a platform rocking about its centre (Swinger and Tilter share one servo setup in `SurfaceService`). New tag **`PaintTile`** for Team mode floors.
+- **Cosmetic collections**: items can belong to a themed set (`collection` in `Shared/Cosmetics.luau`). Two new sets, 12 items: *Snack Pack* (Berry Smoothie, Mustard, Cupcake Cap, Snack Stack, Sprinkles trail, Popcorn Pop) and *Team Spirit* (Coral, Sky Stripe, Sun Visor, Pennant Cap, Team Colours trail, Fireworks). Shop and Customize tiles show the set name. 48 items in all. Catalogue rules unit-tested.
+- Bots play all three new maps (`botRoute` / `botArea`).
+
 ## Upcoming (in order)
-Phase 9 next. See each phase's section in `06-testing.md` for what must be verified.
+Phase 10 next. See each phase's section in `06-testing.md` for what must be verified.

@@ -255,3 +255,38 @@ Matchmaking
 - [ ] In Studio (counts as owner) the OFF / 8 / 12 / 16 / 24 buttons show; picking 8 makes the next match 8 contestants; OFF means no bots (then 1 player still starts in Studio).
 - [ ] INVITE FRIENDS opens the Roblox invite prompt in a live game.
 - [ ] Performance: with 16 bots, Developer Console (F9) > server script time stays low and there's no lag.
+
+## Phase 9 checklist (Team mode, three maps, cosmetic collections)
+Status: **written and build-checked, NOT yet tested in Studio.**
+
+Tip: to force a map, temporarily set every other map's `enabled = false` (or raise its `weight` a lot), and put bots on so Color Clash has its 4 contestants.
+
+Color Clash and Team mode
+- [ ] With 4+ contestants (bots count), Color Clash comes up as a normal round, never as the final.
+- [ ] Intro says "Team" and the objective about painting. Everyone gets a coloured glow; you see the hint "You're on team ...!".
+- [ ] Running over tiles paints them your team's colour; running over another team's tile steals it. The counter at the top shows team scores, best first, and updates as you paint.
+- [ ] The centre sweeper and bumpers knock you around. Falling off the edge respawns you at your spawn spot and you can keep painting.
+- [ ] At time up the lowest team is knocked out together; everyone else qualifies. With 24 contestants in the first round there are 3 teams of 8; smaller rounds get 2 to 4 teams depending on how many the round plan wants through.
+- [ ] The glow and the hint are gone after the round. The next round works normally.
+- [ ] Bots join teams, wander the floor and paint tiles.
+
+Food Avalanche
+- [ ] Food starts dropping at the top about 3 seconds after GO and rolls down the hill toward you.
+- [ ] Touching a piece knocks you flying; the crates give shelter. Pieces disappear at the bottom.
+- [ ] Food comes more often as the round goes on, but never more than 14 pieces at once.
+- [ ] Checkpoint halfway up works; the finish arch at the top qualifies you.
+- [ ] Bots climb and sometimes get bowled over.
+- [ ] Server performance stays fine with food rolling (F9 > server script time and physics).
+
+Tilt Trouble
+- [ ] All platforms rock smoothly at GO and while you stand on them (no jitter, no drifting away).
+- [ ] Section 1 planks roll side to side; Section 2 planks dip nose to tail; the grid wobbles both ways.
+- [ ] The gaps can be jumped, and it's hard but fair. Both checkpoints and the finish work.
+- [ ] Bots cross (choosing the left or right lane of long planks) and some fall.
+
+Cosmetics
+- [ ] Shop shows the 12 new items; their tiles have a small SNACK PACK or TEAM SPIRIT label.
+- [ ] Buying and equipping each new hat shows it on your head in a sensible place: Cupcake Cap, Snack Stack, Sun Visor, Pennant Cap.
+- [ ] Sprinkles and Team Colours trails, and Popcorn Pop and Fireworks bursts, show their colours.
+- [ ] Old saves still load (no items lost).
+
