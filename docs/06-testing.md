@@ -469,3 +469,10 @@ Performance and release
 - [ ] The four short sweepers knock you over but can be jumped; they never reach the spawn ring.
 - [ ] Crown Rush still builds its crown circle as before (it now uses `Util/CrownZone.luau`).
 - [ ] Bots follow the circle onto the stands and the carousel.
+
+## New map: Frosty Fuse (Hot Bomb, 4+ contestants; add bots)
+- [ ] The rink is slippery; the boards keep you in.
+- [ ] The four belts carry you clockwise round the middle (seen from above) and meet at the corners without gaps or overlaps.
+- [ ] The snowman and corner bumpers bounce you off.
+- [ ] Bombs pass on touch, blink faster near the end, and holders are out when time runs out.
+- [ ] Bots chase and flee on the ice and use the belts without getting stuck on the boards.

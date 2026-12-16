@@ -102,4 +102,5 @@ return {
 	{ "ServerScriptService.Server.Maps.SplashSquare", "ModuleScript" },
 	{ "ServerScriptService.Server.Util.CrownZone", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.CrownCarousel", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.FrostyFuse", "ModuleScript" },
 }

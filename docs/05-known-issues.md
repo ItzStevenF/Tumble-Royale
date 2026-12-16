@@ -66,6 +66,9 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Frosty Fuse
+1. **Not playtested.** Ice plus fast belts may make chasing too hard; if holders can never catch anyone, lower `BELT_SPEED` or take the `Slippery` tag off the rink.
+2. **Bots on ice** steer the same way as on normal floor and will overshoot turns, which is fair (players do too) but may look clumsy.
 Crown Carousel
 1. **Not playtested.** The crown spots on the sweeper centres are meant to be hard to hold (you jump the bar every turn); if it feels unfair, slow the sweepers or move those spots a little off-centre.
 2. **The carousel spot is on a spinning disc**, which carries you round. Bots steer back into the circle, but watch that they don't slide off it.
