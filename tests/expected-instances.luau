@@ -120,4 +120,5 @@ return {
 	{ "ServerScriptService.Server.Maps.ClockworkCrown", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SeesawShowdown", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.PearlReef", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.TempleTiles", "ModuleScript" },
 }

@@ -573,3 +573,10 @@ Performance and release
 - [ ] The eel sweeps round the middle without hitting the shelves.
 - [ ] Pearls are white, count toward the goal, and come back after you grab them.
 - [ ] Bots collect floor and shelf pearls and don't get stuck under the towers.
+
+## New map: Temple Tiles (team)
+- [ ] All four tiers have stones edge to edge, with no gaps or holes between tiers.
+- [ ] Stones paint in your team's colour and can be stolen; the HUD counts them.
+- [ ] The four sleds slide along the bottom ring without touching each other at the corners, and knock you aside.
+- [ ] The 2-stud steps are easy to hop, for players and bots.
+- [ ] Spawns are on the second tier, facing the middle.
