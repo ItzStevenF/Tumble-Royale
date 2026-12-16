@@ -63,6 +63,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/BombBowl.luau` | Bomb Bowl: walled round arena for Hot Bomb with crates, bumpers, a turning dais and escape pads. |
 | `GameModes/Pads.luau` | Pad Grab: pads light up, fewer than players; anyone without a pad when time runs out is knocked out. |
 | `Maps/PartyPlaza.luau` | Party Plaza: Pad Grab on a round dance plaza with 24 pads and a slow sweeping bar. |
+| `Maps/PinballPalace.luau` | Pinball Palace: Pad Grab on a walled pinball table with bumpers and flipper bars. |
 | `GameModes/Collect.luau` | Collection: grab glowing stars around the arena; first to the goal qualify, the rest by most stars. |
 | `Maps/StarCatcher.luau` | Star Catcher: Collection on floating islands joined by bridges, with high ledges and a sweeper. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |

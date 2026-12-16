@@ -66,6 +66,9 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Pinball Palace
+1. **Not playtested.** Bumper force 55, flipper speed 1.2 and the shorter roam (4 to 7 s) are guesses. If the flippers make pads impossible to hold, slow them down.
+2. **Spawns sit at radius 34,** close to the walls, to stay clear of the corner bumpers. Check nobody spawns stuck.
 Pad Grab mode and Party Plaza
 1. **Not playtested.** Roam 5 to 8 s, grab 5 s and a quarter of players missing out per call are guesses. A 24-player round needs about 4 calls; the final (target 1) about 6. If it drags, raise `padCut`.
 2. **One pad each, closest first.** Two players landing on a pad in the same 0.1 s tick: the one nearer the centre gets it. Being knocked off frees the pad. Watch whether diving onto a held pad feels fair.

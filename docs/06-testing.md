@@ -534,3 +534,10 @@ Performance and release
 - [ ] As a final (target 1): the last one holding a pad wins.
 - [ ] Falling off the plaza respawns you (you're not out for falling).
 - [ ] Bots wander, then run for a free lit pad (slower bots later), switch if someone beats them to it, and stand on it.
+
+## New map: Pinball Palace (Pad Grab)
+- [ ] 24 pads in a grid with no pad in the middle (the launcher bumper is there).
+- [ ] The walls keep everyone on the table; bumpers bounce you away.
+- [ ] The four flipper bars spin (alternate directions); standing on a pad near one means hopping it.
+- [ ] Nobody spawns inside a bumper or a wall.
+- [ ] Bots reach lit pads round the bumpers and flippers.
