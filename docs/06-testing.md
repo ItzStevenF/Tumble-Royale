@@ -434,3 +434,14 @@ Performance and release
 - [ ] Falling sends you back to your last checkpoint (three on this course).
 - [ ] The first contestant over the summit line wins the show.
 - [ ] Bots climb the course; weaker ones get blown off the ridge or knocked by the hammers more often.
+
+## New mode: Hot Bomb on Bomb Bowl (needs 4+ contestants; add bots)
+- [ ] At GO some contestants get a dark bomb with a glowing fuse over their head (24 players: 8 bombs; never more than half). The HUD counter shows BOMBS n.
+- [ ] Your hint says whether you have a bomb.
+- [ ] Touching (getting within about 4 studs of) someone without a bomb passes yours to them; they can't pass it straight back for about 1.5 s.
+- [ ] The fuse light blinks faster as the timer runs down.
+- [ ] When time runs out, each bomb goes off (harmless bang) and its holder is knocked out; everyone else qualifies.
+- [ ] Falling off (e.g. a bounce pad over the wall) respawns you and you keep your bomb.
+- [ ] A holder leaving the game passes their bomb to someone else (count stays the same).
+- [ ] Bots holding a bomb chase others; bots without one run from nearby holders; weaker bots are slower to react.
+- [ ] Hot Bomb never comes up as the final, and not with fewer than 4 contestants.

@@ -66,6 +66,12 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Hot Bomb and Bomb Bowl
+1. **Not playtested, and a brand new mode.** Pass range (4.5 studs), the 0.6 s hold before passing, the 1.5 s no-pass-back, and the 60 s fuse are guesses.
+2. **The bomb is welded over the head** (Head, or 4 studs over the root if there's no Head). Check it shows on players and bots, follows them, comes back after a respawn and disappears when passed.
+3. **Bots chase and flee** with `BotBrain._bomb`. Watch that holders don't all pile on one player, and that fleeing bots don't get stuck on the rim wall or the crates.
+4. **The round only ends when time runs out** (or nobody is left to pass to). If 60 s feels long, lower the map's `timeLimit`.
+5. **Explosions are cosmetic** (no blast pressure, no joints broken). If Roblox's explosion sound or effect feels too loud, swap it for a particle burst.
 Championship Mountain
 1. **Not playtested.** It's the longest course (about 330 studs and 32 up) with a 220 s limit; the wind strength (10 on an 8-wide ridge), hammer timing and piston bob are guesses. It's only picked for finals, so check it's hard but finishable.
 2. **Pistons are MovingPlatforms on the Y axis** (±1 stud every 2.4 s). Check players standing on one aren't jittered, and that bots manage the 2-stud steps while they bob.

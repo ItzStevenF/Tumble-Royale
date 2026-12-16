@@ -322,6 +322,11 @@ local function renderHint()
 		ui.hint.Text = "You're on team " .. player:GetAttribute("Team") .. "! Run over tiles to paint them your colour."
 	elseif status == Status.Qualified and phase == Phase.Playing then
 		ui.hint.Text = "Qualified! Wait for the others to finish."
+	elseif phase == Phase.Playing and type(player:GetAttribute("HasBomb")) == "boolean" then
+		-- Hot Bomb mode sets "HasBomb" on each contestant.
+		ui.hint.Text = if player:GetAttribute("HasBomb")
+			then "You have a BOMB! Touch someone without one to pass it on before time runs out."
+			else "Keep away from anyone with a bomb over their head!"
 	elseif phase == Phase.Playing and type(player:GetAttribute("CrownTime")) == "number" then
 		-- Crown mode sets "CrownTime" and "CrownGoal" on each contestant.
 		ui.hint.Text = CrownLogic.hintText(player:GetAttribute("CrownTime"), player:GetAttribute("CrownGoal") or 15)
@@ -435,6 +440,7 @@ function MatchHud.init()
 	player:GetAttributeChangedSignal(MatchState.Attr.Ready):Connect(renderHint)
 	player:GetAttributeChangedSignal("Team"):Connect(renderHint)
 	player:GetAttributeChangedSignal("CrownTime"):Connect(renderHint)
+	player:GetAttributeChangedSignal("HasBomb"):Connect(renderHint)
 	Settings.Changed:Connect(function(name)
 		if name == "KeyHints" then
 			renderHint()

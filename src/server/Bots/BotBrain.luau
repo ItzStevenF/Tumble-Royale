@@ -13,6 +13,8 @@
 	  { kind = "survive", origin = Vector3, area = { x, z, radius, margin },
 	    keepMoving = boolean }
 	      wander to safe spots inside the area; hop moving low beams
+	      (Crown adds `goal`; Hot Bomb adds `bomb = true` and `others`,
+	      see _bomb)
 
 	Believable, not perfect: every reaction waits for the bot's reaction
 	time and can come late or not at all (BotLogic.reactionDelay); now and
@@ -21,6 +23,7 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local BombLogic = require(ReplicatedStorage.Shared.BombLogic)
 local BotLogic = require(ReplicatedStorage.Shared.BotLogic)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local MathUtil = require(ReplicatedStorage.Shared.MathUtil)
@@ -255,10 +258,91 @@ function BotBrain._race(self: any, now: number): Vector3?
 	return direction
 end
 
+-- Hot Bomb: holding a bomb, go after a bomb-free player (re-picked after a
+-- reaction delay, weaker bots often pick badly); not holding one, run from
+-- holders that come close. Returns nil to fall back to wandering.
+local FLEE_RADIUS = 18
+function BotBrain._bomb(self: any, now: number): Vector3?
+	local plan = self.plan
+	local body = self.body
+	local pos = body.root.Position
+	local holding = self.bot:GetAttribute("HasBomb") == true
+	local free, freeKeys, holders = {}, {}, {}
+	for _, other in plan.others() do
+		if other ~= self.bot and MatchState.getStatus(other) == Status.Contestant then
+			local character = other.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if root then
+				if other:GetAttribute("HasBomb") == true then
+					table.insert(holders, root.Position)
+				else
+					table.insert(free, root.Position)
+					table.insert(freeKeys, other)
+				end
+			end
+		end
+	end
+	local area = plan.area
+	local center = plan.origin + Vector3.new(area.x, 0, area.z)
+	if holding then
+		-- Re-pick a target now and then, after a reaction delay.
+		local chased = self.bombTarget
+		local stillFree = false
+		for _, key in freeKeys do
+			if key == chased then
+				stillFree = true
+			end
+		end
+		if not stillFree or now >= (self.bombRepickAt or 0) then
+			local index = BombLogic.pickChase(pos, free, self.bot.profile, self.rand)
+			self.bombTarget = index and freeKeys[index]
+			local delay = BotLogic.reactionDelay(self.bot.profile, self.rand) or 1.2
+			self.bombRepickAt = now + 1.5 + delay * 2
+		end
+		local target = self.bombTarget
+		local character = target and target.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if not root then
+			return nil
+		end
+		local direction = MathUtil.flatUnit(root.Position - pos, Vector3.zAxis)
+		self:_reflexes(direction, now, true)
+		return direction
+	end
+	-- Not holding: only notice holders within FLEE_RADIUS, after reacting.
+	local near = {}
+	for _, h in holders do
+		if MathUtil.flat(h - pos).Magnitude < FLEE_RADIUS then
+			table.insert(near, h)
+		end
+	end
+	if #near == 0 then
+		self.fleeNoticeAt = nil
+		return nil
+	end
+	if not self.fleeNoticeAt then
+		self.fleeNoticeAt = now + (BotLogic.reactionDelay(self.bot.profile, self.rand) or 0.8)
+	end
+	if now < self.fleeNoticeAt then
+		return nil
+	end
+	local goal = BombLogic.fleePoint(pos, near, center, area.radius - (area.margin or 4), 8)
+	local direction = MathUtil.flatUnit(goal - pos, Vector3.zAxis)
+	self:_reflexes(direction, now, true)
+	return direction
+end
+
 function BotBrain._survive(self: any, now: number): Vector3?
 	local plan = self.plan
 	local body = self.body
 	local pos = body.root.Position
+	if plan.bomb then
+		local direction = self:_bomb(now)
+		if direction then
+			self.target = nil -- wander from scratch once the chase ends
+			return direction
+		end
+	end
 	local area = plan.area
 	local skipGroundCheck = false
 	if plan.goal and plan.goal.Parent then

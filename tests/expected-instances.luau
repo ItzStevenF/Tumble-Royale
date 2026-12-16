@@ -93,4 +93,7 @@ return {
 	{ "ServerScriptService.Server.Maps.JungleJump", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.ToyboxTrouble", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.ChampionshipMountain", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.BombLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes.Bomb", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.BombBowl", "ModuleScript" },
 }

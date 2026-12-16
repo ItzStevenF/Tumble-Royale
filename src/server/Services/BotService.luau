@@ -244,6 +244,16 @@ local function crownPlan(loaded: any, def: any): any
 	return plan
 end
 
+-- Hot Bomb plan: wander the arena, but chase bomb-free players while
+-- holding a bomb and run from nearby holders while not. Bots only read
+-- what a player sees: positions and who has a bomb over their head.
+local function bombPlan(loaded: any, def: any): any
+	local plan = survivePlan(loaded, def)
+	plan.bomb = true
+	plan.others = Contestants.all
+	return plan
+end
+
 function BotService.startRound(loaded: any, def: any)
 	for _, entry in entries do
 		local bot = entry.bot
@@ -252,6 +262,8 @@ function BotService.startRound(loaded: any, def: any)
 			-- wander; everything else races.
 			if def.mode == "Crown" then
 				entry.brain:setPlan(crownPlan(loaded, def))
+			elseif def.mode == "Bomb" then
+				entry.brain:setPlan(bombPlan(loaded, def))
 			elseif def.mode == "Survival" or def.mode == "Team" or (def.botArea and not def.botRoute) then
 				entry.brain:setPlan(survivePlan(loaded, def))
 			else
