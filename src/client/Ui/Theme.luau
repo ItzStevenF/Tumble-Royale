@@ -3,11 +3,16 @@
 	=================
 	Shared look for Tumble Royale screens: font, colours and small builders
 	(rounded panels, labels, chunky buttons). New UI should use this so
-	every screen matches. (MatchHud predates it and has its own copy; it
-	moves over in Phase 6.)
+	every screen matches.
+
+	Theme.attachScale(frame) makes a frame grow and shrink with the
+	screen (phones get smaller UI, big monitors a little bigger) and with
+	the player's "Screen text size" setting.
 ]]
 
 local TweenService = game:GetService("TweenService")
+
+local Settings = require(script.Parent.Parent.Settings)
 
 local Theme = {}
 
@@ -98,5 +103,66 @@ function Theme.button(parent: Instance, props: { [string]: any }, onClick: () ->
 	b.Parent = parent
 	return b
 end
+
+-- Screen-size scaling ----------------------------------------------------
+local SIZE_FACTOR = { Small = 0.85, Normal = 1, Large = 1.15 }
+local scaled: { UIScale } = {}
+
+local function currentScale(): number
+	local camera = workspace.CurrentCamera
+	local height = if camera then camera.ViewportSize.Y else 720
+	-- Designed at 800 px tall; never tinier than 0.6 or bigger than 1.25.
+	local base = math.clamp(height / 800, 0.6, 1.25)
+	return base * (SIZE_FACTOR[Settings.get("UiSize")] or 1)
+end
+
+local function refreshScales()
+	local value = currentScale()
+	for i = #scaled, 1, -1 do
+		local s = scaled[i]
+		if s.Parent then
+			s.Scale = value
+		else
+			table.remove(scaled, i)
+		end
+	end
+end
+
+-- Adds a UIScale that follows screen size and the UiSize setting.
+-- Don't use on a frame that already has its own UIScale.
+function Theme.attachScale(frame: GuiObject): UIScale
+	local s = Instance.new("UIScale")
+	s.Scale = currentScale()
+	s.Parent = frame
+	table.insert(scaled, s)
+	return s
+end
+
+local watching = false
+local function watchViewport()
+	if watching then
+		return
+	end
+	watching = true
+	local connection: RBXScriptConnection? = nil
+	local function hook()
+		if connection then
+			connection:Disconnect()
+		end
+		local camera = workspace.CurrentCamera
+		if camera then
+			connection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(refreshScales)
+		end
+		refreshScales()
+	end
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(hook)
+	hook()
+	Settings.Changed:Connect(function(name)
+		if name == "UiSize" then
+			refreshScales()
+		end
+	end)
+end
+watchViewport()
 
 return Theme

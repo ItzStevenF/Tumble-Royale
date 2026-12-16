@@ -8,6 +8,10 @@
         "$path": "src/shared"
       }
     },
+    "ReplicatedFirst": {
+      "$className": "ReplicatedFirst",
+      "$path": "src/first"
+    },
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "Server": {
@@ -42,7 +46,11 @@
         "Brightness": 2.5,
         "ClockTime": 13.5,
         "GlobalShadows": true,
-        "OutdoorAmbient": [0.55, 0.52, 0.65]
+        "OutdoorAmbient": [
+          0.55,
+          0.52,
+          0.65
+        ]
       }
     }
   }

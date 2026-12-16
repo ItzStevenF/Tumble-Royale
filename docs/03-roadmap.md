@@ -2,7 +2,7 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 5**
+Latest phase written: **Phase 6**
 
 | Phase | Scope | Status |
 |------|-------|--------|
@@ -11,7 +11,7 @@ Latest phase written: **Phase 5**
 | 3 | First playable course (Spin City) | Written, not Studio-tested |
 | 4 | Last Tile, Slime Escape, Door Disaster, Jump Frenzy, map rotation | Written, not Studio-tested |
 | 5 | Spectator mode, elimination, championship | Written, not Studio-tested |
-| 6 | Menus and UI | Not started |
+| 6 | Menus and UI | Written, not Studio-tested |
 | 7 | Customization and persistent progression | Not started |
 | 8 | AI contestants, advanced matchmaking | Not started |
 | 9 | More maps, modes, cosmetics | Not started |
@@ -62,5 +62,15 @@ Latest phase written: **Phase 5**
 - Championship: the winner gets a gold crown on their head (stays through respawns until the next match starts), `Crowns` count goes up (saved for real in Phase 7), confetti over the podium, and everyone's camera turns to the champion for the victory moment.
 - `Ui/Theme.luau`: shared fonts, colours, panels and squishy buttons for all new UI.
 
+## Phase 6 contents
+- Loading screen (`src/first/LoadingScreen.client.luau`, in ReplicatedFirst): logo, hopping jelly blobs, rotating tips; fades out when the game and your character are loaded.
+- Main menu (`Controllers/MenuController.luau`): PLAY, CUSTOMIZE, SHOP, CHALLENGES, LEADERBOARDS, SETTINGS, HOW TO PLAY. Opens on join, with the MENU button or M; gamepad B goes back. Customize / Shop / Challenges / Leaderboards show "coming soon" until Phase 7 plugs real panels in with `MenuController.setPanel`.
+- Match queue: PLAY sets your `Ready` flag through the `SetReady` remote (`Services/ReadyService.luau`, validated and rate-limited). Only ready players are picked for a match, and you stay in the queue between matches until you leave it. `Config.Match.RequireReady = false` turns this off.
+- Settings (`src/client/Settings.luau`): camera shake, speed zoom effects, screen text size (Small / Normal / Large), control hints. The camera and HUDs follow them straight away. Saved in Phase 7.
+- How to Play: four pages (goal, controls, round types, tips).
+- Match results card (`Controllers/ResultsController.luau`) back in the lobby: your place, rounds survived, crowns this session; KEEP PLAYING / TAKE A BREAK.
+- Screen scaling (`Theme.attachScale`): menus and HUD panels shrink on phones and grow on big screens, times the text size setting.
+- Map preview: the existing round intro card (map name + objective) is the preview; it shows before every round.
+
 ## Upcoming (in order)
-Phase 6 next. See each phase's section in `06-testing.md` for what must be verified.
+Phase 7 next. See each phase's section in `06-testing.md` for what must be verified.

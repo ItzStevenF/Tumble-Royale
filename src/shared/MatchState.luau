@@ -33,6 +33,9 @@
 	  MatchSize        how many started that match
 	  Crowned          true while this player is the reigning champion
 	  Crowns           matches won this server session (saved in Phase 7)
+	  Ready            true once the player pressed PLAY; only ready
+	                   players are picked for a match (stays true between
+	                   matches until they leave the queue)
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -69,6 +72,7 @@ MatchState.Attr = {
 	MatchSize = "MatchSize",
 	Crowned = "Crowned",
 	Crowns = "Crowns",
+	Ready = "Ready",
 }
 
 -- Server: create the folder (idempotent). Client: wait for it.

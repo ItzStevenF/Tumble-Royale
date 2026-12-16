@@ -30,6 +30,14 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
 7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.
 
+## Phase 6
+1. **Not playtested.** No menu, loading screen or results card has been seen on a real screen. Sizes and text fit are best guesses; adjust offsets in `MenuController` / `ResultsController` after a look in Studio (try the phone and tablet emulators).
+2. **You now have to press PLAY.** In Studio this means: open the game, press PLAY, wait for the 20 s countdown. Set `Config.Match.RequireReady = false` to skip it while testing other things.
+3. **Gamepad:** the menu selects PLAY when it opens with a gamepad, and B goes back. To reopen it on a gamepad, use Roblox's UI navigation (Select button) to reach the MENU button; there's no dedicated gamepad button yet.
+4. **Settings are not saved** between sessions until Phase 7.
+5. **Loading screen colours are copied** from `Ui/Theme.luau` because ReplicatedFirst runs before shared modules are guaranteed to exist.
+6. **E is both Dive and "next player"** while spectating; spectating takes priority, so you can't dive in the lobby while watching. That's intended.
+
 ## Phase 5
 1. **Not playtested.** Spectating, placement text, the crown and confetti have not run in Studio.
 2. **No sounds anywhere yet.** Sounds need uploaded audio asset ids; the code has no placeholders that point at other games' audio. Add them in Phase 6/7 once Steven has uploaded original sounds.

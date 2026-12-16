@@ -37,6 +37,7 @@ local CelebrationService = require(script.Parent.CelebrationService)
 local LobbyBuilder = require(script.Parent.LobbyBuilder)
 local MapLoader = require(Server.Match.MapLoader)
 local MapRegistry = require(Server.Match.MapRegistry)
+local ReadyService = require(script.Parent.ReadyService)
 local RespawnService = require(script.Parent.RespawnService)
 
 local MatchService = {}
@@ -153,11 +154,25 @@ local function runLobby(): { Player }
 	end
 	setState({ Round = 0, TotalRounds = 0, IsFinal = false, MapName = "", ModeName = "", Objective = "" })
 
+	-- Players who pressed PLAY (or everyone, if RequireReady is off).
+	local function readyPlayers(): { Player }
+		local list = {}
+		for _, player in Players:GetPlayers() do
+			if ReadyService.isReady(player) then
+				table.insert(list, player)
+			end
+		end
+		return list
+	end
+
 	while true do
-		local count = #Players:GetPlayers()
+		local count = #readyPlayers()
 		local needed = minPlayers()
 		if count < needed then
-			setPhase(Phase.Lobby, nil, string.format("Waiting for players (%d/%d)", count, needed))
+			local message = if M.RequireReady
+				then string.format("Press PLAY to join! (%d/%d ready)", count, needed)
+				else string.format("Waiting for players (%d/%d)", count, needed)
+			setPhase(Phase.Lobby, nil, message)
 			task.wait(0.5)
 		else
 			-- Intermission countdown; restarts if players drop below minimum.
@@ -167,7 +182,7 @@ local function runLobby(): { Player }
 			local cancelled = false
 			while os.clock() < endsAt do
 				task.wait(0.25)
-				local now = #Players:GetPlayers()
+				local now = #readyPlayers()
 				if now < needed then
 					cancelled = true
 					break
@@ -180,7 +195,7 @@ local function runLobby(): { Player }
 			end
 			if not cancelled then
 				local contestants = {}
-				for _, player in Players:GetPlayers() do
+				for _, player in readyPlayers() do
 					if #contestants < M.MaxContestants then
 						table.insert(contestants, player)
 					else

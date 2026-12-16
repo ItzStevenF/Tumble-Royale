@@ -35,6 +35,9 @@ local DEFINITIONS: { [string]: string } = {
 	-- The server checks the request and moves the player's streaming focus
 	-- to the target so the arena loads around them.
 	Spectate = "RemoteEvent",
+	-- client -> server: join (true) or leave (false) the match queue.
+	-- Sets the player's Ready attribute after validation.
+	SetReady = "RemoteEvent",
 }
 
 local Remotes = {}

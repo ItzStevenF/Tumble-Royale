@@ -24,6 +24,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
+local Settings = require(script.Parent.Parent.Settings)
 local Theme = require(script.Parent.Parent.Ui.Theme)
 
 local SpectateController = {}
@@ -94,6 +95,7 @@ local function render()
 	local spectating = target ~= nil
 	ui.panel.Visible = spectating
 	ui.watch.Visible = not spectating and eligible() and #candidates() > 0
+	ui.keys.Visible = Settings.get("KeyHints") ~= false
 	if target then
 		ui.name.Text = target.DisplayName
 		local status = MatchState.getStatus(target)
@@ -185,8 +187,7 @@ local function build()
 	local fit = Instance.new("UISizeConstraint")
 	fit.MaxSize = Vector2.new(420, 86)
 	fit.Parent = panel
-	local scale = Instance.new("UIScale")
-	scale.Parent = panel
+	Theme.attachScale(panel)
 	ui.panel = panel
 	ui.caption = Theme.label(panel, {
 		Name = "Caption",
@@ -202,7 +203,7 @@ local function build()
 		TextColor3 = Theme.Colors.accent,
 		Text = "",
 	})
-	Theme.label(panel, {
+	ui.keys = Theme.label(panel, {
 		Name = "Keys",
 		Position = UDim2.new(0.2, 0, 0, 64),
 		Size = UDim2.new(0.6, 0, 0, 14),

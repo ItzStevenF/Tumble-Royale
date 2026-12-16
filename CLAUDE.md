@@ -50,12 +50,13 @@ default.project.json        Rojo mapping (see below)
 src/shared/   -> ReplicatedStorage.Shared              (both sides)
 src/server/   -> ServerScriptService.Server            (init.server.luau + Services/)
 src/client/   -> StarterPlayer.StarterPlayerScripts.Client (init.client.luau + Controllers/)
+src/first/    -> ReplicatedFirst (LoadingScreen.client.luau)
 tests/        Lune unit tests and place checks (not synced into the game)
 docs/         Design, architecture, roadmap, testing, decisions
 ```
 
 Server services: modules with optional `init()` (no yielding) and `start()`. Order is in `src/server/init.server.luau`.
-Client controllers: modules with `init(...)`, wired in `src/client/init.client.luau`.
+Client controllers: modules with `init(...)`, wired in `src/client/init.client.luau`. Shared UI look is `src/client/Ui/Theme.luau`; player options are `src/client/Settings.luau`. Players must press PLAY (Ready attribute) to be put in a match; set `Config.Match.RequireReady = false` to skip that while testing.
 
 Architecture detail: `docs/02-architecture.md`. Script-by-script reference: `docs/04-scripts.md`.
 

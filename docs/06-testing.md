@@ -173,3 +173,28 @@ Championship
 - [ ] The winner's `Crowns` attribute goes up by 1 (check in the Properties window under the Player).
 - [ ] No errors in Output from CelebrationService, SpectateService or SpectateController.
 
+## Phase 6 checklist (menus and UI)
+Status: **written and build-checked, NOT yet tested in Studio.**
+
+Loading and menu
+- [ ] On Play, the purple TUMBLE ROYALE loading screen shows with hopping blobs and a tip, then fades out. No default Roblox loading screen.
+- [ ] The main menu opens after it: PLAY plus six buttons, dimmed background. X, M, or B (gamepad) closes it.
+- [ ] MENU button (top left) and the queue pill ("NOT IN QUEUE") show in the lobby and hide while you're in a round.
+- [ ] Each panel opens and BACK returns to the main menu. Customize, Shop, Challenges and Leaderboards say "coming soon".
+- [ ] How to Play: arrows flip through 4 pages.
+
+Queue
+- [ ] Before pressing PLAY, the banner says "Press PLAY to join! (0/1 ready)" and no match starts.
+- [ ] PLAY closes the menu, the pill turns green "IN THE QUEUE", and the countdown starts. Reopening the menu shows LEAVE QUEUE; pressing it stops the countdown.
+- [ ] With 2 test clients, only the one who pressed PLAY is put in the match (needs `MinPlayers` lowered to 1 for this test, or both ready).
+
+Settings
+- [ ] Camera shake OFF: no shake when a hammer hits you. Speed zoom OFF: field of view stays still while running and diving.
+- [ ] Screen text size: Small / Normal / Large visibly resizes the menu and HUD panels.
+- [ ] Control hints OFF hides the lobby hint line and the spectate key hint.
+
+Results and scaling
+- [ ] After a match, back in the lobby, a MATCH RESULTS card shows your place (or CHAMPION!), rounds survived and crowns. KEEP PLAYING keeps you queued; TAKE A BREAK takes you out.
+- [ ] Phone emulator: menu and HUD are smaller but readable, nothing runs off screen. Big monitor: a little larger.
+- [ ] No errors in Output from MenuController, ResultsController, ReadyService, Theme or LoadingScreen.
+

@@ -22,6 +22,9 @@ local MatchRules = require(ReplicatedStorage.Shared.MatchRules)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
+local Settings = require(script.Parent.Parent.Settings)
+local Theme = require(script.Parent.Parent.Ui.Theme)
+
 local MatchHud = {}
 
 local player = Players.LocalPlayer
@@ -90,6 +93,7 @@ local function build()
 	top.BackgroundColor3 = COLORS.panel
 	top.BackgroundTransparency = 0.15
 	top.Parent = gui
+	Theme.attachScale(top)
 	corner(top, 16)
 	local limit = Instance.new("UISizeConstraint")
 	limit.MaxSize = Vector2.new(560, 48)
@@ -121,6 +125,7 @@ local function build()
 	chip.BackgroundTransparency = 0.25
 	chip.Visible = false
 	chip.Parent = gui
+	Theme.attachScale(chip)
 	corner(chip, 12)
 	ui.chip = chip
 	ui.counter = label(chip, {
@@ -162,6 +167,7 @@ local function build()
 	feed.Size = UDim2.new(0.28, 0, 0, 170)
 	feed.BackgroundTransparency = 1
 	feed.Parent = gui
+	Theme.attachScale(feed)
 	local list = Instance.new("UIListLayout")
 	list.SortOrder = Enum.SortOrder.LayoutOrder
 	list.Padding = UDim.new(0, 4)
@@ -303,6 +309,7 @@ local function renderBanner()
 end
 
 local function renderHint()
+	ui.hint.Visible = Settings.get("KeyHints") ~= false
 	local status = MatchState.getStatus(player)
 	local phase = attr("Phase") or Phase.Lobby
 	if status == Status.Waiting then
@@ -312,7 +319,11 @@ local function renderHint()
 	elseif status == Status.Qualified and phase == Phase.Playing then
 		ui.hint.Text = "Qualified! Wait for the others to finish."
 	elseif phase == Phase.Lobby or phase == Phase.Intermission then
-		ui.hint.Text = "Mess around on the bounce pads, or try the practice course."
+		if player:GetAttribute(MatchState.Attr.Ready) == true then
+			ui.hint.Text = "You're in! Try the bounce pads or the practice course while you wait."
+		else
+			ui.hint.Text = "Press PLAY in the menu (or M) to join the next match."
+		end
 	else
 		ui.hint.Text = ""
 	end
@@ -414,6 +425,12 @@ function MatchHud.init()
 		renderBanner()
 	end)
 	player:GetAttributeChangedSignal(MatchState.Attr.Status):Connect(onStatusChanged)
+	player:GetAttributeChangedSignal(MatchState.Attr.Ready):Connect(renderHint)
+	Settings.Changed:Connect(function(name)
+		if name == "KeyHints" then
+			renderHint()
+		end
+	end)
 
 	local matchEvent = Remotes.get("MatchEvent") :: RemoteEvent
 	matchEvent.OnClientEvent:Connect(function(kind: string, data: { [string]: any })

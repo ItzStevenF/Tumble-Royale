@@ -206,6 +206,11 @@ Config.Match = {
 	-- survival final that times out), they play the final again, up to this
 	-- many extra times; after that the first listed survivor wins.
 	MaxExtraFinals = 2,
+	-- Players must press PLAY (Ready attribute) to be picked for a match.
+	-- Set false to put everyone in the lobby into every match.
+	RequireReady = true,
+	-- Seconds between SetReady requests from one player.
+	ReadyCooldown = 0.5,
 }
 
 return Config

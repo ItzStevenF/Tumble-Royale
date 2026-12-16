@@ -29,6 +29,7 @@ local SERVICE_ORDER = {
 	"TestArenaBuilder",
 	"CelebrationService", -- crowns, confetti, knock-out puffs
 	"SpectateService",
+	"ReadyService", -- match queue (PLAY button)
 	"MatchService", -- start() runs the match loop forever
 }
 

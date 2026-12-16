@@ -29,4 +29,10 @@ return {
 	{ "ServerScriptService.Server.Services.SpectateService", "ModuleScript" },
 	{ "StarterPlayer.StarterPlayerScripts.Client.Controllers.SpectateController", "ModuleScript" },
 	{ "StarterPlayer.StarterPlayerScripts.Client.Ui.Theme", "ModuleScript" },
+	-- Phase 6
+	{ "ReplicatedFirst.LoadingScreen", "LocalScript" },
+	{ "ServerScriptService.Server.Services.ReadyService", "ModuleScript" },
+	{ "StarterPlayer.StarterPlayerScripts.Client.Settings", "ModuleScript" },
+	{ "StarterPlayer.StarterPlayerScripts.Client.Controllers.MenuController", "ModuleScript" },
+	{ "StarterPlayer.StarterPlayerScripts.Client.Controllers.ResultsController", "ModuleScript" },
 }

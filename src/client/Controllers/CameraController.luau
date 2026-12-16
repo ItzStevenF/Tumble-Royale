@@ -20,6 +20,7 @@ local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Spring = require(ReplicatedStorage.Shared.Spring)
+local Settings = require(script.Parent.Parent.Settings)
 
 local CameraController = {}
 
@@ -67,6 +68,9 @@ local function step(dt: number)
 		)
 	end
 	diveKick = math.max(diveKick - dt * C.DiveFovKick * 2.5, 0)
+	if not Settings.get("SpeedEffects") then
+		speedFraction, diveKick = 0, 0
+	end
 	fov.target = C.BaseFov + speedFraction * C.SpeedFovBonus + diveKick
 	camera.FieldOfView = fov:step(dt)
 
@@ -82,6 +86,9 @@ local function step(dt: number)
 end
 
 function CameraController.addShake(amount: number)
+	if not Settings.get("CameraShake") then
+		return
+	end
 	shake = math.max(shake, amount)
 end
 

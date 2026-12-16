@@ -16,6 +16,8 @@ local CameraController = require(Controllers.CameraController)
 local DebugHud = require(Controllers.DebugHud)
 local MatchHud = require(Controllers.MatchHud)
 local SpectateController = require(Controllers.SpectateController)
+local MenuController = require(Controllers.MenuController)
+local ResultsController = require(Controllers.ResultsController)
 
 InputController.init()
 MovementController.init()
@@ -24,6 +26,8 @@ CameraController.init(MovementController)
 DebugHud.init(MovementController, InputController)
 MatchHud.init()
 SpectateController.init()
+MenuController.init()
+ResultsController.init(MenuController.setReady)
 
 InputController.Dive:Connect(MovementController.requestDive)
 
