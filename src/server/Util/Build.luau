@@ -45,7 +45,7 @@ Build.Colors = {
 	grape = Color3.fromRGB(160, 110, 255),
 }
 
-local SKIP = { ClassName = true, Tags = true, Attributes = true, Parent = true }
+local SKIP = { ClassName = true, Tags = true, Attributes = true, Parent = true, Shape = true }
 
 function Build.part(parent: Instance, props: { [string]: any }): BasePart
 	local p = Instance.new(props.ClassName or "Part") :: BasePart
@@ -53,6 +53,11 @@ function Build.part(parent: Instance, props: { [string]: any }): BasePart
 	p.Material = Enum.Material.SmoothPlastic
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
+	-- Shape first: table order is not fixed, and setting a shape after the
+	-- size could change the size.
+	if props.Shape then
+		(p :: any).Shape = props.Shape
+	end
 	for key, value in props do
 		if not SKIP[key] then
 			(p :: any)[key] = value

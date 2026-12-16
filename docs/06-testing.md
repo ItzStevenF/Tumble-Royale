@@ -327,3 +327,15 @@ Performance and release
 - [ ] After the checkpoint (z 92) the walls move faster. The checkpoint and finish work.
 - [ ] Bots get through (slowly is fine) and don't stay stuck behind one wall for the whole round.
 - [ ] F3: server FPS stays reasonable with all the walls moving.
+
+## Extra mode: Crown Rush (Crown mode)
+- [ ] The intro shows the Crown objective; the HUD counter reads "CROWNED 0 / n".
+- [ ] A gold circle with a light column and a floating crown appears at GO. Standing in it raises "Your crown time" in the hint.
+- [ ] With more than 4 people in it, time rises at half speed.
+- [ ] The circle flashes for about 3 seconds, then hops to another spot (never the same one). Terrace spots can be reached by jumping up.
+- [ ] Reaching 15 s qualifies you (place shown, counter goes up). The round ends when enough have qualified.
+- [ ] If time runs out, the people with the most crown time take the remaining places; anyone with 0 is out.
+- [ ] Falling off respawns you on the spawn ring and keeps your crown time.
+- [ ] The hint and attributes are gone in the next round.
+- [ ] Bots wander, then head for the circle a moment after it moves; some get pushed off by the sweeper and bumpers.
+- [ ] How to Play (main menu) lists CROWN.

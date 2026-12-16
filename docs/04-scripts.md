@@ -23,6 +23,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `BotLogic.luau` | Pure bot maths: names, skill, reaction delay, mistakes, route planning, door choice, wander points. Unit-tested. |
 | `MovementCheck.luau` | Pure movement-cheat check: teleport and sustained-speed verdicts, grace for server moves, strikes that fade. Unit-tested. |
 | `RateLimiter.luau` | Token-bucket limiter per player for remotes. Unit-tested. |
+| `CrownLogic.luau` | Crown mode maths: in-zone test, crowd rate, next spot, time-up ranking, texts. Unit-tested. |
 | `FootingLayout.luau` | Which False Footing pads hold: always one safe path across. Unit-tested. |
 | `TeamLogic.luau` | Team mode maths: team count, dealing players into teams, ranking, the losing team, counter text. Unit-tested. |
 | `BotDirectory.luau` | Reads bots from `ReplicatedStorage.Bots` (client and server): `everyone()`, `isPresent()`. |
@@ -49,11 +50,13 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/SlimeEscape.luau` | Slime Escape: race up away from rising slime; falls knock you out. |
 | `Maps/DoorDisaster.luau` | Door Disaster: race through walls of real and fake doors. |
 | `Maps/JumpFrenzy.luau` | Jump Frenzy: survival on a round stage with two speeding beams. |
+| `GameModes/Crown.luau` | Crown: stand in the moving gold circle to fill crown time; first to the goal qualify, the rest by most time. |
 | `GameModes/Team.luau` | Team: paint `PaintTile` floors; the team with the fewest tiles is knocked out (Phase 9). |
 | `Maps/ColorClash.luau` | Color Clash: Team mode floor of 144 tiles (Phase 9). |
 | `Maps/FoodAvalanche.luau` | Food Avalanche: race up a hill while giant food rolls down (Phase 9). |
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
+| `Maps/CrownRush.luau` | Crown Rush: Crown mode on a round island with terraces, sweeper and bumpers. |
 | `Maps/FalseFooting.luau` | False Footing: race over stepping pads where some drop away; held pads glow. |
 | `GameModes/Survival.luau` | Survival: falls knock you out; last N standing qualify. |
 | `Services/BreakablesService.luau` | `Crumble` tiles and `BreakableDoor` doors (server-side detection). |

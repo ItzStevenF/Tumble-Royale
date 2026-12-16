@@ -18,6 +18,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
+local CrownLogic = require(ReplicatedStorage.Shared.CrownLogic)
 local MatchRules = require(ReplicatedStorage.Shared.MatchRules)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -321,6 +322,9 @@ local function renderHint()
 		ui.hint.Text = "You're on team " .. player:GetAttribute("Team") .. "! Run over tiles to paint them your colour."
 	elseif status == Status.Qualified and phase == Phase.Playing then
 		ui.hint.Text = "Qualified! Wait for the others to finish."
+	elseif phase == Phase.Playing and type(player:GetAttribute("CrownTime")) == "number" then
+		-- Crown mode sets "CrownTime" and "CrownGoal" on each contestant.
+		ui.hint.Text = CrownLogic.hintText(player:GetAttribute("CrownTime"), player:GetAttribute("CrownGoal") or 15)
 	elseif phase == Phase.Lobby or phase == Phase.Intermission then
 		if player:GetAttribute(MatchState.Attr.Ready) == true then
 			ui.hint.Text = "You're in! Try the bounce pads or the practice course while you wait."
@@ -430,6 +434,7 @@ function MatchHud.init()
 	player:GetAttributeChangedSignal(MatchState.Attr.Status):Connect(onStatusChanged)
 	player:GetAttributeChangedSignal(MatchState.Attr.Ready):Connect(renderHint)
 	player:GetAttributeChangedSignal("Team"):Connect(renderHint)
+	player:GetAttributeChangedSignal("CrownTime"):Connect(renderHint)
 	Settings.Changed:Connect(function(name)
 		if name == "KeyHints" then
 			renderHint()

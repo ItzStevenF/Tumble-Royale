@@ -234,13 +234,25 @@ local function survivePlan(loaded: any, def: any): any
 	}
 end
 
+-- Crown plan: wander the island, but head for the gold circle (which
+-- anyone can see) once the bot has noticed where it is.
+local function crownPlan(loaded: any, def: any): any
+	local plan = survivePlan(loaded, def)
+	local zone = loaded.model:FindFirstChild("CrownZone")
+	plan.goal = zone and zone.PrimaryPart
+	plan.goalRadius = (def.crownRadius or 7) * 0.6
+	return plan
+end
+
 function BotService.startRound(loaded: any, def: any)
 	for _, entry in entries do
 		local bot = entry.bot
 		if bot:GetAttribute(Attr.Status) == Status.Contestant then
 			-- Survival and Team rounds (or any map with an area and no route)
 			-- wander; everything else races.
-			if def.mode == "Survival" or def.mode == "Team" or (def.botArea and not def.botRoute) then
+			if def.mode == "Crown" then
+				entry.brain:setPlan(crownPlan(loaded, def))
+			elseif def.mode == "Survival" or def.mode == "Team" or (def.botArea and not def.botRoute) then
 				entry.brain:setPlan(survivePlan(loaded, def))
 			else
 				entry.brain:setPlan(racePlan(loaded, def, bot.profile))

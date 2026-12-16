@@ -57,7 +57,7 @@ local HOW_TO_PLAY = {
 	},
 	{
 		title = "Round types",
-		body = "RACE: reach the finish before the qualifying spots run out.\nSURVIVAL: stay on the stage. Fall off and you're out.\nTEAM: paint the floor in your team's colour. The team with the fewest tiles is out.\nTHE FINAL: only one player can win it.",
+		body = "RACE: reach the finish before the qualifying spots run out.\nSURVIVAL: stay on the stage. Fall off and you're out.\nTEAM: paint the floor in your team's colour. The team with the fewest tiles is out.\nCROWN: stand in the gold circle to fill your crown time. It keeps moving!\nTHE FINAL: only one player can win it.",
 	},
 	{
 		title = "Tips",

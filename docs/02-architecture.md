@@ -95,6 +95,10 @@ Lobby ─(enough players)─▶ Intermission ─▶ for each round:
 - Food Avalanche uses a map `start()` hook to spawn server-owned, unanchored food pieces tagged `Knockback`; the hook removes them when they reach the bottom, fall off or get old, and `cleanup()` removes the folder.
 - `Cosmetics.Collections` lists themed sets; `Cosmetics.byCollection(id)` and `collectionName(item)` read them. Items with no `collection` are "Classic".
 
+## Crown mode (after Phase 10)
+- `GameModes/Crown.luau` moves the map's `CrownZone` model between `def.crownSpots` with `PivotTo` (non-colliding, so teleporting it is safe), flashing it for 3 s before each hop. Every 0.2 s it adds crown time to contestants whose root is in the circle (`CrownLogic.inZone`), at half speed if more than 4 are inside. Reaching `crownGoal` calls `ctx.qualify`; `timeUp()` fills the rest with `CrownLogic.fill` (most crown time first, zero never qualifies).
+- Attributes `CrownTime` / `CrownGoal` on each contestant drive the HUD hint. Bots get a crown plan (`BotService.crownPlan`): the survive plan plus `goal` (the zone's part); `BotBrain._survive` heads for it only after a reaction delay once it moves.
+
 ## Security and performance (Phase 10)
 - The server trusts the client with its own character's movement (Roblox's normal network ownership), so it checks the result instead. `MovementValidator` samples each root part every `CheckInterval` and asks the pure `MovementCheck.step` for a verdict. A teleport is a sideways jump bigger than `MinTeleportDistance` at more than `TeleportSpeed`; speeding is over `SuspiciousSpeed` for `SustainTime`. Distances are measured from the previous sample; samples where the character didn't move don't restart the clock, so a lag freeze followed by a burst isn't a teleport.
 - On a strike the player is moved back to the last honest spot (sideways only, velocity zeroed, the client told through `Teleported`). `isTrusted(player)` is false for 3 s after a strike; `Race` checks it before counting a finish. Strikes fade one every `StrikeDecay` seconds; `KickStrikes` (0 = off) kicks.

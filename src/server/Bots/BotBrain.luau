@@ -84,6 +84,8 @@ function BotBrain.setPlan(self: any, plan: any)
 	self.door = nil
 	self.doorTried = {}
 	self.pad = nil
+	self.goalSeen = nil
+	self.goalNoticeAt = nil
 	self.target = nil
 	self.jumpAt = nil
 	self.progress = BotLogic.newProgress(-math.huge, os.clock())
@@ -239,6 +241,26 @@ function BotBrain._survive(self: any, now: number): Vector3?
 	local body = self.body
 	local pos = body.root.Position
 	local area = plan.area
+	local skipGroundCheck = false
+	if plan.goal and plan.goal.Parent then
+		-- Crown mode: follow the visible goal, but only after noticing it
+		-- moved (reaction time, sometimes slow), like a player would.
+		local goal = plan.goal.Position - plan.origin
+		if not self.goalSeen or MathUtil.flat(goal - self.goalSeen).Magnitude > 4 then
+			if not self.goalNoticeAt then
+				local delay = BotLogic.reactionDelay(self.bot.profile, self.rand) or 1.5
+				self.goalNoticeAt = now + delay + BotLogic.hesitation(self.bot.profile, self.rand)
+			elseif now >= self.goalNoticeAt then
+				self.goalSeen = goal
+				self.goalNoticeAt = nil
+				self.target = nil
+			end
+		end
+		if self.goalSeen then
+			area = { x = self.goalSeen.X, z = self.goalSeen.Z, radius = plan.goalRadius, margin = 0 }
+			skipGroundCheck = true -- the zone may sit on a terrace above us
+		end
+	end
 	local reached = self.target and MathUtil.flat(self.target - pos).Magnitude < 2.5
 	if not self.target or reached or now > self.targetUntil then
 		if reached and not plan.keepMoving and self.rng:NextNumber() < 0.5 then
@@ -248,7 +270,7 @@ function BotBrain._survive(self: any, now: number): Vector3?
 		for _ = 1, 6 do
 			local x, z = BotLogic.wanderPoint(area.x, area.z, area.radius, area.margin, self.bot.profile, self.rand)
 			local candidate = plan.origin + Vector3.new(x, 0, z)
-			if body:groundAt(candidate, 4) then
+			if skipGroundCheck or body:groundAt(candidate, 4) then
 				self.target = candidate
 				break
 			end

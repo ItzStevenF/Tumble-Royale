@@ -77,4 +77,7 @@ return {
 	{ "ReplicatedStorage.Shared.FootingLayout", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.FalseFooting", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.WallPanic", "ModuleScript" },
+	{ "ReplicatedStorage.Shared.CrownLogic", "ModuleScript" },
+	{ "ServerScriptService.Server.GameModes.Crown", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.CrownRush", "ModuleScript" },
 }

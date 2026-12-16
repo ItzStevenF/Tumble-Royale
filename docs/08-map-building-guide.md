@@ -43,6 +43,7 @@ Rules of thumb
 5. Optional extras in the definition table:
    - `fallEliminates = true` (Race): a fall knocks you out instead of respawning.
    - `start = function(loaded, ctx) ... return { update = function(dt) end, cleanup = function() end } end`: runs at GO for behaviour that changes during the round (see `SlimeEscape.luau`, `JumpFrenzy.luau`). `loaded.model` is the built map, `loaded.origin` its origin.
+   - Crown maps (`mode = "Crown"`): a Model named `CrownZone` with a PrimaryPart whose parts don't collide, touch or block raycasts, plus `crownSpots` (list of `{ x, y, z }`, y = ground top), and optionally `crownRadius`, `crownMoveEvery`, `crownGoal`. Give zone parts a `BaseTransparency` attribute so they can flash before a hop. See `CrownRush.luau`.
    - Survival maps (`mode = "Survival"`) need no `Finish`; give them a `Hazard` floor or let players fall into the void. `Build.spawnRing` places spawns round an arena.
 
 ## Adding a map built in Studio

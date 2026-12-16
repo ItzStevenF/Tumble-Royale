@@ -40,6 +40,11 @@ Wall Panic
 2. **Riding a rising wall** lifts you 10 studs; jumping off the top may land you on the next row or off the side. Check it's fun, not frustrating.
 3. **Bots have no plan for gaps**; they sidestep raised walls and hop when stuck. Watch for bots pinned against a wall for a long time.
 4. **45 physics-moved blocks** on one map. Check server FPS with F3 during a full round.
+Crown Rush and Crown mode
+1. **Not playtested.** Goal (15 s), hop time (14 s), circle size and the crowd rule are guesses.
+2. **Qualified players stay on the island** and can still push others (they no longer count toward crowding). If that feels mean, send them to the lobby on qualifying.
+3. **At time up only people with some crown time qualify**, so a round can end with fewer qualifiers than planned.
+4. **Bots walk straight at the circle**; a 3-stud terrace is a "low" obstacle they jump, but watch for bots stuck against a terrace side.
 
 ## Phase 10
 1. **Not playtested.** The movement check numbers (`Config.Validation`) are guesses. Fast legal moves we haven't thought of (a strong bounce pad sideways, a conveyor plus wind, a big knockback) could be flagged and pulled back. Set `Enforce = false` to only log while tuning; watch Output for `[MovementValidator]` lines.
