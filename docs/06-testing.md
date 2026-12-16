@@ -415,3 +415,11 @@ Performance and release
 - [ ] Reaching the temple gate finish qualifies you.
 - [ ] Bots cross the logs, jump over or wait at glowing tiles, and get past the idols some of the time; weaker ones fail more.
 - [ ] Other maps: bots behave as before (the `Danger` check only matters where a floor has that attribute).
+
+## Extra map: Toybox Trouble (race)
+- [ ] The giant toy blocks step up and down with small gaps; the two toy-train wagons in the middle row slide side to side together and carry you.
+- [ ] Falling to the carpet sends you back to the start or your checkpoint.
+- [ ] Toy cars drive back and forth in four lanes at different speeds and knock you away; the spinning-top posts between lanes stay out of the cars' way.
+- [ ] The mattress bounces you on every landing; the pillows push you; the mobile's arm sweeps round above the middle of the bed.
+- [ ] Reaching the nightstand finish qualifies you.
+- [ ] Bots cross the blocks and wagons, get through the cars some of the time and bounce over the bed.

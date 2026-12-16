@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Toybox Trouble
+1. **Not playtested.** Block heights (0 to 4), the 3-stud gaps, car speeds (2.4 to 3.8 s per trip) and the mattress bounce (50) are guesses.
+2. **The whole mattress is a Bouncy part**, so you bounce on every landing. If bots or players lose too much control, lower `MATTRESS_POWER` or make the mattress a normal floor with a few bounce pads.
+3. **Train wagons and toy cars are MovingPlatforms** that hover 0.1 above the floor or track. If one jams on something, check nothing overlaps its path.
 Jungle Jump
 1. **Not playtested.** Log spin (1.3 rad/s), the 3-stud gaps between logs, the spike cycle (4 s: 1 s glow, 1.4 s spikes up) and the idol swings are guesses.
 2. **Logs are physics parts on hinge motors.** If players stick to a log and get carried round, lower `LOG_SPEED`; if logs wobble, raise `Config.Surfaces.Spinner.DefaultTorque`.

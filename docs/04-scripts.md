@@ -61,6 +61,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
 | `Maps/FactoryFrenzy.luau` | Factory Frenzy: race against belts, sliding crates, presses and robot arms. |
 | `Maps/VolcanoRun.luau` | Volcano Run: outrun a lava flow past fire vents, falling rocks and crumbling crust (falls knock you out). |
+| `Maps/ToyboxTrouble.luau` | Toybox Trouble: giant toy blocks, toy cars and a bouncing bed in a huge bedroom. |
 | `Maps/JungleJump.luau` | Jungle Jump: rolling logs over a river, a temple hall of spike traps, and swinging stone idols. |
 | `Maps/CandyCatastrophe.luau` | Candy Catastrophe: race through sticky syrup, spinning lollipops and sliding gummy blocks. |
 | `Maps/SpaceScramble.luau` | Space Scramble: low-gravity race over floating rocks, an orbit deck with sweepers, and falling star tiles. |
