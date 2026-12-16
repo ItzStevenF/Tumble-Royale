@@ -388,3 +388,12 @@ Performance and release
 - [ ] After leaving the map (finish, elimination or respawn in the lobby) gravity is normal again.
 - [ ] Both checkpoints and the finish work.
 - [ ] Bots float like players, take both sides on the first and last rock rows, and most reach the finish.
+
+## Extra map: Candy Catastrophe (race)
+- [ ] The syrup floor slows you to under half speed; stepping onto the checkpoint platform gives full speed back.
+- [ ] Gumdrops bounce you high, and you move at full speed while in the air from one.
+- [ ] The two candy-cane sweepers turn without touching each other.
+- [ ] The lollipops spin and carry you; the 2-stud gaps can be jumped; the chocolate sends you back to checkpoint 1.
+- [ ] Gummy blocks slide across and knock you back; the caramel strip slows you between them.
+- [ ] Both checkpoints and the finish work.
+- [ ] Bots are slowed in the syrup and caramel too, and most finish.

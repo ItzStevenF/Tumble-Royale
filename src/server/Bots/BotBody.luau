@@ -6,8 +6,8 @@
 	    low bar ahead, which moving obstacles are close
 	  * reactions players get from client-side SurfaceEffects, done here
 	    for server-owned bots: Knockback (stumble), Bouncy (launch) and
-	    WindZone drift (so bots get blown around exactly like players) and
-	    LowGravity lift
+	    WindZone drift (so bots get blown around exactly like players),
+	    LowGravity lift and Sticky floors
 	  * animations: the standard Roblox R15 walk/run/jump/fall/idle set
 	    (Config.Bots.Animations), switched by Humanoid state
 
@@ -105,6 +105,7 @@ function BotBody.new(character: Model)
 		-- Bot.luau sets the bot's own run speed before the body exists.
 		baseSpeed = humanoid.WalkSpeed,
 		lift = nil :: VectorForce?,
+		stickyFactor = 1, -- set in react() from the floor under the bot
 	}, BotBody)
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
@@ -312,8 +313,9 @@ function BotBody.move(self: any, direction: Vector3)
 	-- Fold wind into the Humanoid's own movement, exactly like the client's
 	-- MovementController does for players, so bots get no free pass.
 	local drift = self:windDrift()
+	local speed = self.baseSpeed * self.stickyFactor
 	if drift.Magnitude > 0.01 then
-		local desired = wanted * self.baseSpeed + drift
+		local desired = wanted * speed + drift
 		local magnitude = desired.Magnitude
 		if magnitude > 0.01 then
 			humanoid.WalkSpeed = magnitude
@@ -321,7 +323,7 @@ function BotBody.move(self: any, direction: Vector3)
 			return
 		end
 	end
-	humanoid.WalkSpeed = self.baseSpeed
+	humanoid.WalkSpeed = speed
 	humanoid:Move(wanted)
 end
 
@@ -341,6 +343,11 @@ function BotBody.react(self: any, now: number)
 	self:_updateLift()
 	-- Bounce pads.
 	local floor = self:groundAt(root.Position, 3)
+	-- Sticky floors slow the bot like a player (kept while airborne).
+	if floor then
+		local part = floor.Instance :: BasePart
+		self.stickyFactor = if isTagged(part, Tags.Sticky) then attr(part, "SpeedFactor", cfg.Sticky.DefaultSpeedFactor) else 1
+	end
 	if floor and isTagged(floor.Instance :: BasePart, Tags.Bouncy) and now - self.lastBounce > cfg.Bouncy.Cooldown then
 		if root.AssemblyLinearVelocity.Y <= 5 then
 			self.lastBounce = now

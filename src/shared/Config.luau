@@ -103,6 +103,9 @@ Config.Surfaces = {
 	Wind = {
 		DefaultStrength = 14, -- drift speed (studs/s) added inside a wind zone
 	},
+	Sticky = {
+		DefaultSpeedFactor = 0.45, -- run speed multiplier on a Sticky floor
+	},
 	LowGravity = {
 		-- Fraction of normal gravity inside a LowGravity zone. At 0.55 a
 		-- running jump goes about 25 studs and 14 high (normal: 14 and 7.6).

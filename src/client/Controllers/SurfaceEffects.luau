@@ -9,6 +9,7 @@
 	  WindZone    while inside the volume you drift in its Direction
 	  LowGravity  while inside the volume an upward force cancels part of
 	              gravity, so you jump higher and farther and fall slowly
+	  Sticky      standing on it slows your running (SpeedFactor)
 
 	Server-side surfaces (Slippery, Conveyor, Spinner motion,
 	MovingPlatform, Hazard) are in server/Services/SurfaceService.
@@ -200,6 +201,22 @@ local function updateLowGravity(root: BasePart)
 	lift.Enabled = true
 end
 
+-- Sticky floors: slow running while standing on one. While airborne the
+-- last floor still counts (bots work the same way), so hopping through
+-- syrup doesn't dodge it.
+local function updateSticky()
+	local ground = Movement.getGroundPart()
+	if not ground or not ground.Parent then
+		return -- in the air: keep whatever the last floor said
+	end
+	local factor: number? = nil
+	local model = ground:FindFirstAncestorOfClass("Model")
+	if ground:HasTag(Tags.Sticky) or (model ~= nil and model:HasTag(Tags.Sticky)) then
+		factor = attr(ground, "SpeedFactor", cfg.Sticky.DefaultSpeedFactor)
+	end
+	Movement.setSpeedScale("Sticky", factor)
+end
+
 function SurfaceEffects.init(movementController)
 	Movement = movementController
 	trackTag(Tags.Knockback, knockbackParts, function()
@@ -217,6 +234,7 @@ function SurfaceEffects.init(movementController)
 		checkKnockback(r.root)
 		updateWind(r.root)
 		updateLowGravity(r.root)
+		updateSticky()
 	end)
 end
 

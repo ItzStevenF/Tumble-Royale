@@ -87,4 +87,5 @@ return {
 	{ "ServerScriptService.Server.Maps.WindTunnel", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.PiratePanic", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.SpaceScramble", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.CandyCatastrophe", "ModuleScript" },
 }

@@ -69,6 +69,7 @@ type Rig = {
 	lastFallSpeed: number,
 	facing: Vector3,
 	drift: { [string]: Vector3 },
+	speedScale: { [string]: number }, -- named slow-downs (sticky floors), multiplied
 	frozen: boolean, -- server holds us still (round intro / countdown)
 }
 
@@ -228,6 +229,9 @@ local function step(dt: number)
 		local speed = MathUtil.lerp(M.StartSpeed, M.MaxSpeed, r.runTime / M.RampTime)
 		if state == "Staggered" then
 			speed *= M.HardLanding.SlowFactor
+		end
+		for _, scale in r.speedScale do
+			speed *= scale
 		end
 
 		-- Fold external drift (wind) into the Humanoid's own movement so
@@ -401,6 +405,7 @@ local function onCharacterAdded(character: Model)
 		lastFallSpeed = 0,
 		facing = MathUtil.flatUnit(root.CFrame.LookVector, Vector3.zAxis),
 		drift = {},
+		speedScale = {},
 		frozen = false,
 	}
 	machine.onChange = function(newState, oldState)
@@ -484,6 +489,15 @@ function MovementController.setDrift(source: string, velocity: Vector3?)
 		return
 	end
 	r.drift[source] = velocity
+end
+
+-- Named speed multipliers (sticky floors). nil removes.
+function MovementController.setSpeedScale(source: string, scale: number?)
+	local r = rig
+	if not r then
+		return
+	end
+	r.speedScale[source] = scale
 end
 
 function MovementController.getGroundPart(): BasePart?

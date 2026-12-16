@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Candy Catastrophe and the Sticky tag
+1. **Not playtested.** Syrup at 0.45 and caramel at 0.55 of run speed are guesses; the swamp is 54 studs long, so wading it takes about 5 s.
+2. **Sticky lasts while airborne** after leaving a sticky floor, so hopping doesn't dodge it; landing on a normal floor or a gumdrop clears it. Check that feels right.
+3. **Gumdrops are bounce pads 0.3 above the syrup.** Bouncing from one gives full speed in the air. If the swamp is too easy, space them farther apart.
+4. **Gummy blocks are moving Knockback walls.** Check two blocks in a row never touch (they're 1 stud apart front to back).
 Pirate Panic
 1. **Not playtested.** Ship speeds, the 4-stud gaps between rows, cannon timing (3.2 s down to 1.8 s) and the deck's roll (5 degrees) are guesses.
 2. **Ships are physics-moved models** (hull plus welded bow, stern, mast and sail). Check riders move with the ship and don't slide off at the turn-around, and that the welded parts don't wobble.
