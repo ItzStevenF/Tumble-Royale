@@ -31,6 +31,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `StageLogic.luau` | Spotlight Stage rules: tile rings, blackout wedges, curtain calls, timings. Unit-tested. |
 | `FreezeLogic.luau` | Freeze Tag rules: how many Frosters, thaw progress, who wins, HUD texts. Unit-tested. |
 | `StatueLogic.luau` | Watcher-light rules (Midnight Museum): the green/amber/red cycle, who is caught, bot reaction. Unit-tested. |
+| `MeteorLogic.luau` | Meteor Meadow rules: wave timing and size, which tiles, how the meteor falls. Unit-tested. |
 | `PadLogic.luau` | Pad Grab rules: how many pads light up, who holds which pad, who is out, HUD texts. Unit-tested. |
 | `CollectLogic.luau` | Collection rules: free spots, reach test, time-up ranking, which star a bot goes for, HUD texts. Unit-tested. |
 | `CrownLogic.luau` | Crown mode maths: in-zone test, crowd rate, next spot, time-up ranking, texts. Unit-tested. |
@@ -76,6 +77,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/MeteorMeadow.luau` | Meteor Meadow: Survival on a tile meadow; start() drops meteors on glowing tiles. |
 | `Maps/LilyLagoon.luau` | Lily Lagoon: Pad Grab on lily pads over water (every move is a jump). |
 | `Maps/MidnightMuseum.luau` | Midnight Museum: race that freezes when the Watchman's eye is red (start() runs the light and sends movers back). |
 | `Maps/HedgeHollow.luau` | Hedge Hollow: Freeze Tag in a hedge garden (tall hedges, fountain, corner sprinklers that bounce you over). |

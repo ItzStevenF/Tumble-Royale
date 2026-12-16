@@ -66,6 +66,11 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Meteor Meadow
+1. **Not playtested.** Warning 1.6 s, waves every 3.2 s down to 1.4 s, one more tile every 15 s: all guesses. If the round ends too early or too late, change `MeteorLogic`.
+2. **Meteors move by setting their position every frame on the server** (at most a few at once). If they look choppy, move the animation to the client.
+3. **The explosion is only for show** (no push, no harm). If you'd like a knockback near the landing, add a `Knockback` zone for a moment instead of using the explosion's blast.
+4. **Bots step off glowing tiles** after their reaction time, so slow bots sometimes don't make it. That's intended.
 Lily Lagoon
 1. **Not playtested.** Gaps are 3.5 to 5 studs; `padGrab` is 6 s (5 on the flat maps). If almost nobody reaches a pad in time, raise `padGrab`.
 2. **Bots jump gaps here** because of `botHopGaps`. Watch for bots jumping into the water over and over; if they do, the gap check in `BotBrain._reflexes` may need a longer look-ahead for small islands.

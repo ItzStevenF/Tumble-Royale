@@ -624,3 +624,11 @@ Performance and release
 - [ ] The reed on the middle lily pad sweeps without hitting the flower or snagging.
 - [ ] Bots hop between lily pads while wandering and when running for a pad, and don't keep falling in.
 - [ ] As a final (1 to win), the last pad holder wins.
+
+## New map: Meteor Meadow (survival)
+- [ ] About 4 s after GO the first tile glows orange and a burning rock falls onto it; the tile disappears when it lands.
+- [ ] Standing on a tile when it goes drops you into the pit and knocks you out.
+- [ ] The explosion doesn't push or hurt anyone.
+- [ ] Waves come faster and with more tiles as the round goes on, but at least 12 tiles are always left.
+- [ ] Bots step off glowing tiles (slow bots sometimes don't) and never wander onto a gap.
+- [ ] As a final, the last player standing wins.
