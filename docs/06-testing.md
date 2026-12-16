@@ -632,3 +632,12 @@ Performance and release
 - [ ] Waves come faster and with more tiles as the round goes on, but at least 12 tiles are always left.
 - [ ] Bots step off glowing tiles (slow bots sometimes don't) and never wander onto a gap.
 - [ ] As a final, the last player standing wins.
+
+## New map: Lighthouse Isle (crown)
+- [ ] The gold circle starts on a rock and hops between the three rocks and three beach spots.
+- [ ] The wave sweeps right across the island and back; it knocks you over if you don't jump it.
+- [ ] Standing on a rock, the wave passes under you without touching you.
+- [ ] You can hop onto a rock from a standstill.
+- [ ] The lighthouse beam turns and doesn't block anyone; the tower itself is solid.
+- [ ] Falling into the sea respawns you.
+- [ ] Bots follow the circle onto the rocks and jump the wave (sometimes late).

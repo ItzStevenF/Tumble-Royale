@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Lighthouse Isle
+1. **Not playtested.** The wave is 2 high and crosses the island every 7 s each way, Force 35. If it knocks people into the sea too often, lower its Force or slow it (the period is 14).
+2. **The wave passes through the lighthouse and rocks** (they're all anchored). It's meant to read as water; if it looks wrong, make it transparent where it overlaps, or shorten it.
+3. **Rocks are 2.5 high, just above the wave.** Check you can hop up from a standstill and that the wave really doesn't touch you up there.
 Meteor Meadow
 1. **Not playtested.** Warning 1.6 s, waves every 3.2 s down to 1.4 s, one more tile every 15 s: all guesses. If the round ends too early or too late, change `MeteorLogic`.
 2. **Meteors move by setting their position every frame on the server** (at most a few at once). If they look choppy, move the animation to the client.

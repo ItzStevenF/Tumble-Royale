@@ -77,6 +77,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/LighthouseIsle.luau` | Lighthouse Isle: Crown on an island with a sweeping wave and three rocks just above it. |
 | `Maps/MeteorMeadow.luau` | Meteor Meadow: Survival on a tile meadow; start() drops meteors on glowing tiles. |
 | `Maps/LilyLagoon.luau` | Lily Lagoon: Pad Grab on lily pads over water (every move is a jump). |
 | `Maps/MidnightMuseum.luau` | Midnight Museum: race that freezes when the Watchman's eye is red (start() runs the light and sends movers back). |
