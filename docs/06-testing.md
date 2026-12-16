@@ -580,3 +580,11 @@ Performance and release
 - [ ] The four sleds slide along the bottom ring without touching each other at the corners, and knock you aside.
 - [ ] The 2-stud steps are easy to hop, for players and bots.
 - [ ] Spawns are on the second tier, facing the middle.
+
+## New map: Treadmill Tumble (survival)
+- [ ] The belt carries you toward the open front edge, and gets faster over the round.
+- [ ] You can't get off the sides or over the back wall; only the front edge drops you into the pit (and knocks you out).
+- [ ] The three sliders cross the belt without dragging along it, and knock you back.
+- [ ] The rest islands hold still, crumble after a moment, and come back about 4 s later.
+- [ ] Nobody spawns on an island or in a slider lane.
+- [ ] Bots walk against the belt; slower bots get carried off as it speeds up.

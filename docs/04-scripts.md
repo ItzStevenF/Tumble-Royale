@@ -72,6 +72,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/SeesawShowdown.luau` | Seesaw Showdown: Hot Bomb on one big board tagged Tilter, with rails and barrels welded on. |
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
+| `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
 | `Maps/RooftopRush.luau` | Rooftop Rush: race over city roofs (wrecking balls, cradles, air vents, glass skybridge). |
 | `Maps/BubbleBathBash.luau` | Bubble Bath Bash: race across a bathtub (soap slide, sponges, low-gravity bubbles, spinning plug). |
 | `Maps/ShadeShift.luau` | Shade Shift: survival where a board calls a colour and every other colour of tile drops. |

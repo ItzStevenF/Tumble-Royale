@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Treadmill Tumble
+1. **Not playtested.** Belt speed 8 rising to 15 over 75 s is a guess (run speed is about 23). If nobody ever falls, raise `BELT_MAX`; if everyone falls in the first minute, lower it.
+2. **The belt is one Conveyor part** whose speed start() changes in 0.25 steps. If players feel a jolt at each step, make the steps smaller.
+3. **Bots walk against the belt** because the map sets `botKeepMoving`. If they still drift off too early, move `botArea` further back.
 Temple Tiles
 1. **Not playtested.** 144 stones across four tiers; sled speed (6 s per trip) and the sun bar's speed are guesses.
 2. **The sleds sit 0.1 above the stones** so they slide without rubbing; if they wobble, raise them a little.
