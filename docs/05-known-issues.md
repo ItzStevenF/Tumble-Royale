@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Hedge Hollow
+1. **Not playtested.** Sprinkler power 65 should throw you about 10 studs up, over the 6-high hedges. If you can't clear them, raise the power.
+2. **Hedges can block a chasing bot** for a moment: bots steer straight at what they chase. A wander target lasts a second or two and stuck bots hop and sidestep, so they shouldn't stay stuck, but Froster bots may be weaker here than on Snowdrift Yard. That's acceptable (it favours runners who use the corners).
+3. **Thaw time is 2.5 s here** (2 s in the yard), because hiding is easier. Tune `thawTime` on the map.
 Freeze Tag and Snowdrift Yard
 1. **Not playtested.** Freeze range 4, thaw range 5 and thaw time 2 s are guesses. If Frosters never win, raise `freezeShare` or `thawTime` on the map; if they always win, lower them.
 2. **A frozen player's root is anchored on the server.** The client may still try to move it for a moment (network ownership); check frozen players don't jitter, and that they move again straight after thawing.

@@ -599,3 +599,10 @@ Performance and release
 - [ ] A frozen player who falls (or is moved) respawns still frozen; a free one respawns free.
 - [ ] Bots: Froster bots chase, Runner bots run from Frosters and come back to thaw friends nearby. None of them teleport.
 - [ ] Snowdrift Yard: nobody can leave over the walls; trees and the igloo block you, the needles don't; the ice patches are slippery; nobody spawns inside a tree or on ice.
+
+## New map: Hedge Hollow (Freeze Tag)
+- [ ] You can't see over or jump over the hedges; you can hop onto the fountain basin.
+- [ ] The corner sprinklers throw you high enough to clear a hedge.
+- [ ] The ring where everyone spawns is an open track with no hedge across it; nobody spawns inside a hedge.
+- [ ] Nobody can leave over the outer wall.
+- [ ] Bots don't stay stuck against a hedge for more than a few seconds.
