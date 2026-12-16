@@ -82,4 +82,5 @@ return {
 	{ "ServerScriptService.Server.Maps.CrownRush", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.IceLogic", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.IceBreaker", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.FactoryFrenzy", "ModuleScript" },
 }

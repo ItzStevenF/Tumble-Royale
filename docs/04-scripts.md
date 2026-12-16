@@ -57,6 +57,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/FoodAvalanche.luau` | Food Avalanche: race up a hill while giant food rolls down (Phase 9). |
 | `Maps/TiltTrouble.luau` | Tilt Trouble: race across rocking platforms (Phase 9). |
 | `Maps/WallPanic.luau` | Wall Panic: race down a hall where wall blocks rise and sink in waves. |
+| `Maps/FactoryFrenzy.luau` | Factory Frenzy: race against belts, sliding crates, presses and robot arms. |
 | `Maps/IceBreaker.luau` | Ice Breaker: survival on slippery ice; crack lines break slabs in waves. |
 | `Maps/CrownRush.luau` | Crown Rush: Crown mode on a round island with terraces, sweeper and bumpers. |
 | `Maps/FalseFooting.luau` | False Footing: race over stepping pads where some drop away; held pads glow. |

@@ -348,3 +348,12 @@ Performance and release
 - [ ] The sweeper on the island pushes people off it.
 - [ ] Bots slide around, move off white slabs, and some fall in.
 - [ ] Last Tile and Jump Frenzy bots still play normally after the bot change.
+
+## Extra map: Factory Frenzy (race)
+- [ ] Dock belts carry you back toward the start (middle one fastest); you can still run forward on all three.
+- [ ] Crates slide across the belts and knock into you; they don't get dragged or stuck.
+- [ ] The press belt pushes you toward the open side; the wall on the other side holds you.
+- [ ] Presses slam down and knock you away; they never hit their frames or jam.
+- [ ] Robot arms in the Sorting Bay turn in opposite directions and knock people around.
+- [ ] Both checkpoints and the finish work; falls return you to the last checkpoint.
+- [ ] Bots get through all three sections; some take the wall-side lane past the presses.

@@ -50,6 +50,11 @@ Ice Breaker
 2. **Slabs shake by moving their CFrame** for 1.8 s. Someone standing on one may jitter slightly; that's part of the warning, but check it isn't nauseating.
 3. **The snow island never breaks**, so a crowd can camp there; the sweeper is meant to stop that. If rounds stall, add a second sweeper or shrink the island.
 4. **Bot change for every survival map:** bots now drop a target whose ground is gone or marked `Cracked`. Check Last Tile and Jump Frenzy bots still behave.
+Factory Frenzy
+1. **Not playtested.** Belt speeds (7 / 11 / 9) and press timing are guesses. The middle dock belt at 11 is about half your top speed; if it feels like running in place, lower it.
+2. **Crates hover 0.2 studs above the belts** so the belts don't drag them. If they still catch, raise them a little.
+3. **Press heads are Knockback parts that move.** Standing under one as it comes down knocks you sideways (no squashing). Check it never pins someone against the belt.
+4. **Bots on the press belt** steer against the push automatically (they aim at a point), but slow bots may get pushed off often.
 
 ## Phase 10
 1. **Not playtested.** The movement check numbers (`Config.Validation`) are guesses. Fast legal moves we haven't thought of (a strong bounce pad sideways, a conveyor plus wind, a big knockback) could be flagged and pulled back. Set `Enforce = false` to only log while tuning; watch Output for `[MovementValidator]` lines.
