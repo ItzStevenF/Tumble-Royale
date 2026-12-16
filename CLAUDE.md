@@ -1,0 +1,68 @@
+# CLAUDE.md: Tumble Royale
+
+Read this first. It tells an AI agent (Claude Code or similar) everything needed to pick up this project.
+
+## What this is
+
+Tumble Royale is an original multiplayer party battle royale for Roblox: chaotic obstacle courses and survival rounds, players eliminated round by round until one champion remains. Inspired by the genre (Fall Guys-like), but every character, map, sound, name and layout must be original. Never copy Fall Guys assets, map geometry, music or branding.
+
+The full design brief from the owner is in `docs/01-game-design.md`. The owner's priority order is: fun gameplay, responsive movement, reliable multiplayer, replayability, visuals, performance, customization, progression, more content, monetization.
+
+## Golden rules
+
+1. **Nothing here has been playtested in Roblox Studio yet** unless `docs/06-testing.md` says so. Code was written and checked outside Studio (lint, format, unit tests, place build). Treat every phase as "written, build-checked, not Studio-tested" until someone runs its checklist.
+2. Never claim a feature is tested unless it actually ran in Studio. Record results in `docs/06-testing.md`.
+3. Server is authoritative for outcomes (qualification, elimination, currency, data). The client owns its own character's physics (Roblox default), so movement code runs on the client and the server validates.
+4. All tuning numbers go in `src/shared/Config.luau`, never hard-coded in systems.
+5. Map behaviour comes from CollectionService tags + attributes (`src/shared/Tags.luau`), not per-map scripts.
+6. Keep the code modular: one service/controller per file, each with a header comment explaining what it does.
+7. Update the docs in `docs/` when you change behaviour, and tick the testing checklist when you verify something.
+
+## Toolchain
+
+Tools are pinned in `rokit.toml` (Rojo 7.7.1, Selene 0.33.0, StyLua 2.7.0, Lune 0.11.2).
+
+```bash
+rokit install                                   # once, installs the pinned tools
+rojo build -o build/TumbleRoyale.rbxl           # build a place file
+rojo serve                                      # live-sync into Studio (Rojo plugin)
+selene src                                      # lint (uses roblox_offline.yml std)
+stylua src                                      # format (stylua --check src to verify)
+lune run tests/run                              # unit tests for pure modules
+lune run tests/check-place                      # checks the built place: structure + every script compiles
+```
+
+Run all five checks before every commit. `build/` is git-ignored.
+
+## How to test in Studio (short version)
+
+1. Install the Rojo Studio plugin (Studio > Toolbox > Plugins, search "Rojo", by rojo-rbx). Or open `build/TumbleRoyale.rbxl` directly.
+2. Run `rojo serve` in this folder, open a new Baseplate in Studio, click Rojo > Connect.
+3. Delete the default Baseplate part (the test arena builds itself at runtime).
+4. Press Play (solo) or Test > Clients and Servers (2+ players) and follow the checklist for the current phase in `docs/06-testing.md`.
+
+Full step by step: `docs/06-testing.md`.
+
+## Layout
+
+```
+default.project.json        Rojo mapping (see below)
+src/shared/   -> ReplicatedStorage.Shared              (both sides)
+src/server/   -> ServerScriptService.Server            (init.server.luau + Services/)
+src/client/   -> StarterPlayer.StarterPlayerScripts.Client (init.client.luau + Controllers/)
+tests/        Lune unit tests and place checks (not synced into the game)
+docs/         Design, architecture, roadmap, testing, decisions
+```
+
+Server services: modules with optional `init()` (no yielding) and `start()`. Order is in `src/server/init.server.luau`.
+Client controllers: modules with `init(...)`, wired in `src/client/init.client.luau`.
+
+Architecture detail: `docs/02-architecture.md`. Script-by-script reference: `docs/04-scripts.md`.
+
+## Current status
+
+See `docs/03-roadmap.md` for the full phase list and status of each phase. The latest phase written is listed at the top of that file.
+
+## Next steps
+
+Always: the next unchecked phase in `docs/03-roadmap.md`, and any open item in `docs/05-known-issues.md`. If the owner has playtested, fix reported issues before adding features.

@@ -1,0 +1,13 @@
+# Known issues and risks
+
+Nothing below has been confirmed in Studio yet; these are the things most likely to need tuning or fixing when it is.
+
+## Phase 1
+1. **Not playtested.** All movement numbers are first guesses. Expect to tune `Config.Movement` after the first session.
+2. **Dive uses the Humanoid `Physics` state.** Default Roblox animations won't show a dive pose; the body is tilted by an `AlignOrientation`. Custom dive/stumble animations arrive with the custom character (Phase 7). Check that the character never gets stuck lying down (there are safety timers: dive auto-recovers after 2.5 s, stumble after its time + 2 s in the air).
+3. **Default avatars.** The brief wants original rounded characters (Blender). Until Phase 7, players use their Roblox avatars. R6 and R15 should both work (only HumanoidRootPart is assumed) but R15 is the target.
+4. **Wind on the ground** is folded into the Humanoid's move direction. If it feels too weak or too strong, change `Strength` on the zone or `Config.Surfaces.Wind.DefaultStrength`.
+5. **Knockback detection** is a per-frame overlap box (4.5 x 6 x 4.5 studs) around the root part on the client. Very fast thin obstacles could pass through between frames; if so, enlarge the box or add swept checks.
+6. **Moving platforms** follow an AlignPosition target (Responsiveness 60). They may lag their sine path slightly; fine for gameplay, but a timed puzzle needing exact positions should use a different driver.
+7. **Selene std is offline** (`roblox_offline.yml`): it knows Roblox globals but not every API member, so it won't catch misspelled Roblox properties. Studio's Script Analysis will. With internet access you can set `std = "roblox"` in `selene.toml` for full checks.
+8. **No Luau type-checking was run** (luau-lsp/luau-analyze weren't available in the build environment). Open the scripts in Studio and check the Script Analysis window for warnings.

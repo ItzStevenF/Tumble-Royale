@@ -1,0 +1,67 @@
+--!strict
+--[[
+	Remotes
+	=======
+	One place that declares every RemoteEvent / RemoteFunction.
+	The server creates them at startup; clients wait for them.
+
+	Usage:
+		local Remotes = require(ReplicatedStorage.Shared.Remotes)
+		local knock = Remotes.get("Knockback") -- RemoteEvent
+
+	Never trust data a client sends through these. Validate on the server.
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local FOLDER_NAME = "Remotes"
+
+-- name -> class. Add new remotes here.
+local DEFINITIONS: { [string]: string } = {
+	-- server -> client: apply a knockback to your own character
+	-- args: (velocityChange: Vector3, stunTime: number?)
+	Knockback = "RemoteEvent",
+}
+
+local Remotes = {}
+
+local function getFolder(): Folder
+	if RunService:IsServer() then
+		local folder = ReplicatedStorage:FindFirstChild(FOLDER_NAME)
+		if not folder then
+			folder = Instance.new("Folder")
+			folder.Name = FOLDER_NAME
+			folder.Parent = ReplicatedStorage
+		end
+		return folder :: Folder
+	end
+	return ReplicatedStorage:WaitForChild(FOLDER_NAME) :: Folder
+end
+
+-- Server only: create every remote. Safe to call more than once.
+function Remotes.init()
+	assert(RunService:IsServer(), "Remotes.init is server only")
+	local folder = getFolder()
+	for name, className in DEFINITIONS do
+		if not folder:FindFirstChild(name) then
+			local remote = Instance.new(className)
+			remote.Name = name
+			remote.Parent = folder
+		end
+	end
+end
+
+-- Get a remote by name (waits on the client until the server made it).
+function Remotes.get(name: string): Instance
+	assert(DEFINITIONS[name], "Unknown remote: " .. name)
+	local folder = getFolder()
+	if RunService:IsServer() then
+		local remote = folder:FindFirstChild(name)
+		assert(remote, "Remotes.init() has not run yet")
+		return remote
+	end
+	return folder:WaitForChild(name)
+end
+
+return Remotes

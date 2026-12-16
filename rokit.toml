@@ -1,0 +1,8 @@
+# Tool versions for this project. On the Mac:
+#   1. Install Rokit:  curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+#   2. In this folder:  rokit install
+[tools]
+rojo = "rojo-rbx/rojo@7.7.1"
+selene = "Kampfkarren/selene@0.33.0"
+stylua = "JohnnyMorganz/StyLua@2.7.0"
+lune = "lune-org/lune@0.11.2"

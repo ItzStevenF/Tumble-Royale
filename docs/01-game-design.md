@@ -1,0 +1,43 @@
+# Game design (working summary)
+
+Source of truth for intent: `00-original-brief.md`.
+
+## Pitch
+Up to 24 rounded, wobbly contestants race and survive through randomly picked rounds. Each round cuts the field until one champion is left. Matches last 8 to 12 minutes. Funny, readable, fair, and quick to jump back into.
+
+## Match structure (target)
+| Round | Players in | Qualify |
+|------|-----------|---------|
+| 1 | 24 | 16 |
+| 2 | 16 | 10 |
+| 3 | 10 | 5 |
+| Final | 5 | 1 |
+
+With fewer players the counts scale down (see `src/shared/MatchRules.luau` once Phase 2 lands). Development targets 12-player matches first.
+
+## Core verbs
+Run, jump, dive, get knocked over, get up fast. Movement must work equally on PC, mobile and console.
+
+| Action | PC | Gamepad | Touch |
+|-------|----|---------|-------|
+| Move | WASD / arrows | Left stick | Thumbstick |
+| Jump | Space | A | Jump button |
+| Dive | Left Ctrl or E | X or B | DIVE button |
+| Get up faster | Space (mash) | A (mash) | Jump (mash) |
+| Camera | Right-drag / mouse | Right stick | Drag |
+
+## Movement feel (Phase 1)
+- Run speed ramps 15 to 23 studs/s over 0.35 s: quick to start, momentum at full speed.
+- Jump 7.6 studs high, slightly floaty gravity (170). Coyote time and jump buffer (0.12 s each) make jumps forgiving.
+- Dive: forward lunge (40 studs/s), one per airtime, short belly slide, quick get-up. Crosses gaps a jump can't.
+- Knockback: small pushes just move you; big hits knock you over for 0.45 to 1.4 s depending on strength. Mashing jump gets you up sooner. 0.6 s grace after getting up so you can't be chain-stunned.
+- Very hard landings cause a short stagger (slower for 0.25 s), never a full knock-over.
+
+## Round types (game modes)
+Race, Survival, Team, Collection, Final. Each mode is a module with the same interface so new modes plug in without touching the round system (`02-architecture.md`).
+
+## Maps
+First five: Spin City (race), Last Tile (survival), Slime Escape (race/survival), Door Disaster (race), Jump Frenzy (survival/final). Then 15 more from the brief. All layouts original.
+
+## Art direction
+Rounded shapes, saturated party colours, soft lighting, clear obstacle readability (hazards warm: orange/pink; safe floors cool: lilac/white). Custom characters (Blender) come in Phase 7; until then default avatars stand in.

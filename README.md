@@ -1,0 +1,31 @@
+# Tumble Royale
+
+An original party battle royale for Roblox: up to 24 wobbly contestants race and survive through random rounds until one champion is left.
+
+**Status:** Phase 1 (movement, camera, test arena) is written and build-checked but **not yet tested in Roblox Studio**. See `docs/03-roadmap.md`.
+
+## Quick start (Mac)
+```bash
+curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash   # once
+rokit install            # installs Rojo, Selene, StyLua, Lune at the pinned versions
+rojo serve               # then in Studio: Rojo plugin > Connect
+```
+Or build a place file: `rojo build -o build/TumbleRoyale.rbxl` and open it in Studio.
+
+Studio test steps and per-phase checklists: `docs/06-testing.md`.
+
+## For AI agents
+Start with `CLAUDE.md`.
+
+## Docs
+| File | What |
+|------|------|
+| `docs/00-original-brief.md` | The owner's full design brief |
+| `docs/01-game-design.md` | Working game design summary |
+| `docs/02-architecture.md` | How the code is organised |
+| `docs/03-roadmap.md` | Phases and status |
+| `docs/04-scripts.md` | Every script, one line each |
+| `docs/05-known-issues.md` | Known bugs and risks |
+| `docs/06-testing.md` | How to test + checklists + results log |
+| `docs/07-design-decisions.md` | Why things are the way they are |
+| `docs/08-map-building-guide.md` | Tags and attributes for building maps |
