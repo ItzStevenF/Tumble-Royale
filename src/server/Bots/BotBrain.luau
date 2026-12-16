@@ -163,6 +163,10 @@ end
 -- Shared reflexes for any plan moving in `direction`.
 function BotBrain._reflexes(self: any, direction: Vector3, now: number, avoidGaps: boolean)
 	local body = self.body
+	-- Arenas made of islands (Lily Lagoon): jump the gaps, as in a race.
+	if self.plan.hopGaps then
+		avoidGaps = false
+	end
 	if body:grounded() then
 		if body:gapAhead(direction, 3.5) and not body:gapAhead(direction, 1) then
 			if avoidGaps then

@@ -233,6 +233,8 @@ local function survivePlan(loaded: any, def: any): any
 		origin = loaded.origin,
 		area = area,
 		keepMoving = def.botKeepMoving == true,
+		-- Islands arena: jump gaps instead of turning back at them.
+		hopGaps = def.botHopGaps == true,
 	}
 end
 

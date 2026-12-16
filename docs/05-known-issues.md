@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Lily Lagoon
+1. **Not playtested.** Gaps are 3.5 to 5 studs; `padGrab` is 6 s (5 on the flat maps). If almost nobody reaches a pad in time, raise `padGrab`.
+2. **Bots jump gaps here** because of `botHopGaps`. Watch for bots jumping into the water over and over; if they do, the gap check in `BotBrain._reflexes` may need a longer look-ahead for small islands.
+3. **The pond respawns you on your spawn lily pad**, which might be one that's already claimed. That's fine: you still have to find a free one.
 Midnight Museum
 1. **Not playtested.** Timings (amber 0.9 s, red 2 to 3.5 s, green 1.5 to 5 s) and the 4 studs/s limit are guesses. If people are caught when they think they stopped, raise `GRACE` or `MOVE_LIMIT` in `StatueLogic`.
 2. **The server reads your speed from your character**, which your own client moves. With lag the server sees you a little late, so a player on a slow connection could be caught just after stopping. The 0.35 s grace is meant to cover that; check it with a laggy test client.

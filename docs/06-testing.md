@@ -616,3 +616,11 @@ Performance and release
 - [ ] Falling off a plank respawns you at checkpoint 2.
 - [ ] Nobody spawns behind the back wall or inside a plinth.
 - [ ] Bots stop for red most of the time, sometimes late; they start again for green, weave the plinths, zigzag the gallery and cross the middle plank.
+
+## New map: Lily Lagoon (Pad Grab)
+- [ ] Every ring lily pad has one grab pad, and all 24 pads sit flat on their lily pads.
+- [ ] Every gap can be jumped from a standing start; none can be walked across.
+- [ ] Falling into the water respawns you on a lily pad, still in the round.
+- [ ] The reed on the middle lily pad sweeps without hitting the flower or snagging.
+- [ ] Bots hop between lily pads while wandering and when running for a pad, and don't keep falling in.
+- [ ] As a final (1 to win), the last pad holder wins.

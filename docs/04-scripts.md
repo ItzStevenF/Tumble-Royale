@@ -76,6 +76,7 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Maps/PearlReef.luau` | Pearl Reef: Collection mode underwater, with low gravity, jellyfish bounce pads, an eel sweeper and a current. |
 | `Maps/TempleTiles.luau` | Temple Tiles: Team paint on a stepped temple, with sliding sleds and a sun bar on top. |
 | `Maps/TreadmillTumble.luau` | Treadmill Tumble: Survival on one big conveyor that speeds up (start()), with sliding blocks and crumbling rest islands. |
+| `Maps/LilyLagoon.luau` | Lily Lagoon: Pad Grab on lily pads over water (every move is a jump). |
 | `Maps/MidnightMuseum.luau` | Midnight Museum: race that freezes when the Watchman's eye is red (start() runs the light and sends movers back). |
 | `Maps/HedgeHollow.luau` | Hedge Hollow: Freeze Tag in a hedge garden (tall hedges, fountain, corner sprinklers that bounce you over). |
 | `Maps/SnowdriftYard.luau` | Snowdrift Yard: Freeze Tag in a walled snowy yard with pines, an igloo, snowbanks and ice patches. |
