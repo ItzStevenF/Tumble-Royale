@@ -74,7 +74,7 @@ Lily Lagoon fix
 1. **The flower in the middle no longer collides**, so the reed (an unanchored spinning bar) can't jam against it.
 Lighthouse Isle
 1. **Not playtested.** The wave is 2 high and crosses the island every 7 s each way, Force 35. If it knocks people into the sea too often, lower its Force or slow it (the period is 14).
-2. **The wave passes through the lighthouse and rocks** (they're all anchored). It's meant to read as water; if it looks wrong, make it transparent where it overlaps, or shorten it.
+2. **The wave doesn't collide** (it's an unanchored moving part, and anything solid in its way would jam it). Knockback is checked by overlap on the client, so it still knocks you. Check it really passes through the lighthouse and rocks without stopping.
 3. **Rocks are 2.5 high, just above the wave.** Check you can hop up from a standstill and that the wave really doesn't touch you up there.
 Meteor Meadow
 1. **Not playtested.** Warning 1.6 s, waves every 3.2 s down to 1.4 s, one more tile every 15 s: all guesses. If the round ends too early or too late, change `MeteorLogic`.

@@ -19,8 +19,9 @@
 	            radius 22, angles 30, 150 and 270
 	  wave      a 2-high, 4-thick wall of water 92 long that sweeps along x
 	            from one side of the island to the other and back every
-	            14 s (MovingPlatform + Knockback). It passes through the
-	            rocks below their tops and through the lighthouse.
+	            14 s (MovingPlatform + Knockback). It doesn't collide, so
+	            it passes through the rocks (below their tops) and the
+	            lighthouse; it knocks you by overlap, like every Knockback.
 	  crown     6 spots: one on each rock, three on the beach at radius
 	            32 between them
 	  spawns    a ring of 24, radius 35
@@ -102,8 +103,11 @@ local function build(model: Model, origin: Vector3)
 	end
 
 	-- The tide: a low wall of water sweeping along x.
-	local wave = Obstacles.movingWall(model, at(0, 1, 0), Vector3.new(4, 2, ISLAND + 8), ISLAND, 14, 0)
+	-- It doesn't collide (it's unanchored and has to pass through the
+	-- lighthouse and the rocks); knockback works by overlap, not contact.
+	local wave = Obstacles.movingWall(model, at(0, 1.1, 0), Vector3.new(4, 2, ISLAND + 8), ISLAND, 14, 0)
 	wave.Name = "Wave"
+	wave.CanCollide = false
 	wave.Color = WAVE
 	wave.Material = Enum.Material.Glass
 	wave.Transparency = 0.25
