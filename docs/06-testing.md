@@ -687,3 +687,11 @@ Performance and release
 - [ ] The pillow turns over the rug and knocks you; the toy car drives along the back wall, knocks you back and never jams.
 - [ ] Nobody spawns inside furniture; the walls keep everyone in.
 - [ ] Bots follow the circle onto the bed and couch and into the fort.
+
+## New map: Orchard Rush (Collection)
+- [ ] Apples appear beside the trees, on all three haystack tiers and in the corners, none inside a trunk.
+- [ ] Trunks block you; the leafy tops don't.
+- [ ] Each haystack tier is one easy hop; you can reach the top apple.
+- [ ] Both barrels roll smoothly along their lanes, knock you back, and never jam.
+- [ ] Nobody spawns inside the haystack or a tree; the fence keeps everyone in.
+- [ ] Bots collect apples, climb the haystack a tier at a time, and get bumped by barrels like players.

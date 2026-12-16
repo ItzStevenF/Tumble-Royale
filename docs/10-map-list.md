@@ -71,12 +71,13 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Frosty Fuse | `Maps/FrostyFuse.luau` | no | 4 | 1 | 60 |
 | Seesaw Showdown | `Maps/SeesawShowdown.luau` | no | 4 | 0.9 | 60 |
 
-## Collection (4)
+## Collection (5)
 
 | Map | File | Can be the final | Min players | Weight | Time limit (s) |
 | --- | --- | --- | --- | --- | --- |
 | Comet Hill | `Maps/CometHill.luau` | no | 2 | 1 | 90 |
 | Honey Hive | `Maps/HoneyHive.luau` | no | 1 | 1 | 100 |
+| Orchard Rush | `Maps/OrchardRush.luau` | no | 1 | 1 | 100 |
 | Pearl Reef | `Maps/PearlReef.luau` | no | 2 | 1 | 90 |
 | Star Catcher | `Maps/StarCatcher.luau` | no | 2 | 1 | 90 |
 
@@ -97,4 +98,4 @@ None of these maps has been tested in Roblox Studio unless `docs/06-testing.md` 
 | Mushroom Grove | `Maps/MushroomGrove.luau` | no | 3 | 1 | 80 |
 | Snowdrift Yard | `Maps/SnowdriftYard.luau` | no | 3 | 1 | 75 |
 
-Total: 53 maps.
+Total: 54 maps.

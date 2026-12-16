@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Orchard Rush
+1. **Not playtested.** Tree tops are no-collide, so you can see apples under them from above but the camera may sit inside the leaves near a tree. If that's annoying, make the leaves more transparent.
+2. **Barrels knock you back by overlap** (Force 40, Up 16) and never collide, so they can't jam on the fence or trees.
+3. **Apples beside the middle-line trees sit 3.5 studs from the trunk**; check none is hidden inside a trunk.
 Pillow Fort
 1. **Not playtested.** The bed and couch tops are 3 studs up (jump height is 7.6), so one hop. If bots miss the hop when the circle moves there, lower them to 2.5.
 2. **The fort spot is a tunnel 6.5 wide**, so one or two players can block it. That's the idea; if it makes the fort spot too easy to hold, shorten `crownMoveEvery` or drop the spot.
