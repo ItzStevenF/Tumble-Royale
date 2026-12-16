@@ -66,6 +66,10 @@ Space Scramble and the LowGravity tag
 2. **The lift is a VectorForce the client adds** to its own character. If an exploiter removes it they only get normal gravity, which is harder, so it's not a cheat risk. Check it turns off as soon as you leave the zone and after respawning.
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
+Clockwork Crown
+1. **Not playtested.** Hand speeds (0.35 and 0.8 rad/s), the 12 s hop and a 15 s goal are guesses.
+2. **The minute hand's bottom is 4.1 above the floor,** like Jump Frenzy's high beam: you have to dive under it. If players clip it while standing, raise it a little in `hand(...)`.
+3. **Both hands start still** and get their speed at GO (`start`), placed between spawn spots so nobody spawns inside one.
 Rooftop Rush
 1. **Not playtested.** The air vents (Power 70) must lift you over a 9-stud wall from a run-up; if people bonk the wall, raise `VENT_POWER` or move the vents (`VENT_Z`) back a little.
 2. **Wrecking balls** are hammers with a round head; their crane towers stand in the street outside the roof. Check the swing reaches across the 24-wide roof but not past it.

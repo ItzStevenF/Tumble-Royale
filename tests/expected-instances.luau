@@ -117,4 +117,5 @@ return {
 	{ "ServerScriptService.Server.Maps.PartyPlaza", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.PinballPalace", "ModuleScript" },
 	{ "ServerScriptService.Server.Maps.RooftopRush", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.ClockworkCrown", "ModuleScript" },
 }

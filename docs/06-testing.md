@@ -551,3 +551,10 @@ Performance and release
 - [ ] Glass panels crack and drop about 0.6 s after you step on them and come back after 3 s.
 - [ ] The finish on the helipad works; falling into the street sends you back to your checkpoint.
 - [ ] Bots make it up the vent and across the glass (some fall).
+
+## New map: Clockwork Crown (crown)
+- [ ] At GO the hour hand (low, dark) turns slowly one way and the minute hand (high, red) faster the other way; they cross without touching.
+- [ ] You can jump the hour hand and dive under the minute hand; getting hit knocks you back (or off the edge, then you respawn).
+- [ ] Nobody spawns inside a hand.
+- [ ] The gold circle hops between the rim spots and the inner spots; standing in it fills your crown time.
+- [ ] Bots follow the circle and hop or duck the hands.
