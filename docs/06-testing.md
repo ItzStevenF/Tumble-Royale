@@ -679,3 +679,11 @@ Performance and release
 - [ ] You can wait for a car to pass and then dash across its lane.
 - [ ] Nobody spawns on a pad or in a car's lane; the walls keep everyone in.
 - [ ] Bots wander, run for lit pads when they light, and get bumped like players.
+
+## New map: Pillow Fort (Crown)
+- [ ] The gold circle shows on each spot in turn: bed, fort, couch, bookshelf corner, rug, toy chest corner. It sits flat on the bed and couch tops.
+- [ ] You can hop onto the bed and the couch seat in one jump; the mattress pad bounces you.
+- [ ] You can walk through the pillow fort end to end; the circle inside it only counts players inside.
+- [ ] The pillow turns over the rug and knocks you; the toy car drives along the back wall, knocks you back and never jams.
+- [ ] Nobody spawns inside furniture; the walls keep everyone in.
+- [ ] Bots follow the circle onto the bed and couch and into the fort.
