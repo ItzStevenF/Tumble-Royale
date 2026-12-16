@@ -67,7 +67,7 @@ Space Scramble and the LowGravity tag
 3. **Bots get the same lift on the server.** Watch for bots jumping too early at the long gaps; they now look up to 20 studs ahead for a landing in low gravity.
 4. **Star tiles come back after 3 s.** If the bots and players behind keep getting stuck waiting, lower `Respawn`.
 Bouncy Castle
-1. **Not playtested.** The walls are Knockback parts (Force 30, Up 8) and push you away from the part's centre. Check a wall piece pushes you back into the castle, not along the wall; if it doesn't, give the walls a smaller piece size.
+1. **Not playtested.** The walls are Knockback parts (Force 30, Up 8), and knockback pushes you away from a part's centre, so the walls are built in 4-long pieces (64 in all) to push you back into the castle. Check you don't get pushed along a wall.
 2. **Spring pads are power 35**, a small pop. If they make catching people too random, lower the power or remove the four diagonal pads.
 Bakery Bustle
 1. **Not playtested.** The dough belt pushes back at Speed 6. If it's a crawl for slower players or bots, lower it to 4.

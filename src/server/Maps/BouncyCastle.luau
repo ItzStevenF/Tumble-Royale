@@ -12,8 +12,9 @@
 
 	Layout (relative to the map origin, the castle floor's centre):
 	  floor    64 x 64 (x and z -32..32), top at y 0
-	  walls    inflatable walls 6 high all round; they're Knockback parts
-	           (Force 30, Up 8), so running into one bounces you back
+	  walls    inflatable walls 6 high all round, in pieces 4 long; they're
+	           Knockback parts (Force 30, Up 8), so running into one
+	           bounces you back
 	  towers   four corner towers 8 across and 12 high (scenery, solid)
 	  hump     a soft disc 12 across, top at y 2, in the middle
 	  pads     eight bounce pads 6 across (power 35, a small pop): at
@@ -59,17 +60,19 @@ local function build(model: Model, origin: Vector3)
 	local floor = Build.box(model, "Floor", at(0, -1, 0), Vector3.new(HALF * 2, 2, HALF * 2), FLOOR)
 	floor.Material = Enum.Material.SmoothPlastic
 
-	-- Inflatable walls: each side in four striped pieces, all bouncy.
+	-- Inflatable walls: each side in sixteen short striped pieces, all
+	-- bouncy. Knockback pushes you away from a piece's centre, so short
+	-- pieces push you back into the castle rather than along the wall.
 	local piece = 0
 	for _, side in { 1, -1 } do
-		for k = 0, 3 do
-			local along = -HALF + 8 + k * 16
+		for k = 0, 15 do
+			local along = -HALF + 2 + k * 4
 			for _, axis in { "x", "z" } do
 				piece += 1
 				local center = if axis == "x"
 					then at(along, WALL_HEIGHT / 2, side * (HALF + 1))
 					else at(side * (HALF + 1), WALL_HEIGHT / 2, along)
-				local size = if axis == "x" then Vector3.new(16, WALL_HEIGHT, 2) else Vector3.new(2, WALL_HEIGHT, 16)
+				local size = if axis == "x" then Vector3.new(4, WALL_HEIGHT, 2) else Vector3.new(2, WALL_HEIGHT, 4)
 				local wall = Build.box(model, "Wall" .. piece, center, size, WALL_COLORS[k % 2 + 1])
 				wall.Material = Enum.Material.SmoothPlastic
 				wall:AddTag(Tags.Knockback)
