@@ -5,24 +5,20 @@
 	Other client code reads them with Settings.get(name) and can listen
 	to Settings.Changed(name, value).
 
-	Values only last for this session for now; Phase 7 saves them with
-	the rest of the player's data.
+	Saved with the player's data: ProfileController loads them when the
+	profile arrives (Settings.load) and sends changes back to the server.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local SettingsSchema = require(ReplicatedStorage.Shared.SettingsSchema)
 local Signal = require(ReplicatedStorage.Shared.Signal)
 
 local Settings = {}
 
--- Every setting with its default. The menu builds its rows from
--- Settings.Definitions, in this order.
-Settings.Definitions = {
-	{ name = "CameraShake", label = "Camera shake", kind = "toggle", default = true },
-	{ name = "SpeedEffects", label = "Speed zoom effects", kind = "toggle", default = true },
-	{ name = "UiSize", label = "Screen text size", kind = "choice", default = "Normal", choices = { "Small", "Normal", "Large" } },
-	{ name = "KeyHints", label = "Show control hints", kind = "toggle", default = true },
-}
+-- Every setting with its default (shared with the server, which checks
+-- what we ask it to save). The menu builds its rows from this list.
+Settings.Definitions = SettingsSchema.Definitions
 
 Settings.Changed = Signal.new()
 
@@ -50,6 +46,22 @@ function Settings.set(name: string, value: any)
 	end
 	values[name] = value
 	Settings.Changed:Fire(name, value)
+end
+
+-- Replace all values at once (from saved data). Fires Changed for each
+-- setting that actually changes.
+function Settings.load(saved: { [string]: any })
+	local clean = SettingsSchema.sanitize(saved)
+	for name, value in clean do
+		if values[name] ~= value then
+			values[name] = value
+			Settings.Changed:Fire(name, value)
+		end
+	end
+end
+
+function Settings.all(): { [string]: any }
+	return table.clone(values)
 end
 
 -- For a "choice" setting: move to the next choice (wraps around).

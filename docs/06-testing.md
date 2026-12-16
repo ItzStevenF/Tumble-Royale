@@ -198,3 +198,29 @@ Results and scaling
 - [ ] Phone emulator: menu and HUD are smaller but readable, nothing runs off screen. Big monitor: a little larger.
 - [ ] No errors in Output from MenuController, ResultsController, ReadyService, Theme or LoadingScreen.
 
+## Phase 7 checklist (customization and saved progression)
+Status: **written and build-checked, NOT yet tested in Studio.**
+
+Setup: Game Settings > Security > **Enable Studio Access to API Services** must be ON, and the place must be published, or nothing saves (the badge then says "Progress not saved this session").
+
+Saving
+- [ ] First join: badge top right shows LV 1, 0 coins, 0 crowns. Output has no DataService errors.
+- [ ] Play a match, stop, play again: level, XP, coins, crowns, owned items, equipped items and settings come back.
+- [ ] With API access OFF: game still works, badge says "Progress not saved this session".
+
+Rewards and level
+- [ ] After a match the results card shows "+N XP +N coins"; the badge XP bar fills; on a level-up the card says LEVEL UP.
+- [ ] Leaderboard (Tab list) shows Crowns and Level columns.
+
+Shop and Customize
+- [ ] Shop: tabs for Colour, Accent, Hat, Trail, Victory; tiles show price (gold if you can afford it) or "Level N" in red when locked. Buying with too few coins shows "Not enough coins." (To test buying, win a few matches or raise `Progression.Rewards` amounts temporarily.)
+- [ ] Buying moves the item to Customize; tapping it there says WEARING and your character changes straight away.
+- [ ] Each hat sits on the head the right way up and doesn't block movement; hats hide while you wear the champion crown.
+- [ ] Trails show behind you when running. Victory burst colours play when you qualify a round.
+- [ ] Avatar clothes and accessories are removed (UniformLook). Body is your chosen colour, hands/feet the accent colour.
+
+Challenges and leaderboards
+- [ ] Challenges panel shows 3 DAILY and 2 WEEKLY rows with progress bars. Playing raises progress; a finished one shows CLAIM, which pays coins and changes to CLAIMED.
+- [ ] Leaderboards panel shows ALL TIME (may be empty in Studio) and THIS SERVER.
+- [ ] No errors in Output from DataService, ProgressionService, InventoryService, AppearanceService, LeaderboardService, ProfileController or the panels.
+

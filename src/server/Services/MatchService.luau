@@ -30,6 +30,7 @@ local MapRotation = require(ReplicatedStorage.Shared.MapRotation)
 local MatchRules = require(ReplicatedStorage.Shared.MatchRules)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Signal = require(ReplicatedStorage.Shared.Signal)
 
 local Server = script.Parent.Parent
 local GameModes = require(Server.GameModes)
@@ -41,6 +42,12 @@ local ReadyService = require(script.Parent.ReadyService)
 local RespawnService = require(script.Parent.RespawnService)
 
 local MatchService = {}
+
+-- Fired after every round: { qualified, eliminated, mode, isFinal }.
+MatchService.RoundEnded = Signal.new()
+-- Fired when a match ends, before the celebration:
+-- { contestants (who started), champion (Player?) }.
+MatchService.MatchEnded = Signal.new()
 
 local M = Config.Match
 local Phase = MatchState.Phase
@@ -288,6 +295,7 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 			player:SetAttribute(Attr.FinishPlace, qualifiedCount)
 			setState({ QualifiedCount = qualifiedCount })
 			fire("Qualified", { name = player.DisplayName, userId = player.UserId, place = qualifiedCount })
+			CelebrationService.qualifyBurst(player)
 			return qualifiedCount
 		end,
 		eliminate = function(player: Player)
@@ -383,6 +391,12 @@ local function runRound(roundIndex: number, totalRounds: number, round: MatchRul
 		end
 	end
 	aliveInMatch = #qualified
+	MatchService.RoundEnded:Fire({
+		qualified = qualified,
+		eliminated = eliminated,
+		mode = def.mode,
+		isFinal = round.isFinal,
+	})
 	fire("RoundOver", { qualified = #qualified, eliminated = #eliminated })
 	local message = if round.isFinal
 		then (if #qualified > 0 then qualified[1].DisplayName .. " wins!" else "Nobody made it!")
@@ -467,6 +481,13 @@ local function runMatch(contestants: { Player })
 		setPhase(Phase.Champion, M.ChampionTime, champion.DisplayName .. " is the champion!")
 	else
 		setPhase(Phase.Champion, M.ChampionTime, "No champion this time!")
+	end
+	-- Rewards, stats and challenges (ProgressionService listens).
+	local ok, err = pcall(function()
+		MatchService.MatchEnded:Fire({ contestants = stillHere(contestants), champion = champion })
+	end)
+	if not ok then
+		warn("[MatchService] MatchEnded handler failed:", err)
 	end
 	local arena = workspace:FindFirstChild("Arena")
 	if arena then

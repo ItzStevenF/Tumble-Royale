@@ -55,6 +55,7 @@ function loadFile(path: string): any
 		environment = {
 			Vector3 = roblox.Vector3,
 			CFrame = roblox.CFrame,
+			Color3 = roblox.Color3,
 			require = makeRequire(file),
 		},
 	})

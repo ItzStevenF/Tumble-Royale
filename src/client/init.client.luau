@@ -18,6 +18,10 @@ local MatchHud = require(Controllers.MatchHud)
 local SpectateController = require(Controllers.SpectateController)
 local MenuController = require(Controllers.MenuController)
 local ResultsController = require(Controllers.ResultsController)
+local ProfileController = require(Controllers.ProfileController)
+local ProfileHud = require(Controllers.ProfileHud)
+
+local Panels = script:WaitForChild("Ui"):WaitForChild("Panels")
 
 InputController.init()
 MovementController.init()
@@ -26,8 +30,15 @@ CameraController.init(MovementController)
 DebugHud.init(MovementController, InputController)
 MatchHud.init()
 SpectateController.init()
+ProfileController.init()
+-- Phase 7 panels replace the menu's "coming soon" cards.
+MenuController.setPanel("CUSTOMIZE", require(Panels.Customize)(ProfileController))
+MenuController.setPanel("SHOP", require(Panels.Shop)(ProfileController))
+MenuController.setPanel("CHALLENGES", require(Panels.Challenges)(ProfileController))
+MenuController.setPanel("LEADERBOARDS", require(Panels.Leaderboards)())
 MenuController.init()
 ResultsController.init(MenuController.setReady)
+ProfileHud.init(ProfileController)
 
 InputController.Dive:Connect(MovementController.requestDive)
 

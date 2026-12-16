@@ -38,6 +38,17 @@ local DEFINITIONS: { [string]: string } = {
 	-- client -> server: join (true) or leave (false) the match queue.
 	-- Sets the player's Ready attribute after validation.
 	SetReady = "RemoteEvent",
+	-- server -> client: your profile changed (coins, XP, items, challenges).
+	-- args: (snapshot) - see ProgressionService.snapshot for the shape.
+	ProfileUpdate = "RemoteEvent",
+	-- server -> client: what you earned from the match that just ended.
+	-- args: ({ xp, coins, lines, levelBefore, levelAfter })
+	MatchRewards = "RemoteEvent",
+	-- client -> server: buy / equip / claim / save settings.
+	-- args: (action: string, arg: any) -> { ok: boolean, message: string? }
+	ProfileRequest = "RemoteFunction",
+	-- client -> server: leaderboard data. -> { allTime = {...}, server = {...} }
+	GetLeaderboards = "RemoteFunction",
 }
 
 local Remotes = {}

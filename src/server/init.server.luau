@@ -30,7 +30,12 @@ local SERVICE_ORDER = {
 	"CelebrationService", -- crowns, confetti, knock-out puffs
 	"SpectateService",
 	"ReadyService", -- match queue (PLAY button)
+	"DataService", -- saved player data (DataStores)
+	"AppearanceService", -- colours, hats, trails
+	"InventoryService", -- buy / equip / claim / settings requests
+	"LeaderboardService",
 	"MatchService", -- start() runs the match loop forever
+	"ProgressionService", -- XP, coins, stats (listens to MatchService)
 }
 
 Remotes.init()

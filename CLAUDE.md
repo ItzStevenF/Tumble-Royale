@@ -58,6 +58,8 @@ docs/         Design, architecture, roadmap, testing, decisions
 Server services: modules with optional `init()` (no yielding) and `start()`. Order is in `src/server/init.server.luau`.
 Client controllers: modules with `init(...)`, wired in `src/client/init.client.luau`. Shared UI look is `src/client/Ui/Theme.luau`; player options are `src/client/Settings.luau`. Players must press PLAY (Ready attribute) to be put in a match; set `Config.Match.RequireReady = false` to skip that while testing.
 
+Saved data: only `Services/DataService.luau` touches DataStores; everyone else uses `DataService.get/update`. Cosmetic ids are saved in player data, so never rename or reuse one. New saved fields go in `Shared/PlayerData.luau` (`new` and `reconcile`) with a test.
+
 Architecture detail: `docs/02-architecture.md`. Script-by-script reference: `docs/04-scripts.md`.
 
 ## Current status

@@ -50,7 +50,9 @@ function Theme.panel(parent: Instance, props: { [string]: any }): Frame
 	f.BackgroundTransparency = 0.15
 	f.BorderSizePixel = 0
 	for k, v in props do
-		(f :: any)[k] = v
+		if k ~= "Radius" then
+			(f :: any)[k] = v
+		end
 	end
 	Theme.corner(f, props.Radius or 16)
 	f.Parent = parent

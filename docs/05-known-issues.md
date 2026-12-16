@@ -30,11 +30,19 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
 7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.
 
+## Phase 7
+1. **Saving needs API access.** In Studio turn on "Enable Studio Access to API Services" on a published place. Without it you play with unsaved data (by design).
+2. **UniformLook removes avatars.** Everyone looks like a jelly-bean in their chosen colours. Set `Config.Appearance.UniformLook = false` to keep Roblox avatars (cosmetic colours then only tint the body parts).
+3. **Hats are made of parts**, not meshes, so they're simple shapes. Sizes and offsets are guesses for R15; check them on a real character. The propeller doesn't spin.
+4. **All-time leaderboard is empty in Studio** until crowns have been saved, and OrderedDataStore updates can take a minute to show.
+5. **Challenges use UTC days and Monday-start UTC weeks**, so "today" rolls over at 7 pm Eastern.
+6. **No purchases with Robux.** Coins are earned only by playing. A Robux shop (developer products) needs Steven's decisions on prices and is not built.
+
 ## Phase 6
 1. **Not playtested.** No menu, loading screen or results card has been seen on a real screen. Sizes and text fit are best guesses; adjust offsets in `MenuController` / `ResultsController` after a look in Studio (try the phone and tablet emulators).
 2. **You now have to press PLAY.** In Studio this means: open the game, press PLAY, wait for the 20 s countdown. Set `Config.Match.RequireReady = false` to skip it while testing other things.
 3. **Gamepad:** the menu selects PLAY when it opens with a gamepad, and B goes back. To reopen it on a gamepad, use Roblox's UI navigation (Select button) to reach the MENU button; there's no dedicated gamepad button yet.
-4. **Settings are not saved** between sessions until Phase 7.
+4. ~~Settings are not saved between sessions until Phase 7.~~ Fixed in Phase 7.
 5. **Loading screen colours are copied** from `Ui/Theme.luau` because ReplicatedFirst runs before shared modules are guaranteed to exist.
 6. **E is both Dive and "next player"** while spectating; spectating takes priority, so you can't dive in the lobby while watching. That's intended.
 

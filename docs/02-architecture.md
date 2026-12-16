@@ -81,3 +81,12 @@ Lobby ─(enough players)─▶ Intermission ─▶ for each round:
 - Placement lives on player attributes `MatchPlace` and `MatchSize`, set by `MatchService` before a status change so the client reads them in the same update. Places count down as players are knocked out; a group knocked out together at round end shares a place.
 - `CelebrationService` owns cosmetics of winning and losing: crown (`Crowned`, `Crowns` attributes), confetti, knockout burst.
 
+## Data, progression and cosmetics (Phase 7)
+- One DataStore record per player (`Config.Data.StoreName`), shape in `Shared/PlayerData.luau`: coins, xp, crowns, stats, owned item ids, equipped item per category, settings, challenges. `PlayerData.reconcile` cleans anything old or broken, so adding a field or item never breaks old saves.
+- `DataService` is the only code that touches the DataStore. Others call `DataService.get(player)` / `DataService.update(player, fn)` and listen to `DataService.Changed(player, key)`.
+- Session lock: the record stores `{ job, time }`; another server only takes it over after `Config.Data.LockTimeout` seconds. Saves on leave release the lock.
+- `ProgressionService` listens to `MatchService.RoundEnded` / `MatchEnded`, pays rewards (`Progression.matchRewards`), updates stats and challenges, publishes `Coins`/`Level`/`VictoryStyle` attributes and pushes a profile snapshot to the owner through `ProfileUpdate` (throttled).
+- Clients ask for changes through one RemoteFunction, `ProfileRequest(action, arg)` with action `buy` / `equip` / `claim` / `settings`; `InventoryService` validates everything (item exists, price, level, ownership, category, rate limit) and answers `{ ok, message }`.
+- `AppearanceService` dresses characters from the equipped items; it reapplies on respawn, on equip and when the crown comes or goes.
+- To add a cosmetic: add an entry to `Shared/Cosmetics.luau`. Hats also need a builder in `AppearanceService` (keyed by the item's `style`). Ids are saved, so never rename or reuse an id.
+

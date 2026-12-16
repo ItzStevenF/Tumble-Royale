@@ -14,6 +14,11 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Signal.luau` | Tiny in-process event object. |
 | `MatchRules.luau` | Round plan (24>16>10>5>1, scaled to any count) and qualify targets. Unit-tested. |
 | `MapRotation.luau` | Picks the next map (fits players, final vs normal round, avoids repeats, weights). Unit-tested. |
+| `Cosmetics.luau` | Every cosmetic item (colours, hats, trails, victory bursts), prices, levels, `canBuy`. |
+| `Progression.luau` | Level curve and match rewards. Unit-tested. |
+| `Challenges.luau` | Daily and weekly challenge pools, picking, progress, claiming. Unit-tested. |
+| `SettingsSchema.luau` | Player settings definitions shared by client and server. |
+| `PlayerData.luau` | Saved record shape and `reconcile` for old or broken saves. Unit-tested. |
 | `MatchState.luau` | Names of match phases, player statuses and replicated attributes. |
 
 ## Server (`src/server` -> ServerScriptService.Server)
@@ -42,6 +47,11 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Services/BreakablesService.luau` | `Crumble` tiles and `BreakableDoor` doors (server-side detection). |
 | `Services/CelebrationService.luau` | Champion crown, confetti, knockout "poof". |
 | `Services/ReadyService.luau` | Match queue: the PLAY button's `SetReady` remote and the `Ready` attribute. |
+| `Services/DataService.luau` | Loads and saves player data (session lock, retries, autosave, shutdown). |
+| `Services/ProgressionService.luau` | Match rewards, levels, stats, challenges, leaderstats, profile pushes. |
+| `Services/InventoryService.luau` | `ProfileRequest` remote: buy, equip, claim, save settings (all validated). |
+| `Services/AppearanceService.luau` | Dresses characters: colours, part-built hats, trails. |
+| `Services/LeaderboardService.luau` | All-time crowns board and this server's board. |
 | `Services/SpectateService.luau` | Accepts "I'm watching X" from clients and points their streaming focus at X. |
 | `Util/Obstacles.luau` | Ready-made obstacle pieces (sweeper, hammer, spinning disc, moving wall, bounce pad, bumper, checkpoint, finish arch, hazard floor). |
 | `Util/Build.luau` | Geometry helpers (part, box, disc, zone, sign, spawn grid) and the colour palette. |
@@ -57,8 +67,12 @@ One line per file. Each file also starts with a header comment explaining it in 
 | `Controllers/DebugHud.luau` | Movement debug overlay. |
 | `Controllers/MatchHud.luau` | Match banner, timer, qualified counter, big centre messages, feed. |
 | `Controllers/SpectateController.luau` | Spectate panel, switching targets, WATCH button, victory cam. |
-| `Controllers/MenuController.luau` | Main menu, panels (Settings, How to Play, coming-soon cards), MENU button, queue pill. |
-| `Controllers/ResultsController.luau` | Match results card back in the lobby. |
+| `Controllers/MenuController.luau` | Main menu, panels (Settings, How to Play, and slots filled by `Ui/Panels`), MENU button, queue pill. |
+| `Controllers/ResultsController.luau` | Match results card back in the lobby, with XP and coins earned. |
+| `Controllers/ProfileController.luau` | Client copy of your profile; sends buy/equip/claim/settings requests. |
+| `Controllers/ProfileHud.luau` | Level, XP bar, coins and crowns badge in the lobby. |
+| `Ui/ItemGrid.luau` | Category tabs and item tiles used by Shop and Customize. |
+| `Ui/Panels/*.luau` | Customize, Shop, Challenges and Leaderboards menu panels. |
 | `Settings.luau` | Player options and their Changed signal. |
 | `src/first/LoadingScreen.client.luau` | Loading screen (ReplicatedFirst). |
 | `Ui/Theme.luau` | Shared UI look (font, colours, panel/label/button builders). |

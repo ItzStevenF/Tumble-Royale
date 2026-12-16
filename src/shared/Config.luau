@@ -213,4 +213,27 @@ Config.Match = {
 	ReadyCooldown = 0.5,
 }
 
+-- Cosmetics on characters (Services/AppearanceService).
+Config.Appearance = {
+	-- Remove Roblox avatar accessories and clothing so everyone is a
+	-- Tumble Royale runner in their chosen colours and hat.
+	UniformLook = true,
+}
+
+-- Saved player data (Services/DataService). Changing StoreName starts
+-- everyone fresh, so only do it on purpose.
+Config.Data = {
+	StoreName = "TumbleRoyale_PlayerData_v1",
+	CrownsBoard = "TumbleRoyale_Crowns_v1", -- OrderedDataStore for the leaderboard
+	LoadRetries = 5,
+	SaveRetries = 3,
+	RetryDelay = 2, -- seconds, multiplied by the attempt number
+	AutosaveInterval = 120,
+	LockTimeout = 600, -- seconds before another server's lock counts as stale
+	ProfilePushInterval = 0.5, -- at most this often per player
+	LeaderboardRefresh = 120,
+	LeaderboardSize = 10,
+	RequestCooldown = 0.25, -- shop / equip / claim requests per player
+}
+
 return Config

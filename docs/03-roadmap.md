@@ -2,7 +2,7 @@
 
 Status words: **Not started**, **Written** (code exists, passes lint/format/unit tests/place build, NOT tested in Studio), **Studio-tested** (checklist in `06-testing.md` passed), **Done** (tested and polished).
 
-Latest phase written: **Phase 6**
+Latest phase written: **Phase 7**
 
 | Phase | Scope | Status |
 |------|-------|--------|
@@ -12,7 +12,7 @@ Latest phase written: **Phase 6**
 | 4 | Last Tile, Slime Escape, Door Disaster, Jump Frenzy, map rotation | Written, not Studio-tested |
 | 5 | Spectator mode, elimination, championship | Written, not Studio-tested |
 | 6 | Menus and UI | Written, not Studio-tested |
-| 7 | Customization and persistent progression | Not started |
+| 7 | Customization and persistent progression | Written, not Studio-tested |
 | 8 | AI contestants, advanced matchmaking | Not started |
 | 9 | More maps, modes, cosmetics | Not started |
 | 10 | Optimization, security, release prep | Not started |
@@ -72,5 +72,16 @@ Latest phase written: **Phase 6**
 - Screen scaling (`Theme.attachScale`): menus and HUD panels shrink on phones and grow on big screens, times the text size setting.
 - Map preview: the existing round intro card (map name + objective) is the preview; it shows before every round.
 
+## Phase 7 contents
+- Saved player data (`Services/DataService.luau`): one DataStore record per player, loaded with a session lock (so two servers can't overwrite each other), retries, autosave every 2 minutes, save on leave and on shutdown. If loading fails (or Studio has no API access) you play with fresh, unsaved data and the HUD says "Progress not saved this session". Old or broken records are cleaned by `Shared/PlayerData.luau` (unit-tested).
+- Levels, XP and coins (`Shared/Progression.luau`, `Services/ProgressionService.luau`): rewards for playing, each round you qualify, reaching the final, your placement, and winning. Level curve 100 XP + 25 per level, max 100. The results card shows "+XP +coins" and LEVEL UP. Leaderstats show Crowns and Level.
+- Cosmetics (`Shared/Cosmetics.luau`): 36 original items in five categories: body colour, accent colour (hands and feet), hats (all built from parts: party hat, beanie, sprout, road cone, antenna, chef hat, propeller cap, halo, top hat), trails, victory bursts. Free starter items, coin prices and level locks.
+- Shop and Customize panels (`Ui/ItemGrid.luau`, `Ui/Panels/`): buy with coins, equip what you own. All buying and equipping is checked on the server (`Services/InventoryService.luau`, rate-limited).
+- Look (`Services/AppearanceService.luau`): with `Config.Appearance.UniformLook = true` everyone becomes a plain jelly-bean in their chosen colours (avatar clothes and accessories removed), plus hat and trail. Re-applied on respawn and when you equip something. Your victory burst plays when you qualify.
+- Challenges (`Shared/Challenges.luau`): 3 daily and 2 weekly picked the same way on every server from the date; progress from matches, CLAIM for coins and XP. Unit-tested.
+- Leaderboards (`Services/LeaderboardService.luau`): all-time crowns (OrderedDataStore, top 10) and this server's players.
+- Settings are now saved with your profile.
+- Profile badge (`Controllers/ProfileHud.luau`): level, XP bar, coins and crowns in the lobby.
+
 ## Upcoming (in order)
-Phase 7 next. See each phase's section in `06-testing.md` for what must be verified.
+Phase 8 next. See each phase's section in `06-testing.md` for what must be verified.

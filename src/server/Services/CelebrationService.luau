@@ -11,6 +11,7 @@
 	  confetti(cframe, t)  confetti fountain at a spot for t seconds
 	  poof(player)         a burst of puffs where a knocked-out player was,
 	                       shown just before they are moved to the lobby
+	  qualifyBurst(player) burst in the player's equipped "qualify burst" colours
 
 	Sounds are not included yet: they need uploaded audio (see
 	docs/05-known-issues.md).
@@ -20,6 +21,7 @@ local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Cosmetics = require(ReplicatedStorage.Shared.Cosmetics)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
 
 local CelebrationService = {}
@@ -113,7 +115,7 @@ end
 
 function CelebrationService.crown(player: Player)
 	player:SetAttribute(Attr.Crowned, true)
-	player:SetAttribute(Attr.Crowns, (player:GetAttribute(Attr.Crowns) or 0) + 1)
+	-- The saved crown count is ProgressionService's job (Crowns attribute).
 	if player.Character then
 		task.spawn(attachCrown, player.Character)
 	end
@@ -193,6 +195,46 @@ function CelebrationService.poof(player: Player)
 	e.Drag = 4
 	e:Emit(24)
 	Debris:AddItem(holder, 2)
+end
+
+function CelebrationService.qualifyBurst(player: Player)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not root then
+		return
+	end
+	local id = player:GetAttribute(Attr.VictoryStyle)
+	local item = if type(id) == "string" then Cosmetics.get(id) else nil
+	local colors = (item and item.colors) or { Color3.fromRGB(255, 255, 255) }
+	local holder, e = emitterAt(CFrame.new(root.Position + Vector3.new(0, 1.5, 0)), Vector3.new(2, 2, 2))
+	e.Enabled = false
+	if #colors == 1 then
+		e.Color = ColorSequence.new(colors[1])
+	else
+		local keys = {}
+		for i, color in colors do
+			table.insert(keys, ColorSequenceKeypoint.new((i - 1) / (#colors - 1), color))
+		end
+		e.Color = ColorSequence.new(keys)
+	end
+	local big = item ~= nil and (item.rarity == "Epic" or item.rarity == "Legendary")
+	e.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, if big then 1.2 else 0.9),
+		NumberSequenceKeypoint.new(1, 0.2),
+	})
+	e.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0),
+		NumberSequenceKeypoint.new(0.8, 0.2),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	e.Lifetime = NumberRange.new(0.8, 1.4)
+	e.Speed = NumberRange.new(14, 24)
+	e.SpreadAngle = Vector2.new(60, 60)
+	e.EmissionDirection = Enum.NormalId.Top
+	e.Acceleration = Vector3.new(0, -30, 0)
+	e.LightEmission = if big then 0.6 else 0.2
+	e:Emit(if big then 60 else 36)
+	Debris:AddItem(holder, 3)
 end
 
 function CelebrationService.init() end

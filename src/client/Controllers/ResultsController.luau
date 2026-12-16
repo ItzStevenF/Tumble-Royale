@@ -16,6 +16,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local MatchRules = require(ReplicatedStorage.Shared.MatchRules)
 local MatchState = require(ReplicatedStorage.Shared.MatchState)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local Theme = require(script.Parent.Parent.Ui.Theme)
 
@@ -31,6 +32,7 @@ local card: Frame
 local ui: { [string]: TextLabel } = {}
 local inMatch = false
 local roundsSurvived = 0
+local rewards: { [string]: any }? = nil
 
 local function hide()
 	card.Visible = false
@@ -54,6 +56,16 @@ local function show()
 		roundsSurvived,
 		player:GetAttribute(Attr.Crowns) or 0
 	)
+	if rewards then
+		local text = string.format("+%d XP    +%d coins", rewards.xp or 0, rewards.coins or 0)
+		if (rewards.levelAfter or 0) > (rewards.levelBefore or 0) then
+			text ..= string.format("    LEVEL UP! Level %d", rewards.levelAfter)
+		end
+		ui.rewards.Text = text
+	else
+		ui.rewards.Text = ""
+	end
+	rewards = nil
 	card.Visible = true
 end
 
@@ -68,7 +80,7 @@ local function build(onKeep: () -> (), onBreak: () -> ())
 		Name = "Card",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.45),
-		Size = UDim2.fromOffset(440, 250),
+		Size = UDim2.fromOffset(440, 280),
 		BackgroundTransparency = 0.05,
 		Visible = false,
 	})
@@ -90,6 +102,12 @@ local function build(onKeep: () -> (), onBreak: () -> ())
 		Size = UDim2.new(1, -40, 0, 26),
 		Text = "",
 		TextColor3 = C.muted,
+	})
+	ui.rewards = Theme.label(card, {
+		Position = UDim2.fromOffset(20, 150),
+		Size = UDim2.new(1, -40, 0, 28),
+		Text = "",
+		TextColor3 = C.good,
 	})
 	Theme.button(card, {
 		AnchorPoint = Vector2.new(0, 1),
@@ -120,6 +138,12 @@ function ResultsController.init(setReady: (boolean) -> ())
 		setReady(false)
 	end)
 	local folder = MatchState.getFolder()
+	local rewardsRemote = Remotes.get("MatchRewards") :: RemoteEvent
+	rewardsRemote.OnClientEvent:Connect(function(data)
+		if type(data) == "table" then
+			rewards = data
+		end
+	end)
 
 	player:GetAttributeChangedSignal(Attr.MatchSize):Connect(function()
 		if (player:GetAttribute(Attr.MatchSize) or 0) > 0 then

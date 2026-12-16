@@ -32,7 +32,9 @@
 	                   changes to Eliminated or Champion
 	  MatchSize        how many started that match
 	  Crowned          true while this player is the reigning champion
-	  Crowns           matches won this server session (saved in Phase 7)
+	  Crowns           matches ever won (saved; set by ProgressionService)
+	  Coins, Level     saved currency and level (set by ProgressionService)
+	  VictoryStyle     equipped qualify-burst item id (AppearanceService)
 	  Ready            true once the player pressed PLAY; only ready
 	                   players are picked for a match (stays true between
 	                   matches until they leave the queue)
@@ -73,6 +75,9 @@ MatchState.Attr = {
 	Crowned = "Crowned",
 	Crowns = "Crowns",
 	Ready = "Ready",
+	Coins = "Coins",
+	Level = "Level",
+	VictoryStyle = "VictoryStyle",
 }
 
 -- Server: create the folder (idempotent). Client: wait for it.
