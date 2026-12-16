@@ -30,6 +30,12 @@ Nothing below has been confirmed in Studio yet; these are the things most likely
 6. **Saucer Hop discs** carry players round; the 5-6 stud gaps assume a running jump. Check that a normal jump clears them.
 7. **Belt Lane walls** are pushed by `AlignPosition`; a crowd leaning on a wall should not stop it, but check.
 
+## Extra maps (after Phase 10)
+False Footing
+1. **Not playtested.** Pad spacing (3-stud gaps, 9 studs between columns) is a guess; a sideways hop to the next column may be too long. Move `XS` closer together if so.
+2. **A pad decides on first touch.** A diving player's arm brushing the edge of a pad counts as stepping on it. That's intended (it's how you test a pad), but check it doesn't feel unfair.
+3. **Bots only see what players see**, so early bots often fall; later ones follow footprints. If bots almost never finish, raise their footprint-following in `BotLogic.choosePad`.
+
 ## Phase 10
 1. **Not playtested.** The movement check numbers (`Config.Validation`) are guesses. Fast legal moves we haven't thought of (a strong bounce pad sideways, a conveyor plus wind, a big knockback) could be flagged and pulled back. Set `Enforce = false` to only log while tuning; watch Output for `[MovementValidator]` lines.
 2. **Bad lag can cause a pull-back.** A player whose connection stutters badly may catch up faster than `TeleportSpeed` allows over more than `MinTeleportDistance`. Raise those two if it happens to honest players.

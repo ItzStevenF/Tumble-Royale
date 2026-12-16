@@ -21,6 +21,7 @@
 	  { x = 0, z = 40, spread = 12 }           run to here (spread = lane width)
 	  { branch = { { risk = 0.2, points = {...} }, { risk = 0.7, points = {...} } } }
 	  { doors = { z = 32, xs = { -17, -10, ... } } }   a wall of doors
+	  { pads = { z = 26, xs = { -18, -9, 0, 9, 18 } } } a row of stepping pads
 	planRoute() turns that into a flat list of steps for one bot.
 ]]
 
@@ -39,7 +40,7 @@ export type Profile = {
 }
 
 export type Step = {
-	kind: string, -- "point" | "doors"
+	kind: string, -- "point" | "doors" | "pads"
 	x: number,
 	z: number,
 	spread: number,
@@ -174,6 +175,8 @@ function BotLogic.planRoute(route: { any }, p: Profile, rand: Rand): { Step }
 			end
 		elseif entry.doors then
 			table.insert(steps, { kind = "doors", x = 0, z = entry.doors.z, spread = 0, xs = entry.doors.xs })
+		elseif entry.pads then
+			table.insert(steps, { kind = "pads", x = 0, z = entry.pads.z, spread = 0, xs = entry.pads.xs })
 		else
 			addPoint(steps, entry, p, rand)
 		end
@@ -228,6 +231,52 @@ function BotLogic.chooseDoor(xs: { number }, looksOpen: { boolean }, tried: { bo
 		end
 	end
 	return #xs
+end
+
+--------------------------------------------------------------------------
+-- Stepping pads (False Footing)
+--------------------------------------------------------------------------
+
+-- Choose which pad in a row to hop to. `gone[i]` = the bot can see the pad
+-- has dropped away; `stepped[i]` = it can see someone's glowing footprint
+-- on it (so it held). Both are things a player can see too. Sharp bots
+-- follow footprints; the rest pick a pad near their line, with a lean
+-- toward pads straight ahead. Returns nil if every pad is gone.
+function BotLogic.choosePad(xs: { number }, gone: { boolean }, stepped: { boolean }, myX: number, p: Profile, rand: Rand): number?
+	if rand() < 0.25 + p.skill * 0.65 then
+		local nearest, nearestDist = nil, math.huge
+		for i, x in xs do
+			if stepped[i] and not gone[i] and math.abs(x - myX) < nearestDist then
+				nearest, nearestDist = i, math.abs(x - myX)
+			end
+		end
+		-- Footprints too far to the side aren't worth a risky long hop.
+		if nearest and nearestDist <= 12 then
+			return nearest
+		end
+	end
+	local weights, total = {}, 0
+	for i, x in xs do
+		local w = if gone[i] then 0 else 1 / (1 + (math.abs(x - myX) / 5) ^ 2)
+		weights[i] = w
+		total += w
+	end
+	if total <= 0 then
+		return nil
+	end
+	local roll = rand() * total
+	for i, w in weights do
+		roll -= w
+		if roll <= 0 and w > 0 then
+			return i
+		end
+	end
+	for i = #xs, 1, -1 do
+		if weights[i] > 0 then
+			return i
+		end
+	end
+	return nil
 end
 
 --------------------------------------------------------------------------

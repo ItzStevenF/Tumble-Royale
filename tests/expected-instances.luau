@@ -73,4 +73,7 @@ return {
 	{ "ReplicatedStorage.Shared.MovementCheck", "ModuleScript" },
 	{ "ReplicatedStorage.Shared.RateLimiter", "ModuleScript" },
 	{ "ServerScriptService.Server.Services.PerfService", "ModuleScript" },
+	-- Extra maps
+	{ "ReplicatedStorage.Shared.FootingLayout", "ModuleScript" },
+	{ "ServerScriptService.Server.Maps.FalseFooting", "ModuleScript" },
 }

@@ -112,3 +112,4 @@ All ten phases are written. Next: Studio-test every phase checklist in `06-testi
 
 ## Extra maps and modes (after Phase 10)
 Each is written and build-checked, not Studio-tested, with its own checklist in `06-testing.md`.
+- **False Footing** (race): two fields of identical round stepping pads over the slime. Some hold and keep a glowing footprint; the rest wobble and drop away for good. One safe path always exists (`Shared/FootingLayout.luau`, unit-tested). Which pads hold lives only in a server-side table, so nothing on a client gives it away. Bots pick pads from what they can see (dropped pads, footprints) with `BotLogic.choosePad`.

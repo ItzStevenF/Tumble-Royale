@@ -308,3 +308,13 @@ Performance and release
 - [ ] The main menu shows the version (`v0.10.0`) at the bottom right.
 - [ ] In a published test place (not Studio), F3 does nothing.
 - [ ] Read `docs/09-release-checklist.md` and decide which steps to do next.
+
+## Extra map: False Footing (race)
+- [ ] The map loads with two fields of round pads; all pads look the same before anyone touches them.
+- [ ] Landing on a pad that holds turns it bright (footprint) for everyone.
+- [ ] Landing on one that doesn't: it shakes for a moment, then drops away and you fall into the slime and respawn (at the start, or at Breather Island after the checkpoint). The pad stays gone.
+- [ ] There is always a way across: try several rounds (the safe pads change every round).
+- [ ] Hops between neighbouring pads, including one column sideways, are possible without diving. If not, note which.
+- [ ] The finish line qualifies you.
+- [ ] Bots cross: some fall on bad pads, and later bots tend to follow footprints.
+- [ ] In the Explorer on the client (Play, then the Client view), nothing on a pad shows whether it will hold.

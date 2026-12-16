@@ -120,4 +120,24 @@ return function(t)
 		t.eq(BotLogic.stuckFor(progress, 3, 3, 1), 0)
 		t.eq(BotLogic.stuckFor(progress, 3.2, 4, 1), 1)
 	end)
+
+	t.test("choosePad follows footprints and skips gone pads", function()
+		local xs = { -18, -9, 0, 9, 18 }
+		local sharp = BotLogic.profile(0.98, lcg(2))
+		local rand = lcg(11)
+		local onPrint = 0
+		for _ = 1, 100 do
+			local pick = BotLogic.choosePad(xs, { false, false, false, false, false }, { false, false, false, true, false }, 0, sharp, rand)
+			if pick == 4 then
+				onPrint += 1
+			end
+		end
+		t.expect(onPrint > 75, "sharp bot ignored the footprint")
+		local weak = BotLogic.profile(0.05, lcg(3))
+		for _ = 1, 100 do
+			local pick = BotLogic.choosePad(xs, { true, true, false, true, true }, { false, false, false, false, false }, -18, weak, rand)
+			t.eq(pick, 3)
+		end
+		t.eq(BotLogic.choosePad(xs, { true, true, true, true, true }, { false, false, false, false, false }, 0, weak, rand), nil)
+	end)
 end

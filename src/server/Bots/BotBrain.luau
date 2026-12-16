@@ -8,7 +8,8 @@
 	Plans (set by BotService when a round starts):
 	  { kind = "idle" }
 	  { kind = "race", origin = Vector3, steps = { BotLogic.Step } }
-	      follow the map's botRoute toward +Z; doors are tried one by one
+	      follow the map's botRoute toward +Z; doors are tried one by one,
+	      stepping pads are picked from what the bot can see
 	  { kind = "survive", origin = Vector3, area = { x, z, radius, margin },
 	    keepMoving = boolean }
 	      wander to safe spots inside the area; hop moving low beams
@@ -54,6 +55,7 @@ function BotBrain.new(bot: any)
 		targetUntil = 0,
 		door = nil :: number?,
 		doorTried = {} :: { boolean },
+		pad = nil :: number?,
 		doorSince = 0,
 		lastZ = 0,
 	}, BotBrain)
@@ -70,6 +72,7 @@ function BotBrain.attach(self: any, character: Model)
 				local localZ = (self.body.root.Position - self.plan.origin).Z
 				self.index = BotLogic.resumeIndex(self.plan.steps, localZ)
 				self.door = nil
+				self.pad = nil
 			end
 		end)
 	end
@@ -80,6 +83,7 @@ function BotBrain.setPlan(self: any, plan: any)
 	self.index = 1
 	self.door = nil
 	self.doorTried = {}
+	self.pad = nil
 	self.target = nil
 	self.jumpAt = nil
 	self.progress = BotLogic.newProgress(-math.huge, os.clock())
@@ -158,6 +162,7 @@ function BotBrain._race(self: any, now: number): Vector3?
 	if localPos.Z < self.lastZ - 8 then
 		self.index = BotLogic.resumeIndex(plan.steps, localPos.Z)
 		self.door = nil
+		self.pad = nil
 		self.progress = BotLogic.newProgress(localPos.Z, now)
 	end
 	self.lastZ = localPos.Z
@@ -167,6 +172,7 @@ function BotBrain._race(self: any, now: number): Vector3?
 		self.index += 1
 		self.door = nil
 		self.doorTried = {}
+		self.pad = nil
 		step = plan.steps[self.index]
 	end
 	if not step then
@@ -192,6 +198,26 @@ function BotBrain._race(self: any, now: number): Vector3?
 			self.doorTried[self.door] = true
 			self.door = nil
 		end
+	elseif step.kind == "pads" then
+		-- Stepping pads: look at the row (which pads are gone, which show a
+		-- footprint) and pick one. Only what a player could see is used.
+		local xs = step.xs :: { number }
+		local function padPoint(i: number): Vector3
+			return plan.origin + Vector3.new(xs[i], 0, step.z)
+		end
+		if self.pad and not body:groundAt(padPoint(self.pad)) then
+			self.pad = nil -- it dropped away in front of us
+		end
+		if not self.pad then
+			local gone, stepped = {}, {}
+			for i in xs do
+				local hit = body:groundAt(padPoint(i))
+				gone[i] = hit == nil
+				stepped[i] = hit ~= nil and hit.Instance:GetAttribute("Stepped") == true
+			end
+			self.pad = BotLogic.choosePad(xs, gone, stepped, localPos.X, self.bot.profile, self.rand)
+		end
+		target = if self.pad then padPoint(self.pad) else plan.origin + Vector3.new(localPos.X, 0, step.z)
 	else
 		target = plan.origin + Vector3.new(step.x, 0, step.z)
 	end
